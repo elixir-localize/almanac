@@ -1,0 +1,173 @@
+name: Elixir CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Weekly, so that a dependency release that breaks Almanac fails the
+  # dependencies job between pushes, and a change to IANA's table of cities
+  # fails the job after it.
+  schedule:
+    - cron: "40 7 * * 1"
+
+env:
+  MIX_ENV: test
+  LOCALIZE_DEFAULT_LOCALE: en
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: "Elixir ${{ matrix.elixir }} / OTP ${{ matrix.otp }}${{ matrix.lint && ' (lint)' || '' }}"
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # `mix.exs` requires Elixir 1.20, so there is one row for each OTP it
+          # supports. Every row pins the latest patch of both, verified against
+          # the release tags.
+          - elixir: "1.20.5-otp-27"
+            otp: "27.3.4.21"
+          - elixir: "1.20.5-otp-28"
+            otp: "28.5.0.11"
+          - elixir: "1.20.5-otp-29"
+            otp: "29.2.1"
+            lint: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Elixir
+        uses: erlef/setup-beam@v1
+        with:
+          elixir-version: ${{ matrix.elixir }}
+          otp-version: ${{ matrix.otp }}
+
+      - name: Restore dependency cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            deps
+            _build
+          key: mix-${{ matrix.elixir }}-${{ matrix.otp }}-${{ hashFiles('mix.lock') }}
+          restore-keys: |
+            mix-${{ matrix.elixir }}-${{ matrix.otp }}-
+
+      - name: Install dependencies
+        run: mix deps.get
+
+      - name: Check formatting
+        if: matrix.lint
+        run: mix format --check-formatted
+
+      - name: Run credo
+        if: matrix.lint
+        run: mix credo --strict
+
+      - name: Compile (warnings as errors)
+        run: mix compile --warnings-as-errors
+
+      # The `test` alias downloads the locale data first.
+      - name: Run tests
+        run: mix test
+
+      # Calendrical is optional, and the project always has it, so only this
+      # step compiles the package as an application without it does.
+      - name: Compile without optional dependencies (warnings as errors)
+        if: matrix.lint
+        env:
+          MIX_ENV: prod
+        run: |
+          mix deps.get
+          mix compile --no-optional-deps --warnings-as-errors
+
+      - name: Restore PLT cache
+        if: matrix.lint
+        uses: actions/cache@v6
+        with:
+          path: _build/dev/dialyxir_*
+          key: plt-${{ matrix.elixir }}-${{ matrix.otp }}-${{ hashFiles('mix.lock') }}
+          restore-keys: |
+            plt-${{ matrix.elixir }}-${{ matrix.otp }}-
+
+      - name: Run dialyzer
+        if: matrix.lint
+        env:
+          MIX_ENV: dev
+        run: mix dialyzer
+
+      - name: Check docs
+        if: matrix.lint
+        env:
+          MIX_ENV: release
+        run: mix docs --warnings-as-errors
+
+  # The matrix runs the committed lock, but an application resolves the newest
+  # versions the requirements allow. Nothing is cached: resolving afresh is the
+  # point.
+  dependencies:
+    name: "Dependencies: latest"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Elixir
+        uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.20.5-otp-29"
+          otp-version: "29.2.1"
+
+      - name: Resolve dependencies afresh
+        run: |
+          mix deps.unlock --all
+          mix deps.get
+
+      - name: Compile (warnings as errors)
+        run: mix compile --warnings-as-errors
+
+      - name: Run tests
+        run: mix test
+
+  # Nothing updates `priv/iana/zone.tab` by itself. Only on the schedule: a new
+  # IANA release says nothing about a push. The comments in the table are
+  # reworded often and nothing reads them, so only the country, coordinates and
+  # zone are compared.
+  cities:
+    if: github.event_name == 'schedule'
+    name: "IANA cities: latest"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Compare the cities with IANA's
+        run: |
+          set -o pipefail
+          rows() { grep -v '^#' "$1" | cut -f1-3 | LC_ALL=C sort; }
+
+          curl --fail --silent --show-error --location \
+            --connect-timeout 30 --max-time 60 --retry 5 --retry-all-errors \
+            --output latest.tab https://data.iana.org/time-zones/tzdb/zone.tab
+
+          rows priv/iana/zone.tab > ours.txt
+          rows latest.tab > latest.txt
+
+          if [ "$(wc -l < latest.txt)" -lt 400 ]; then
+            echo "::error::IANA did not answer with a zone table"
+            exit 1
+          fi
+
+          if ! diff ours.txt latest.txt; then
+            echo "::error::IANA has changed zone.tab. Run 'mix almanac.download_cities'."
+            exit 1
+          fi
+
+          echo "priv/iana/zone.tab has the zones and coordinates IANA has."
