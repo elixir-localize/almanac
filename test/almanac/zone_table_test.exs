@@ -13,7 +13,11 @@ defmodule Almanac.ZoneTableTest do
 
   test "the table in priv/iana is read whole" do
     {:ok, zones} = ZoneTable.parse(table())
-    rows = table() |> String.split("\n", trim: true) |> Enum.reject(&(&1 =~ ~r/^#/))
+
+    rows =
+      table()
+      |> String.split("\n", trim: true)
+      |> Enum.reject(&(&1 =~ ~r/^#/))
 
     assert map_size(zones) == length(rows)
     assert zones["America/Chicago"] == {"US", "+415100-0873900"}

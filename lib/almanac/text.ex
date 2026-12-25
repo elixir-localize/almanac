@@ -18,11 +18,12 @@ defmodule Almanac.Text do
 
   ### Arguments
 
-  * `text` is a string.
+  * `text` is a string. Anything else is no text at all.
 
   ### Returns
 
-  * A valid string, which is `text` itself when it was valid already.
+  * A valid string, which is `text` itself when it was valid already and `""`
+    when it was not a string.
 
   ### Example
 
@@ -30,15 +31,21 @@ defmodule Almanac.Text do
       "Z\uFFFDrich"
 
   """
-  @spec scrub(String.t()) :: String.t()
+  @spec scrub(String.t() | term()) :: String.t()
   def scrub(text) when is_binary(text) do
     # Nearly every text is already valid, so the common case is one scan and
     # the original binary back — not a copy.
     if String.valid?(text) do
       text
     else
-      text |> scrubbed() |> IO.iodata_to_binary()
+      text
+      |> scrubbed()
+      |> IO.iodata_to_binary()
     end
+  end
+
+  def scrub(_not_text) do
+    ""
   end
 
   # One replacement character per bad byte, rather than one per maximal

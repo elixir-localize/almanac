@@ -64,7 +64,7 @@ defmodule Almanac.NamesTest do
     end
 
     test "is found" do
-      names = Enum.map(datasets(), &(&1 |> Module.split() |> List.last()))
+      names = Enum.map(datasets(), &List.last(Module.split(&1)))
 
       assert Enum.sort(names) ==
                ~w(Calendars Cities Currencies Months Units Weekdays Zones)

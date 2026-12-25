@@ -6,15 +6,16 @@ defmodule Almanac.HourMarkers do
   word, since they write `6 PM` and `18:00`. French has one, the `h` of
   `18 h`, which CLDR does not give.
 
-  The words are kept in `Almanac.Table`, built for a locale the
-  first time it is asked for.
+  The words are kept in `Almanac.Table`, built for a locale the first time it is
+  asked for.
 
   ## Where the words come from
 
-  They are CLDR's, read through Localize. It has no list of them, but writes each in its patterns for an hour with no
-  minutes: `h 'Uhr' B` in German and `BK時` in Japanese. What those patterns
-  hold besides the hour and the time of day is the word. A pattern with minutes
-  in it has a separator there instead, so those are not read.
+  They are CLDR's, read through Localize. It has no list of them, but writes
+  each in its patterns for an hour with no minutes: `h 'Uhr' B` in German and
+  `BK時` in Japanese. What those patterns hold besides the hour and the time of
+  day is the word. A pattern with minutes in it has a separator there instead,
+  so those are not read.
 
   """
 

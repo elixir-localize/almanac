@@ -7,8 +7,8 @@ defmodule Almanac.Weekdays do
   A name is read in the reader's own language and no other, in full or
   abbreviated as CLDR abbreviates it.
 
-  The names are kept in `Almanac.Table`, built for a locale the
-  first time it is asked for.
+  The names are kept in `Almanac.Table`, built for a locale the first time it is
+  asked for.
 
   ## Where the names come from
 

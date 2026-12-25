@@ -9,8 +9,8 @@ defmodule Almanac.Currencies do
   A name is read in the reader's own language and no other. Symbols and codes
   are not names, and are not here.
 
-  The names are kept in `Almanac.Table`, built for a locale the
-  first time it is asked for.
+  The names are kept in `Almanac.Table`, built for a locale the first time it is
+  asked for.
 
   ## Where the names come from
 
@@ -71,7 +71,7 @@ defmodule Almanac.Currencies do
 
   ### Example
 
-      iex> :AUD |> Almanac.Currencies.names() |> Enum.sort()
+      iex> Enum.sort(Almanac.Currencies.names(:AUD))
       ["Australian Dollar", "Australian dollar", "Australian dollars"]
 
   """

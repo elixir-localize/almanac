@@ -6,8 +6,8 @@ defmodule Almanac.Units do
   `mile-per-hour`. CLDR knows what each is called in every locale, and turning
   that around is what makes `Wochen`, `semaines` and `週間` all `week`.
 
-  The names are kept in `Almanac.Table`, built for a locale the
-  first time it is asked for.
+  The names are kept in `Almanac.Table`, built for a locale the first time it is
+  asked for.
 
   ## Where the names come from
 
@@ -207,7 +207,10 @@ defmodule Almanac.Units do
   def opens?(word, locale \\ :en)
 
   def opens?(word, locale) when is_binary(word) do
-    opening = word |> Name.fold() |> opening()
+    opening =
+      word
+      |> Name.fold()
+      |> opening()
 
     match?({:ok, true}, Table.fetch(__MODULE__, locale, {:opening, opening}))
   end
@@ -266,11 +269,21 @@ defmodule Almanac.Units do
   end
 
   # Text that starts with neither a letter nor a character opens nothing.
+  # Text that is not valid UTF-8 does too, and a Unicode pattern raises on it.
   defp opening(folded) do
-    case String.valid?(folded) and Regex.run(@opening, folded) do
-      [opening] -> opening
-      _none -> ""
+    if String.valid?(folded) do
+      opening_match(Regex.run(@opening, folded))
+    else
+      ""
     end
+  end
+
+  defp opening_match([opening]) do
+    opening
+  end
+
+  defp opening_match(nil) do
+    ""
   end
 
   defp read_in(:en) do
@@ -457,7 +470,8 @@ defmodule Almanac.Units do
   defp without_number(formatted, one) do
     cond do
       String.starts_with?(formatted, one) ->
-        {:ok, formatted |> String.replace_prefix(one, "") |> String.trim()}
+        name = String.replace_prefix(formatted, one, "")
+        {:ok, String.trim(name)}
 
       one in String.split(formatted) ->
         :error

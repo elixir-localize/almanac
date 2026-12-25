@@ -31,11 +31,16 @@ defmodule Mix.Tasks.Almanac.DownloadCities do
     {:ok, _started} = Application.ensure_all_started(:req)
 
     release = release(arguments)
-    text = release |> download() |> extract(release)
+
+    text =
+      release
+      |> download()
+      |> extract(release)
+
     path = Application.app_dir(:almanac, "priv/iana/zone.tab")
 
     new = parse!(text, "the zone.tab of #{release}")
-    old = path |> File.read!() |> parse!(path)
+    old = parse!(File.read!(path), path)
 
     File.write!(path, text)
     report(release, new, ZoneTable.changes(old, new))

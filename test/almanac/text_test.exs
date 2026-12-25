@@ -32,6 +32,12 @@ defmodule Almanac.TextTest do
       assert Text.scrub(<<"a", 0xFF, 0xFE, 0xFD, "b">>) == "a���b"
     end
 
+    test "answers no text for what is not a string" do
+      for junk <- [nil, :"", 1, %{}, ["a"]] do
+        assert Text.scrub(junk) == ""
+      end
+    end
+
     test "always answers valid text" do
       for bad <- [
             <<0xFF>>,

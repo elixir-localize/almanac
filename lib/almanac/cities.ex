@@ -8,9 +8,9 @@ defmodule Almanac.Cities do
   words that would be dangerous to treat as places in ordinary text, and are
   plainly places in a question that has already asked for one.
 
-  The names are kept in `Almanac.Table`, built for a locale the
-  first time it is asked for. The coordinates are the same in every language,
-  so they are read when this module compiles.
+  The names are kept in `Almanac.Table`, built for a locale the first time it is
+  asked for. The coordinates are the same in every language, so they are read
+  when this module compiles.
 
   ## Where the names come from
 
@@ -18,9 +18,9 @@ defmodule Almanac.Cities do
   identifier where CLDR has none.
 
   The zones and their coordinates are IANA's own table,
-  `priv/iana/zone.tab`, public domain and shipped with every copy of tzdb.
-  `mix almanac.download_cities` fetches it. Its precision is the arc-minute or
-  better, and its city is the city the zone is named for.
+  `priv/iana/zone.tab`, public domain and shipped with every copy of tzdb. Its
+  precision is the arc-minute or better, and its city is the city the zone is
+  named for. A new one comes with a new release of Almanac.
 
   """
 
@@ -36,7 +36,10 @@ defmodule Almanac.Cities do
   # and minutes and optionally seconds, run together with no separator —
   # `+415100-0873900` is Chicago. Read once, at compile time, into a map from
   # zone identifier to `{longitude, latitude}` in the order Astro takes them.
-  {:ok, zones} = @table |> File.read!() |> ZoneTable.parse()
+  {:ok, zones} =
+    @table
+    |> File.read!()
+    |> ZoneTable.parse()
 
   @coordinates Map.new(zones, fn {zone, {_country, point}} -> {zone, Point.parse(point)} end)
 

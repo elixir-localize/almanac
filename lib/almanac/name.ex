@@ -26,11 +26,12 @@ defmodule Almanac.Name do
 
   ### Arguments
 
-  * `name` is a string. It need not be valid UTF-8.
+  * `name` is a string, which need not be valid UTF-8. Anything else is no name
+    at all.
 
   ### Returns
 
-  * A string.
+  * A string, which is `""` when `name` is not one.
 
   ### Example
 
@@ -38,12 +39,16 @@ defmodule Almanac.Name do
       "port moresby"
 
   """
-  @spec normalize(String.t()) :: String.t()
-  def normalize(name) do
+  @spec normalize(String.t() | term()) :: String.t()
+  def normalize(name) when is_binary(name) do
     name
     |> drop_format_characters()
     |> String.trim()
     |> String.downcase()
+  end
+
+  def normalize(_not_a_name) do
+    ""
   end
 
   # A caller may offer every word of a text, so this is a hot path and an ASCII
@@ -66,11 +71,12 @@ defmodule Almanac.Name do
 
   ### Arguments
 
-  * `name` is a string. It need not be valid UTF-8.
+  * `name` is a string, which need not be valid UTF-8. Anything else is no name
+    at all.
 
   ### Returns
 
-  * A string.
+  * A string, which is `""` when `name` is not one.
 
   ### Examples
 
@@ -81,7 +87,7 @@ defmodule Almanac.Name do
       "アムステルダム"
 
   """
-  @spec fold(String.t()) :: String.t()
+  @spec fold(String.t() | term()) :: String.t()
   def fold(name) do
     normalized = normalize(name)
 

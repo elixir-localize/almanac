@@ -7,8 +7,8 @@ defmodule Almanac.Zones do
   where it has exactly one. Airport codes and a few other names are written
   here by hand, because CLDR has no answer for them.
 
-  The names are kept in `Almanac.Table`, built for a locale the
-  first time it is asked for.
+  The names are kept in `Almanac.Table`, built for a locale the first time it is
+  asked for.
 
   ## Where the names come from
 

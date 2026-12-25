@@ -23,6 +23,13 @@ defmodule Almanac.NameTest do
     end
   end
 
+  test "what is not a string is no name" do
+    for junk <- [nil, :"", 1, %{}, ["a"]] do
+      assert Name.normalize(junk) == ""
+      assert Name.fold(junk) == ""
+    end
+  end
+
   describe "fold/1" do
     test "folds the accents off a Latin name" do
       assert Name.fold("Zürich") == "zurich"

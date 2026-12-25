@@ -11,8 +11,8 @@ defmodule Almanac.Calendars do
   `Japanese calendar` can only be a calendar, where `Japanese` is a word for a
   great many things.
 
-  The names are kept in `Almanac.Table`, built for a locale the
-  first time it is asked for.
+  The names are kept in `Almanac.Table`, built for a locale the first time it is
+  asked for.
 
   ## Where the names come from
 

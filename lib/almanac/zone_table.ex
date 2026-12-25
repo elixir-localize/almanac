@@ -6,8 +6,8 @@ defmodule Almanac.ZoneTable do
   separated by tabs. The comment is a hint for people choosing a zone and IANA
   rewords it freely, so it is not read.
 
-  `Almanac.Cities` reads the table in `priv/iana` when it
-  compiles, and `mix almanac.download_cities` reads a new one before it
+  `Almanac.Cities` reads the table in `priv/iana` when it compiles, and in a
+  checkout of Almanac `mix almanac.download_cities` reads a new one before it
   replaces it.
 
   """

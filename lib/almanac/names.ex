@@ -2,10 +2,9 @@ defmodule Almanac.Names do
   @moduledoc """
   The lookup every dataset of names shares.
 
-  A dataset is a module that implements this behaviour and
-  `Almanac.Table`. It answers `c:resolve/2` with what a name means
-  and `c:maximum_length/1` with how long a name can be, and its moduledoc says
-  where the names come from.
+  A dataset is a module that implements this behaviour and `Almanac.Table`. It
+  answers `c:resolve/2` with what a name means and `c:maximum_length/1` with how
+  long a name can be, and its moduledoc says where the names come from.
 
   It lists its names in layers, the reader's own language first, and `rows/1`
   turns them into rows for the table. `resolve/3` reads them back: the name as
@@ -18,12 +17,11 @@ defmodule Almanac.Names do
 
   ## Whether English is read too
 
-  `Almanac.Zones`, `Almanac.Cities` and
-  `Almanac.Calendars` read English names in every locale, because
-  those are the names other software prints and people paste. Currencies, units,
-  months and days of the week are read in the reader's own language alone. Their
-  English names are short and common enough to be other words: a French `mon` is
-  `my`, and not Monday.
+  `Almanac.Zones`, `Almanac.Cities` and `Almanac.Calendars` read English names in
+  every locale, because those are the names other software prints and people
+  paste. Currencies, units, months and days of the week are read in the reader's
+  own language alone. Their English names are short and common enough to be other
+  words: a French `mon` is `my`, and not Monday.
 
   """
 

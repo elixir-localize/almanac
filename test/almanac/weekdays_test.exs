@@ -13,7 +13,7 @@ defmodule Almanac.WeekdaysTest do
         assert Weekdays.resolve(name, locale) == {:ok, number}
       end
 
-      assert days |> Map.keys() |> Enum.sort() == Enum.to_list(1..7)
+      assert Enum.sort(Map.keys(days)) == Enum.to_list(1..7)
     end
   end
 

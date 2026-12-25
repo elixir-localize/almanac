@@ -19,7 +19,7 @@ defmodule Almanac.Point do
 
   ### Arguments
 
-  * `point` - the coordinate field of a zone table row.
+  * `point` is the coordinate field of a zone table row.
 
   ### Returns
 
@@ -38,7 +38,10 @@ defmodule Almanac.Point do
   """
   @spec parse(String.t()) :: {float(), float()}
   def parse(point) do
-    {latitude, longitude} = point |> String.trim() |> split()
+    {latitude, longitude} =
+      point
+      |> String.trim()
+      |> split()
 
     {degrees(longitude), degrees(latitude)}
   end
@@ -66,9 +69,18 @@ defmodule Almanac.Point do
         degrees + String.to_integer(part) / :math.pow(60, index)
       end)
 
-    if sign == "-", do: -value, else: value
+    if sign == "-" do
+      -value
+    else
+      value
+    end
   end
 
-  defp chunks(""), do: []
-  defp chunks(<<pair::binary-2, rest::binary>>), do: [pair | chunks(rest)]
+  defp chunks("") do
+    []
+  end
+
+  defp chunks(<<pair::binary-2, rest::binary>>) do
+    [pair | chunks(rest)]
+  end
 end

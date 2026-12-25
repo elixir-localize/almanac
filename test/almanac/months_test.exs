@@ -13,7 +13,7 @@ defmodule Almanac.MonthsTest do
         assert Months.resolve(name, locale) == {:ok, number}
       end
 
-      assert months |> Map.keys() |> Enum.sort() == Enum.to_list(1..12)
+      assert Enum.sort(Map.keys(months)) == Enum.to_list(1..12)
     end
   end
 

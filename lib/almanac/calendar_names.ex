@@ -3,16 +3,16 @@ defmodule Almanac.CalendarNames do
   Whether some text holds the name of a month or of a day of the week.
 
   This is the question a date scanner asks before it offers text to a date
-  parser. `Almanac.Months` and `Almanac.Weekdays`
-  answer a different one, which month or day a whole word names.
+  parser. `Almanac.Months` and `Almanac.Weekdays` answer a different one, which
+  month or day a whole word names.
 
   A name is looked for in the reader's own language and no other, in full or
   abbreviated as CLDR abbreviates it, and may stand anywhere in the text. A
   name shorter than three characters is not looked for, since it would be found
   inside almost any word.
 
-  The names are kept in `Almanac.Table`, built for a locale the
-  first time it is asked for.
+  The names are kept in `Almanac.Table`, built for a locale the first time it is
+  asked for.
 
   ## Where the names come from
 
