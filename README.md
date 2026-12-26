@@ -124,4 +124,4 @@ Full API documentation is on [HexDocs](https://hexdocs.pm/almanac).
 
 ## License
 
-Apache License 2.0. The IANA time zone table it includes is in the public domain. See [LICENSE.md](https://github.com/elixir-localize/almanac/blob/v0.1.0/LICENSE.md).
+Apache License 2.0. The IANA time zone table it includes is in the public domain. See [LICENSE.md](https://github.com/elixir-localize/almanac/blob/v0.1.1/LICENSE.md).
