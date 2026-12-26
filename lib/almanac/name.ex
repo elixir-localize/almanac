@@ -101,8 +101,8 @@ defmodule Almanac.Name do
     # CLDR's `Latin-ASCII` is the identity on every printable ASCII character,
     # so a name that is already ASCII — nearly every word of an English text,
     # and this may run on each of them — skips the transform rather than paying
-    # for a result equal to its input. The transform also raises rather than
-    # failing on bytes that are not text, which `normalize/1` passes through.
+    # for a result equal to its input. Bytes that are not text, which
+    # `normalize/1` passes through, skip it too: a Unicode pattern raises on them.
     if ascii?(normalized) or not String.valid?(normalized) do
       normalized
     else

@@ -82,6 +82,14 @@ defmodule Almanac.NameTest do
       assert Name.fold(String.normalize("Орёл", :nfd)) == "орел"
     end
 
+    test "keeps a Cyrillic letter that is written with a mark and is not optional" do
+      # `й`, `ї` and `ў` are letters of their own, not `и`, `і` and `у`.
+      for name <- ["май", "київ", "ўзбекістан"] do
+        assert Name.fold(name) == name
+        assert Name.fold(String.normalize(name, :nfd)) == name
+      end
+    end
+
     test "leaves the marks of other scripts" do
       # A Devanagari nukta, an Arabic shadda and a Hebrew shin dot.
       for name <- ["हिन्दी", "ज़", "شدّة", "שׁ"] do
@@ -111,8 +119,8 @@ defmodule Almanac.NameTest do
     end
 
     test "fold/1 does not raise" do
-      # The transform itself raises a FunctionClauseError on bytes that are not
-      # text, so `fold/1` has to keep them away from it.
+      # `fold/1` replaces with a Unicode pattern, so it has to keep bytes that
+      # are not text away from it.
       assert Name.fold(@invalid) == <<"z", 0xC3, 0xBC, 0xFF, "rich">>
     end
 

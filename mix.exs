@@ -52,8 +52,9 @@ defmodule Almanac.MixProject do
       {:localize, "~> 1.14"},
 
       # CLDR's `Latin-ASCII` transform, which is how a name typed without its
-      # accents is matched. See `Almanac.Name`.
-      {:unicode_transform, "~> 1.2"},
+      # accents is matched. See `Almanac.Name`. Before 1.2.1 it also took the
+      # marks off other scripts, and read `й` as `и`.
+      {:unicode_transform, "~> 1.2 and >= 1.2.1"},
 
       # `Almanac.Calendars` answers with its modules and calls none of them.
       {:calendrical, "~> 2.6", optional: true},

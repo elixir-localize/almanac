@@ -16,6 +16,8 @@ All notable changes to this project will be documented in this file. This projec
 
 * `Almanac.Cities.coordinates/1` answers for an older zone name, such as `Asia/Calcutta`, with the coordinates of the zone it is now a name for.
 
+* A letter such as the Russian `й` is no longer read as the letter without its mark. This needs `unicode_transform` 1.2.1.
+
 ## [v0.1.0] — 2026-12-26
 
 ### Highlights
