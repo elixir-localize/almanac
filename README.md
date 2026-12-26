@@ -112,6 +112,8 @@ Almanac keeps its names in a table that one supervised process owns, and starts 
 
 ## Documentation
 
+* [Matching names](https://hexdocs.pm/almanac/matching_names.html) — what is folded, what is not, and why removing the accents yourself goes wrong.
+
 * [Almanac](https://hexdocs.pm/almanac/Almanac.html) — the datasets, and how a name is matched.
 
 * [Almanac.Name](https://hexdocs.pm/almanac/Almanac.Name.html) — how accents are folded, and why not by dropping combining marks.

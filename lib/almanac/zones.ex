@@ -23,8 +23,8 @@ defmodule Almanac.Zones do
   tail of names that collide with ordinary words. This dataset is meant to be
   offered any word of any text, where a word wrongly taken for a place does
   more harm than a place that is missed. So it is curated to the large cities
-  people write down. `Almanac.Cities` has all of them, for text that is already
-  known to name a place.
+  people write down. `Almanac.Cities` has every city IANA's table does, for text
+  that is already known to name a place.
 
   """
 

@@ -4,7 +4,7 @@ defmodule Almanac.Cities do
 
   A name resolves to the zone of the city, in the reader's own language and in
   English, and the zone to the city's coordinates. This is a far wider
-  vocabulary than `Almanac.Zones`, and deliberately so: `Yap` and `Thule` are
+  vocabulary than `Almanac.Zones`, and deliberately so: `Nome` and `Thule` are
   words that would be dangerous to treat as places in ordinary text, and are
   plainly places in a question that has already asked for one.
 

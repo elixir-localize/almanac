@@ -10,6 +10,8 @@ All notable changes to this project will be documented in this file. This projec
 
 * A Greek name is matched without its accents and in capitals, and a Russian one with `е` for `ё`, by Almanac's own rule.
 
+* A guide, [Matching names](https://hexdocs.pm/almanac/matching_names.html).
+
 ### Fixed
 
 * `Almanac.Cities.coordinates/1` answers for an older zone name, such as `Asia/Calcutta`, with the coordinates of the zone it is now a name for.

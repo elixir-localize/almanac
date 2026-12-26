@@ -4,6 +4,7 @@ defmodule Almanac.NamesTest do
   alias Almanac.{Names, Table}
 
   doctest Almanac.Names
+  doctest_file("guides/matching_names.md")
 
   defmodule Dataset do
     @behaviour Table

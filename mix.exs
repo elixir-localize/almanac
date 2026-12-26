@@ -103,7 +103,7 @@ defmodule Almanac.MixProject do
     [
       source_ref: "v#{@version}",
       main: "readme",
-      extras: ["README.md", "CHANGELOG.md", "LICENSE.md"],
+      extras: ["README.md", "guides/matching_names.md", "CHANGELOG.md", "LICENSE.md"],
       formatters: ["html", "markdown"],
       groups_for_modules: groups_for_modules()
     ]

@@ -2,11 +2,9 @@
 
 The design is in LocalizePad's [plans/three-layers.md](https://github.com/elixir-localize/localize_pad/blob/main/plans/three-layers.md) and [plans/name-matching.md](https://github.com/elixir-localize/localize_pad/blob/main/plans/name-matching.md).
 
-## Open
-
-* [ ] **A guide to matching names** — leading with what `Latin-ASCII` folds and dropping combining marks breaks, since that is what a reader cannot derive.
-
 ## Done
+
+* [x] **A guide to matching names** — [guides/matching_names.md](guides/matching_names.md), with its examples run as tests. 2026-12-27.
 
 * [x] **Report names that fold to one** — `Almanac.Names.collisions/2` lists them, and the tests hold their locales to none. 2026-12-27.
 
