@@ -132,7 +132,7 @@ defmodule Almanac.Name do
   ### Returns
 
   * A map from a folded name to its value. Of two names that fold to one, the
-    first in sort order has it.
+    first in sort order has it. `Almanac.Names.collisions/2` lists them.
 
   ### Example
 
@@ -144,8 +144,9 @@ defmodule Almanac.Name do
         when value: term()
   def folded_index(table) do
     # Built from a table of exact names, and read only after the exact name
-    # has missed. No two names in any table fold to one today; if ever two do,
-    # the first by name wins and both exact spellings still reach their own.
+    # has missed. Few names fold to one: Slovak's `st` and `št`, Wednesday and
+    # Thursday, are two. The first by name wins, and both exact spellings still
+    # reach their own.
     table
     |> Enum.sort()
     |> Enum.reduce(%{}, fn {name, value}, index ->

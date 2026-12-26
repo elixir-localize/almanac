@@ -4,11 +4,11 @@ The design is in LocalizePad's [plans/three-layers.md](https://github.com/elixir
 
 ## Open
 
-* [ ] **Report names that fold to one** — two names that differ only in their accents give one folded name, and the first in sort order has it silently.
-
 * [ ] **A guide to matching names** — leading with what `Latin-ASCII` folds and dropping combining marks breaks, since that is what a reader cannot derive.
 
 ## Done
+
+* [x] **Report names that fold to one** — `Almanac.Names.collisions/2` lists them, and the tests hold their locales to none. 2026-12-27.
 
 * [x] **An older zone name has no coordinates** — `Asia/Calcutta` and 125 others have those of the current zone. 2026-12-27.
 

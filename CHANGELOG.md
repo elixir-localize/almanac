@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. This projec
 
 ## [v0.1.1] — Unreleased
 
+### Added
+
+* `Almanac.Names.collisions/2` lists the names of a dataset that differ only in their accents and mean different things.
+
 ### Fixed
 
 * `Almanac.Cities.coordinates/1` answers for an older zone name, such as `Asia/Calcutta`, with the coordinates of the zone it is now a name for.

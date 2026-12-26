@@ -3,6 +3,8 @@ defmodule Almanac.NamesTest do
 
   alias Almanac.{Names, Table}
 
+  doctest Almanac.Names
+
   defmodule Dataset do
     @behaviour Table
 
@@ -48,6 +50,37 @@ defmodule Almanac.NamesTest do
     assert Names.maximum_length(Folded, :de) == 0
   end
 
+  describe "names that fold to one" do
+    defmodule Colliding do
+      @behaviour Table
+
+      @impl Table
+      def rows(_locale_id) do
+        Names.rows([
+          %{"št" => 4, "st" => 3, "bogotá" => 1, "bogota" => 1, "ut" => 2},
+          %{"út" => 9, "pä" => 5, "pá" => 6}
+        ])
+      end
+    end
+
+    test "are listed where they mean different things, the one that wins first" do
+      assert Names.collisions(Colliding, :en) == [
+               {"st", [{"st", 3}, {"št", 4}]},
+               {"pa", [{"pá", 6}, {"pä", 5}]}
+             ]
+    end
+
+    test "are each found as spelled, and otherwise mean the first listed" do
+      for {folded, [{_name, first} | _others] = names} <- Names.collisions(Colliding, :en) do
+        for {name, value} <- names do
+          assert Names.resolve(Colliding, name, :en) == {:ok, value}
+        end
+
+        assert Names.resolve(Colliding, folded, :en) == {:ok, first}
+      end
+    end
+  end
+
   # Found rather than listed, so that a dataset added later is held to this too.
   describe "every dataset of names" do
     @locales [:en, :"en-GB", :"en-AU", :de, :fr, :es, :ja]
@@ -81,6 +114,14 @@ defmodule Almanac.NamesTest do
           assert {dataset, dataset.resolve(name, locale)} == {dataset, {:ok, value}}
           assert String.length(name) <= longest
         end
+      end
+    end
+
+    # CLDR does have a few in other locales. One here would be new, and would
+    # say that a name these tests rely on has become ambiguous.
+    test "has no two names that fold to one and mean different things" do
+      for dataset <- datasets(), locale <- @locales do
+        assert {dataset, locale, Names.collisions(dataset, locale)} == {dataset, locale, []}
       end
     end
 

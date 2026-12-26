@@ -15,6 +15,9 @@ defmodule Almanac.Names do
   on somebody else's accents, and a reader who types `Bogota` for `Bogotá` or
   `Zurich` for `Zürich` is not making a mistake.
 
+  Two names that differ only in their accents fold to one, and then the first in
+  sort order has it. That is rare, and `collisions/2` says where it happens.
+
   ## Whether English is read too
 
   `Almanac.Zones`, `Almanac.Cities` and `Almanac.Calendars` read English names in
@@ -29,6 +32,9 @@ defmodule Almanac.Names do
 
   @typedoc "Values by name, each name as `Almanac.Name.normalize/1` leaves it."
   @type layer :: %{optional(String.t()) => value :: term()}
+
+  @typedoc "A folded name, and the names with different meanings that fold to it."
+  @type collision :: {String.t(), [{name :: String.t(), value :: term()}, ...]}
 
   @doc """
   What a name means, or `:error` when the dataset has no such name.
@@ -60,11 +66,15 @@ defmodule Almanac.Names do
     with.
 
   """
-  @spec rows([layer()]) :: [{{:exact | :folded, String.t()} | :maximum_length, term()}]
+  @spec rows([layer()]) :: [
+          {{:exact | :folded, String.t()} | :maximum_length | :collisions, term()}
+        ]
   def rows(layers) when is_list(layers) do
-    names = keyed(:exact, layers) ++ keyed(:folded, Enum.map(layers, &Name.folded_index/1))
+    folded = Enum.map(layers, &Name.folded_index/1)
+    names = keyed(:exact, layers) ++ keyed(:folded, folded)
+    collisions = Enum.flat_map(layers, &colliding/1)
 
-    [{:maximum_length, longest(names)} | names]
+    [{:maximum_length, longest(names)}, {:collisions, collisions} | names]
   end
 
   @doc """
@@ -154,6 +164,52 @@ defmodule Almanac.Names do
     {:ok, length} = Table.fetch(dataset, locale, :maximum_length)
 
     length
+  end
+
+  @doc """
+  The names of a dataset that fold to one and mean different things.
+
+  Each of them is still found as it is spelled. Written with any other accents,
+  or with none where none of them is written so, the name means what the first
+  one listed does.
+
+  A name in the reader's own language and one in English that fold alike are not
+  listed, because the reader's own language comes first by design.
+
+  ### Arguments
+
+  * `dataset` is a module whose rows come from `rows/1`.
+
+  * `locale` is the locale the names are written in.
+
+  ### Returns
+
+  * A list of `{folded, names}`, where `names` is a list of `{name, value}` in
+    sort order. It is empty when no two names collide.
+
+  ### Example
+
+      iex> Almanac.Names.collisions(Almanac.Cities, :en)
+      []
+
+  """
+  @spec collisions(Table.dataset(), Locales.locale()) :: [collision()]
+  def collisions(dataset, locale) do
+    {:ok, collisions} = Table.fetch(dataset, locale, :collisions)
+
+    collisions
+  end
+
+  defp colliding(layer) do
+    layer
+    |> Enum.sort()
+    |> Enum.group_by(fn {name, _value} -> Name.fold(name) end)
+    |> Enum.filter(fn {_folded, names} -> several_meanings?(names) end)
+    |> Enum.sort()
+  end
+
+  defp several_meanings?([{_name, value} | others]) do
+    Enum.any?(others, fn {_name, other} -> other != value end)
   end
 
   # The folded names count too, because folding can lengthen one: `ß` is `ss`.
