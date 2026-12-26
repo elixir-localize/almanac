@@ -4,13 +4,13 @@ The design is in LocalizePad's [plans/three-layers.md](https://github.com/elixir
 
 ## Open
 
-* [ ] **An older zone name has no coordinates** — `Asia/Calcutta` is not in `zone.tab`, so `Almanac.Cities.coordinates/1` answers `:error` for it. Chrome still reports it for India.
-
 * [ ] **Report names that fold to one** — two names that differ only in their accents give one folded name, and the first in sort order has it silently.
 
 * [ ] **A guide to matching names** — leading with what `Latin-ASCII` folds and dropping combining marks breaks, since that is what a reader cannot derive.
 
 ## Done
+
+* [x] **An older zone name has no coordinates** — `Asia/Calcutta` and 125 others have those of the current zone. 2026-12-27.
 
 * [x] **Publish 0.1.0** — Reckon depends on the hex package. 2026-12-26, v0.1.0.
 

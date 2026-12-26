@@ -22,12 +22,16 @@ defmodule Almanac.Cities do
   precision is the arc-minute or better, and its city is the city the zone is
   named for. A new one comes with a new release of Almanac.
 
+  An older name, such as `Asia/Calcutta`, is not in that table. CLDR knows it as
+  another name for a zone that is, so it has that zone's coordinates.
+
   """
 
   @behaviour Almanac.Names
   @behaviour Almanac.Table
 
   alias Almanac.{Locales, Name, Names, Point, Table, ZoneTable}
+  alias Localize.DateTime.Timezone
 
   @table Path.join([:code.priv_dir(:almanac), "iana", "zone.tab"])
   @external_resource @table
@@ -42,6 +46,10 @@ defmodule Almanac.Cities do
     |> ZoneTable.parse()
 
   @coordinates Map.new(zones, fn {zone, {_country, point}} -> {zone, Point.parse(point)} end)
+
+  # CLDR has these as other names for a zone with a city, `EST` for Panama's.
+  # They name an offset, and a reader who gives one has not said where they are.
+  @offset_names ["CET", "EET", "EST", "HST", "MET", "MST", "WET"]
 
   @doc """
   Resolves the name of a city to its time zone.
@@ -77,16 +85,20 @@ defmodule Almanac.Cities do
   @doc """
   The coordinates of a zone's principal city.
 
+  An older name for a zone has the coordinates of the zone it is now a name for.
+  Where IANA has merged one city's zone into another's, that is the other city:
+  `America/Montreal` has the coordinates of Toronto.
+
   ### Arguments
 
-  * `zone` is an IANA zone identifier.
+  * `zone` is an IANA zone identifier, current or older.
 
   ### Returns
 
   * `{:ok, {longitude, latitude}}`, in the order Astro takes them, or
 
-  * `:error` when the zone is not in IANA's table, which is the case for the
-    backward-compatibility links it deliberately leaves out.
+  * `:error` when there is no such zone, or when it names an offset and not a
+    place, as `Etc/UTC` and `EST` do.
 
   ### Examples
 
@@ -94,13 +106,27 @@ defmodule Almanac.Cities do
       iex> {Float.round(longitude, 2), Float.round(latitude, 2)}
       {-87.65, 41.85}
 
+      iex> Almanac.Cities.coordinates("Asia/Calcutta") == Almanac.Cities.coordinates("Asia/Kolkata")
+      true
+
       iex> Almanac.Cities.coordinates("Middle/Earth")
       :error
 
   """
   @spec coordinates(String.t()) :: {:ok, {float(), float()}} | :error
-  def coordinates(zone) do
+  def coordinates(zone) when is_map_key(@coordinates, zone) do
     Map.fetch(@coordinates, zone)
+  end
+
+  def coordinates(zone) when zone in @offset_names do
+    :error
+  end
+
+  def coordinates(zone) do
+    zone
+    |> Timezone.short_zone_id()
+    |> Timezone.get_short_zone()
+    |> current_coordinates()
   end
 
   @doc """
@@ -150,6 +176,17 @@ defmodule Almanac.Cities do
     # The reader's own language first, then English, because somebody pasting a
     # booking confirmation is not switching locale first.
     Names.rows([cities(locale_id), cities(:en)])
+  end
+
+  # CLDR gives a zone's names together, and at most one of them is in the table.
+  defp current_coordinates(%{aliases: [_ | _] = names}) do
+    names
+    |> Enum.find(&is_map_key(@coordinates, &1))
+    |> then(&Map.fetch(@coordinates, &1))
+  end
+
+  defp current_coordinates(_no_names) do
+    :error
   end
 
   defp cities(locale_id) do

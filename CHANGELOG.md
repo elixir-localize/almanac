@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.1.1] — Unreleased
+
+### Fixed
+
+* `Almanac.Cities.coordinates/1` answers for an older zone name, such as `Asia/Calcutta`, with the coordinates of the zone it is now a name for.
+
 ## [v0.1.0] — 2026-12-26
 
 ### Highlights

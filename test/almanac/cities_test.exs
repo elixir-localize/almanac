@@ -2,6 +2,7 @@ defmodule Almanac.CitiesTest do
   use ExUnit.Case, async: true
 
   alias Almanac.{Cities, Zones}
+  alias Localize.DateTime.Timezone
 
   doctest Almanac.Cities
 
@@ -39,6 +40,44 @@ defmodule Almanac.CitiesTest do
 
       assert unplaceable == []
     end
+
+    test "are those of the current zone for an older name" do
+      for {older, current} <- [
+            {"Asia/Calcutta", "Asia/Kolkata"},
+            {"Europe/Kiev", "Europe/Kyiv"},
+            {"US/Pacific", "America/Los_Angeles"},
+            {"Iceland", "Atlantic/Reykjavik"},
+            {"America/Montreal", "America/Toronto"}
+          ] do
+        assert {:ok, _point} = Cities.coordinates(older)
+        assert Cities.coordinates(older) == Cities.coordinates(current)
+      end
+    end
+
+    test "are there for every name CLDR has, unless it names an offset" do
+      unplaced =
+        for {_short_id, %{aliases: [_ | _] = names}} <- Timezone.timezones(),
+            name <- names,
+            Cities.coordinates(name) == :error,
+            do: name
+
+      refute Enum.any?(unplaced, &(&1 =~ ~r"^(?!Etc/).+/"))
+
+      assert Enum.reject(unplaced, &String.starts_with?(&1, "Etc/")) -- offset_names() == []
+      assert offset_names() -- unplaced == []
+    end
+
+    test "are ambiguous for no name, since CLDR has one current zone for each" do
+      for {_short_id, %{aliases: [_ | _] = names}} <- Timezone.timezones() do
+        assert Enum.count(names, &(&1 in Cities.zones())) <= 1
+      end
+    end
+
+    test "are refused for what is not a zone" do
+      for zone <- [nil, "", :"", "inccu", "asia/calcutta", 1, %{}, <<255>>] do
+        assert Cities.coordinates(zone) == :error
+      end
+    end
   end
 
   describe "the names" do
@@ -68,5 +107,10 @@ defmodule Almanac.CitiesTest do
         assert String.length(written) <= Cities.maximum_length(locale)
       end
     end
+  end
+
+  defp offset_names do
+    ~w(CET CST6CDT EET EST EST5EDT Factory GMT GMT+0 GMT-0 GMT0 Greenwich HST MET MST MST7MDT
+       PST8PDT UCT UTC Universal WET Zulu)
   end
 end
