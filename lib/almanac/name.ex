@@ -15,8 +15,12 @@ defmodule Almanac.Name do
   dropping its combining marks. That recipe removes marks from every script, and
   the mark that makes `タ` into `ダ` is one, so Amsterdam in Japanese would
   become a different word. It also cannot reach a letter that does not
-  decompose, such as `ł`, `ø` or `ß`. The transform touches the Latin script
+  decompose, such as `ł`, `ø` or `ß`. The transform is for the Latin script
   alone and has a rule for each of those.
+
+  Two more are folded here, because people who write them leave them out. Greek
+  is written without its accents in capitals and often in haste, so `ΑΘΗΝΑ` is
+  `Αθήνα`. Russian `ё` is usually typed `е`.
 
   """
 
@@ -83,6 +87,9 @@ defmodule Almanac.Name do
       iex> Almanac.Name.fold("Łódź")
       "lodz"
 
+      iex> Almanac.Name.fold("ΑΘΗΝΑ") == Almanac.Name.fold("Αθήνα")
+      true
+
       iex> Almanac.Name.fold("アムステルダム")
       "アムステルダム"
 
@@ -99,15 +106,28 @@ defmodule Almanac.Name do
     if ascii?(normalized) or not String.valid?(normalized) do
       normalized
     else
-      transformed(normalized)
+      normalized
+      |> without_optional_marks()
+      |> transformed()
     end
+  end
+
+  # The marks that writers of Greek and Russian leave out, and no others: `й` is
+  # `и` and a mark, and is a different letter. A capital sigma is lowered to `σ`
+  # wherever it stands, where a word written in small letters ends in `ς`.
+  defp without_optional_marks(normalized) do
+    normalized
+    |> String.normalize(:nfd)
+    |> String.replace(~r/(?<=\p{Greek})\p{Mn}+|(?<=е)\x{0308}/u, "")
+    |> String.replace("ς", "σ")
+    |> String.normalize(:nfc)
   end
 
   # CLDR's own rule for writing a Latin name in ASCII, rather than the recipe
   # everybody reaches for. `NFD; [:Nonspacing Mark:] Remove; NFC` removes a
   # mark wherever it sits, and dakuten, handakuten, Devanagari nukta, Arabic
   # shadda and Hebrew dagesh are all nonspacing marks — so `アムステルダム`
-  # becomes a word that is not Amsterdam. `Latin-ASCII` touches Latin alone,
+  # becomes a word that is not Amsterdam. `Latin-ASCII` is for Latin alone,
   # and it also folds the letters a decomposition cannot reach: `ł`, `ø`, `ß`,
   # `æ`, and the curly apostrophe CLDR writes in 26 of our city names.
   #

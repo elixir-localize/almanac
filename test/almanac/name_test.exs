@@ -68,6 +68,27 @@ defmodule Almanac.NameTest do
       assert Name.fold("Diyarbakır") == "diyarbakir"
     end
 
+    test "reads Greek as it is written without accents, and in capitals" do
+      assert Name.fold("Αθήνα") == "αθηνα"
+      assert Name.fold("ΑΘΗΝΑ") == "αθηνα"
+      assert Name.fold("Βρυξέλλες") == Name.fold("ΒΡΥΞΕΛΛΕΣ")
+      assert Name.fold("Μαΐου") == "μαιου"
+      # Polytonic, with a breathing and a circumflex.
+      assert Name.fold("Ἀθῆναι") == "αθηναι"
+    end
+
+    test "reads a Russian ё as the е it is typed as, however it is encoded" do
+      assert Name.fold("Орёл") == "орел"
+      assert Name.fold(String.normalize("Орёл", :nfd)) == "орел"
+    end
+
+    test "leaves the marks of other scripts" do
+      # A Devanagari nukta, an Arabic shadda and a Hebrew shin dot.
+      for name <- ["हिन्दी", "ज़", "شدّة", "שׁ"] do
+        assert Name.fold(name) == String.normalize(name, :nfc)
+      end
+    end
+
     test "does not touch a Japanese voiced consonant" do
       # Kana writes a voiced consonant as a base and a combining mark — `ダ` is
       # `タ` followed by U+3099 — so folding marks everywhere would turn

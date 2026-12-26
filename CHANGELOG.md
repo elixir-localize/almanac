@@ -8,6 +8,8 @@ All notable changes to this project will be documented in this file. This projec
 
 * `Almanac.Names.collisions/2` lists the names of a dataset that differ only in their accents and mean different things.
 
+* A Greek name is matched without its accents and in capitals, and a Russian one with `е` for `ё`, by Almanac's own rule.
+
 ### Fixed
 
 * `Almanac.Cities.coordinates/1` answers for an older zone name, such as `Asia/Calcutta`, with the coordinates of the zone it is now a name for.
