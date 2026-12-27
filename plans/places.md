@@ -1,6 +1,6 @@
 # Places
 
-**Status:** in progress, 2026-12-28
+**Status:** implemented (v0.2.0), 2026-12-28
 
 A dataset of the world's larger cities, with their names in every language, their coordinates, country, state and time zone, built from Wikidata. Countries and states keep the names CLDR gives them through Localize.
 
@@ -274,13 +274,13 @@ A separate package, `almanac_places`, was considered. It would keep the download
 
 ## Tasks
 
-* [ ] **Review and release** — read the API, the corrections and the credit the data asks for.
-
 * [ ] **Look into the 33 coordinates** — find out which source is wrong where they are more than 50 km apart.
 
 * [ ] **States with no zone** — those of Russia, Mexico, Indonesia, Kazakhstan and others with several zones are not written down.
 
 ### Done
+
+* [x] **Review and release** — published as v0.2.0. 2026-12-28.
 
 * [x] **Drop the districts of Turkish cities** — 36, such as Konak and Çankaya. 2026-12-28.
 
