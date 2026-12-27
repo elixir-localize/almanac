@@ -355,6 +355,12 @@ defmodule Mix.Tasks.Almanac.DownloadPlaces do
     end
   end
 
+  # The whole of the United Kingdom has a code as if it were a state, which
+  # Wikidata has for Gibraltar and the Falkland Islands.
+  defp known_subdivision("gbukm") do
+    nil
+  end
+
   defp known_subdivision(code) do
     if match?({:ok, _name}, Localize.Territory.Subdivision.display_name(code, locale: :en)) do
       code

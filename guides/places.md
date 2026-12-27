@@ -10,7 +10,7 @@ Three modules know the names of places, and they are for different text.
 |---|---|---|
 | `Almanac.Zones` | About 100 large cities, countries, some states and airport codes | A word of any text |
 | `Almanac.Cities` | Every city IANA names a time zone for | A city known to have a zone |
-| `Almanac.Places` | About 5,500 cities, every country and every state | Text known to name a place |
+| `Almanac.Places` | About 5,400 cities, every country and every state | Text known to name a place |
 
 `Nice`, `Reading` and `Mobile` are cities, and a sentence that has one of those words is seldom about the city. Use `Almanac.Places` where the reader has already said that a place comes next: a field that asks for a city, or the words after "in".
 

@@ -12,6 +12,21 @@ defmodule Almanac.RegionsTest do
     assert [%{id: :usca, territories: [:US]}] = Regions.find("Kalifornien", :de)
   end
 
+  test "every state is in a country, however far below it" do
+    countries = Localize.Territory.individual_territories()
+
+    wrong =
+      for {_above, states} <- Localize.SupplementalData.territory_subdivisions(),
+          state <- states,
+          Regions.territory(state) not in countries do
+        state
+      end
+
+    assert wrong == []
+    assert Regions.territory(:mk85) == :MK
+    assert [%{id: :gbkhl, territories: [:GB]}] = Regions.find("Kingston upon Hull", :en)
+  end
+
   test "a country with several zones has none" do
     assert [%{id: :US, zone: nil}] = Regions.find("United States", :en)
   end
@@ -43,6 +58,7 @@ defmodule Almanac.RegionsTest do
           {:ok, code} <- [Regions.code(state)],
           {:ok, zone} <- [Regions.zone(code)],
           name != "Eucla",
+          zones[id] != zone,
           clock(zones[id]) != clock(zone) do
         {name, state, zone, zones[id]}
       end

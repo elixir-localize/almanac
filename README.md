@@ -6,7 +6,7 @@ Almanac answers what a reader means by a name, in their own language. `Tokio` is
 
 * **Time zones and cities** — a city, a country or an airport code gives an IANA time zone, and a zone gives the coordinates of its city.
 
-* **Places** — a name gives every place it can mean, among about 5,500 cities and every country and state, each with its time zone.
+* **Places** — a name gives every place it can mean, among about 5,400 cities and every country and state, each with its time zone.
 
 * **Currencies** — a name in the singular or the plural gives an ISO 4217 code.
 

@@ -253,6 +253,9 @@ defmodule Almanac.Regions do
       iex> Almanac.Regions.territory(:usca)
       :US
 
+      iex> Almanac.Regions.territory(:esb)
+      :ES
+
       iex> Almanac.Regions.territory(:cnhk)
       :HK
 
@@ -263,11 +266,44 @@ defmodule Almanac.Regions do
   end
 
   def territory(subdivision) do
-    Enum.find_value(Localize.SupplementalData.territory_subdivisions(), fn {country, states} ->
-      if subdivision in states do
-        country
-      end
-    end)
+    territory(subdivision, above())
+  end
+
+  defp territory(subdivision, _above) when is_map_key(@territories, subdivision) do
+    Map.fetch!(@territories, subdivision)
+  end
+
+  defp territory(subdivision, above) do
+    case Map.fetch(above, subdivision) do
+      {:ok, code} -> top(code, above)
+      :error -> written_country(subdivision)
+    end
+  end
+
+  # What each state is listed under. That can be another state: Barcelona is under
+  # Catalonia, and Catalonia under Spain.
+  defp above do
+    for {above, states} <- Localize.SupplementalData.territory_subdivisions(),
+        state <- states,
+        into: %{} do
+      {state, above}
+    end
+  end
+
+  defp top(code, above) do
+    case Map.fetch(above, code) do
+      {:ok, higher} -> top(higher, above)
+      :error -> code
+    end
+  end
+
+  # CLDR names some states ISO has replaced, and puts them in no country. The
+  # first two letters of a code are its country's.
+  defp written_country(code) do
+    if match?({:ok, _name}, Subdivision.display_name(code, locale: :en)) do
+      prefix = code |> Atom.to_string() |> String.slice(0, 2) |> String.upcase()
+      Enum.find(Territory.individual_territories(), &(Atom.to_string(&1) == prefix))
+    end
   end
 
   @doc """
@@ -341,11 +377,10 @@ defmodule Almanac.Regions do
   defp subdivisions(locale_id) do
     names = state_names(locale_id)
 
-    for {country, states} <- Localize.SupplementalData.territory_subdivisions(),
-        state <- states,
-        name = Map.get(names, state),
-        not is_nil(name) do
-      state_place(state, Map.get(@countries_too, state), Map.get(@within, state, country), name)
+    above = above()
+
+    for state <- Map.keys(above), name = Map.get(names, state), not is_nil(name) do
+      state_place(state, Map.get(@countries_too, state), territory(state, above), name)
     end
   end
 

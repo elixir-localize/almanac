@@ -1744,7 +1744,6 @@ Q129649	Europe/Istanbul
 Q130191	Europe/London
 Q130324	Asia/Bangkok
 Q130469	Asia/Kabul
-Q130470	Europe/Istanbul
 Q130514	Africa/Cairo
 Q131127	Europe/Sarajevo
 Q131233	Pacific/Tarawa
@@ -3020,7 +3019,6 @@ Q416669	Asia/Shanghai
 Q416748	Asia/Shanghai
 Q416922	Asia/Shanghai
 Q416988	Asia/Shanghai
-Q417000	Europe/Istanbul
 Q417523	Africa/Lubumbashi
 Q421648	Asia/Shanghai
 Q423831	Africa/Lagos
@@ -3064,7 +3062,6 @@ Q457334	America/Moncton
 Q458396	Asia/Tehran
 Q459360	Africa/Luanda
 Q459369	Africa/Libreville
-Q459495	Europe/Istanbul
 Q459553	America/Cancun
 Q459690	America/Sao_Paulo
 Q459711	America/Sao_Paulo
@@ -3598,7 +3595,6 @@ Q671348	Europe/London
 Q671458	America/New_York
 Q671757	Asia/Kolkata
 Q672458	America/El_Salvador
-Q673073	Europe/Istanbul
 Q673089	America/Tegucigalpa
 Q673275	Africa/Addis_Ababa
 Q675568	Asia/Riyadh
@@ -3620,7 +3616,6 @@ Q686813	Africa/Khartoum
 Q688275	America/Sao_Paulo
 Q689868	America/Sao_Paulo
 Q690255	Asia/Shanghai
-Q690433	Europe/Istanbul
 Q690991	America/Los_Angeles
 Q691747	Asia/Yangon
 Q692560	America/Santo_Domingo
@@ -3824,7 +3819,6 @@ Q785966	Asia/Shanghai
 Q787317	Asia/Shanghai
 Q791766	Africa/Lagos
 Q793809	America/Lima
-Q794351	Europe/Istanbul
 Q794813	Africa/Dar_es_Salaam
 Q796669	Asia/Kolkata
 Q796739	Asia/Kolkata
@@ -3846,7 +3840,6 @@ Q812113	Asia/Manila
 Q812117	Asia/Manila
 Q812672	Asia/Shanghai
 Q812706	Africa/Luanda
-Q812731	Europe/Istanbul
 Q813337	Indian/Mauritius
 Q814033	Asia/Kolkata
 Q814616	Asia/Shanghai
@@ -3897,7 +3890,6 @@ Q835810	America/Chicago
 Q836147	Asia/Jakarta
 Q836527	Asia/Kolkata
 Q836836	Asia/Tokyo
-Q836846	Europe/Istanbul
 Q837035	America/Guatemala
 Q837425	Asia/Shanghai
 Q838033	Asia/Jakarta
@@ -3983,7 +3975,6 @@ Q855724	Asia/Phnom_Penh
 Q855997	Asia/Karachi
 Q856003	Asia/Kuala_Lumpur
 Q856151	Africa/Lusaka
-Q857107	Europe/Istanbul
 Q857746	Asia/Kolkata
 Q858120	America/Asuncion
 Q858250	Asia/Shanghai
@@ -4074,7 +4065,6 @@ Q929190	Asia/Shanghai
 Q930230	Asia/Shanghai
 Q931560	America/Sao_Paulo
 Q932699	America/Panama
-Q932886	Europe/Istanbul
 Q933380	America/Sao_Paulo
 Q933866	Asia/Shanghai
 Q934465	Asia/Shanghai
@@ -4223,7 +4213,6 @@ Q990001	America/Hermosillo
 Q990007	America/Monterrey
 Q990080	Africa/Maputo
 Q990115	Africa/Casablanca
-Q990218	Europe/Istanbul
 Q990403	Europe/Lisbon
 Q990448	Europe/Lisbon
 Q990706	America/La_Paz
@@ -4406,7 +4395,6 @@ Q1020474	Asia/Shanghai
 Q1020490	Asia/Karachi
 Q1020637	Asia/Tehran
 Q1020643	Europe/Istanbul
-Q1020646	Europe/Istanbul
 Q1020674	Asia/Manila
 Q1020688	Asia/Manila
 Q1020696	Asia/Manila
@@ -4432,7 +4420,6 @@ Q1022983	Asia/Shanghai
 Q1023067	Asia/Shanghai
 Q1023098	Asia/Shanghai
 Q1023116	Asia/Shanghai
-Q1023140	Europe/Istanbul
 Q1023359	America/Guatemala
 Q1023364	America/Guatemala
 Q1023393	America/Guatemala
@@ -4805,7 +4792,6 @@ Q1487593	Asia/Kolkata
 Q1491106	Africa/Abidjan
 Q1494067	America/Argentina/Cordoba
 Q1496283	America/Argentina/Buenos_Aires
-Q1503514	Europe/Istanbul
 Q1517139	America/Caracas
 Q1525029	Asia/Manila
 Q1525057	Asia/Kolkata
@@ -4861,7 +4847,6 @@ Q1647167	Asia/Kolkata
 Q1649570	Africa/Algiers
 Q1650073	America/Sao_Paulo
 Q1650078	America/Sao_Paulo
-Q1652751	Europe/Istanbul
 Q1656936	America/Argentina/Cordoba
 Q1673881	Africa/Lagos
 Q1675245	America/Sao_Paulo
@@ -4905,12 +4890,10 @@ Q1773340	America/Sao_Paulo
 Q1774606	Asia/Kolkata
 Q1774644	America/Bogota
 Q1775128	America/Monterrey
-Q1775778	Europe/Istanbul
 Q1776774	America/Sao_Paulo
 Q1779418	Asia/Kolkata
 Q1780338	Asia/Kolkata
 Q1782406	America/Monterrey
-Q1783599	Europe/Istanbul
 Q1784050	America/Maceio
 Q1784487	Africa/Niamey
 Q1787527	Asia/Manila
@@ -5064,7 +5047,6 @@ Q2166182	Africa/Johannesburg
 Q2167452	Asia/Dhaka
 Q2176882	Europe/Istanbul
 Q2176973	Asia/Tbilisi
-Q2183942	Europe/Istanbul
 Q2191860	Africa/Casablanca
 Q2200458	Africa/Porto-Novo
 Q2201876	America/Asuncion
@@ -5078,7 +5060,6 @@ Q2235626	Asia/Kolkata
 Q2267729	Africa/Kampala
 Q2272953	Asia/Kuala_Lumpur
 Q2277161	America/Tegucigalpa
-Q2279529	Europe/Istanbul
 Q2284046	America/Indiana/Indianapolis
 Q2287264	Asia/Kolkata
 Q2288052	America/Maceio
@@ -5089,7 +5070,6 @@ Q2304045	Asia/Kolkata
 Q2304294	Africa/Luanda
 Q2306136	America/Santo_Domingo
 Q2306321	Asia/Dhaka
-Q2306513	Europe/Istanbul
 Q2309010	America/Bogota
 Q2311189	Europe/Amsterdam
 Q2314343	Asia/Kolkata
@@ -5191,7 +5171,6 @@ Q2663513	Africa/Cairo
 Q2665241	Asia/Karachi
 Q2671609	Europe/Istanbul
 Q2672649	Asia/Tehran
-Q2674097	Europe/Istanbul
 Q2677927	America/Argentina/Buenos_Aires
 Q2700395	America/Argentina/Buenos_Aires
 Q2707626	America/Argentina/Mendoza
@@ -5242,7 +5221,6 @@ Q3108251	America/Glace_Bay
 Q3113469	Africa/Abidjan
 Q3117688	America/Argentina/Mendoza
 Q3120966	Asia/Kolkata
-Q3123558	Europe/Istanbul
 Q3127824	Africa/Tunis
 Q3129405	Asia/Yangon
 Q3133884	America/Caracas
@@ -5346,7 +5324,6 @@ Q6378876	Africa/Lagos
 Q6397066	Asia/Tehran
 Q6465359	America/Argentina/Buenos_Aires
 Q6634626	Asia/Kolkata
-Q6635526	Europe/Istanbul
 Q6704302	Africa/Nairobi
 Q6735083	Africa/Lagos
 Q6784538	Africa/Cairo
@@ -5387,7 +5364,6 @@ Q13025343	Asia/Bangkok
 Q13060024	Asia/Dhaka
 Q13124930	Europe/Istanbul
 Q13139059	Asia/Karachi
-Q14489529	Europe/Istanbul
 Q14920600	America/Mexico_City
 Q15212705	Africa/Abidjan
 Q15528101	Asia/Kolkata
@@ -5395,18 +5371,6 @@ Q15554012	Africa/Dar_es_Salaam
 Q16039783	Asia/Kolkata
 Q16123684	Asia/Riyadh
 Q16191180	America/Los_Angeles
-Q16251875	Europe/Istanbul
-Q16258125	Europe/Istanbul
-Q16834782	Europe/Istanbul
-Q16836177	Europe/Istanbul
-Q16841546	Europe/Istanbul
-Q16848468	Europe/Istanbul
-Q16852358	Europe/Istanbul
-Q16895027	Europe/Istanbul
-Q16897309	Europe/Istanbul
-Q16957471	Europe/Istanbul
-Q16960466	Europe/Istanbul
-Q16968873	Europe/Istanbul
 Q17122629	Africa/Luanda
 Q17396881	Europe/Istanbul
 Q18481888	America/Mexico_City

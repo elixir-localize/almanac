@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file. This projec
 
 ### Added
 
-* `Almanac.Places` answers with every place a name can mean, among about 5,500 cities and every country and state, each with its time zone. It needs the optional `exqlite`.
+* `Almanac.Places` answers with every place a name can mean, among about 5,400 cities and every country and state, each with its time zone. It needs the optional `exqlite`.
 
 * `Almanac.Zones` knows 16 more large cities, such as Osaka and Barcelona, and 44 states that keep one time zone, such as California.
 

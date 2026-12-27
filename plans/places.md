@@ -140,6 +140,8 @@ Capitals, and every city IANA names a zone for, are taken whatever their populat
 
 * **A second entry for one city** — Kota Semarang.
 
+* **A district of a Turkish city** — Konak in İzmir, Çankaya in Ankara and 34 more. Wikidata calls each a town, as it does Tarsus and Kuşadası, so no class tells them apart. A town with a center of its own stays, though it is a district in law.
+
 The other entries below 1,000,000 people have not been read one by one.
 
 ### Choices in the rule
@@ -276,11 +278,11 @@ A separate package, `almanac_places`, was considered. It would keep the download
 
 * [ ] **Look into the 33 coordinates** — find out which source is wrong where they are more than 50 km apart.
 
-* [ ] **Districts of Turkish cities** — Konak, Çankaya and some others are in beside the city they are in, because Wikidata classes them as more than a district. Decide whether they go.
-
 * [ ] **States with no zone** — those of Russia, Mexico, Indonesia, Kazakhstan and others with several zones are not written down.
 
 ### Done
+
+* [x] **Drop the districts of Turkish cities** — 36, such as Konak and Çankaya. 2026-12-28.
 
 * [x] **Give states a zone** — by hand, in `Almanac.Regions`, with 44 of them in `Almanac.Zones`. 2026-12-28.
 

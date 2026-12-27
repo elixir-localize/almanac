@@ -112,7 +112,6 @@ exclude	Q23990454	Vigo City	a second entry for Vigo
 add	Q236680	Toshima	a special ward of Tokyo that is also classed as a neighbourhood	
 territories	Q168652	Hargeisa	its country has no code in Wikidata	SO
 territories	Q173310	Kirkuk	its country has no code in Wikidata	IQ
-territories	Q990218	Yenişehir	its country has no code in Wikidata	TR
 exclude	Q1882267	Avellaneda Partido	a second entry for Avellaneda	
 exclude	Q23984578	Las Palmas de Gran Canaria	a second entry for Las Palmas	
 exclude	Q133458081	Palma	a second entry for Palma de Mallorca	
@@ -140,3 +139,40 @@ exclude	Q1013648	Letopolis	an ancient city
 exclude	Q13695	Tenochtitlan	an ancient city, now Mexico City	
 exclude	Q3695586	Kansai Science City	a development zone	
 territories	Q191718	Berbera	its country has no code in Wikidata	SO
+exclude	Q1020646	Çankaya	a district of Ankara	
+exclude	Q1503514	Muratpaşa	a district of Antalya	
+exclude	Q1783599	Konyaaltı	a district of Antalya	
+exclude	Q16852358	Karesi	a district of Balıkesir	
+exclude	Q1023140	Osmangazi	a district of Bursa	
+exclude	Q2183942	Nilüfer	a district of Bursa	
+exclude	Q16895027	Merkezefendi	a district of Denizli	
+exclude	Q812731	Bağlar	a district of Diyarbakır	
+exclude	Q690433	Kayapınar	a district of Diyarbakır	
+exclude	Q990218	Yenişehir	a district of Diyarbakır	
+exclude	Q130470	Odunpazarı	a district of Eskişehir	
+exclude	Q16834782	Defne	a district of Antakya	
+exclude	Q417000	Akdeniz	a district of Mersin	
+exclude	Q2306513	Toroslar	a district of Mersin	
+exclude	Q1652751	Yenişehir	a district of Mersin	
+exclude	Q932886	Kadıköy	a district of Istanbul	
+exclude	Q673073	Eyüpsultan	a district of Istanbul	
+exclude	Q459495	Beşiktaş	a district of Istanbul	
+exclude	Q794351	Beykoz	a district of Istanbul	
+exclude	Q857107	Sarıyer	a district of Istanbul	
+exclude	Q2279529	Konak	a district of İzmir	
+exclude	Q836846	Talas	a district of Kayseri	
+exclude	Q2674097	Selçuklu	a district of Konya	
+exclude	Q3123558	Karatay	a district of Konya	
+exclude	Q1775778	Yeşilyurt	a district of Malatya	
+exclude	Q16836177	Dulkadiroğlu	a district of Kahramanmaraş	
+exclude	Q16960466	Onikişubat	a district of Kahramanmaraş	
+exclude	Q16251875	Artuklu	a district of Mardin	
+exclude	Q14489529	Altınordu	a district of Ordu	
+exclude	Q16897309	Süleymanpaşa	a district of Tekirdağ	
+exclude	Q16258125	Ortahisar	a district of Trabzon	
+exclude	Q16841546	Haliliye	a district of Şanlıurfa	
+exclude	Q16957471	Eyyübiye	a district of Şanlıurfa	
+exclude	Q6635526	Karaköprü	a district of Şanlıurfa	
+exclude	Q16848468	İpekyolu	a district of Van	
+exclude	Q16968873	Tuşba	a district of Van	
+territories	Q1410	Gibraltar	Wikidata has it in the United Kingdom	GI

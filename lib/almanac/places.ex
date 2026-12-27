@@ -25,7 +25,7 @@ defmodule Almanac.Places do
   ## Which cities
 
   Those of 100,000 people or more, every capital, and every city IANA names a
-  time zone for: some 5,500 in all. China's counties are left out, and so are the
+  time zone for: some 5,400 in all. China's counties are left out, and so are the
   districts of a city, though not the special wards of Tokyo.
 
   ## Which names

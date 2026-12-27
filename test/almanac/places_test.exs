@@ -81,6 +81,17 @@ defmodule Almanac.PlacesTest do
     assert ["Q956", "zh", "北京"] in names
   end
 
+  test "every city has a country" do
+    countries = MapSet.new(Localize.Territory.individual_territories(), &Atom.to_string/1)
+
+    for [_id, _latitude, _longitude, _population, territories, _state, name] <-
+          Files.read("cities.tsv") do
+      codes = String.split(territories)
+      assert match?([_ | _], codes), "#{name} has no country"
+      assert Enum.all?(codes, &(&1 in countries)), "#{name} is in #{territories}"
+    end
+  end
+
   test "a city has the country CLDR gives it" do
     for {name, territory} <- [{"Amsterdam", :NL}, {"Hong Kong", :HK}, {"Taipei", :TW}] do
       {:ok, places} = Places.resolve(name)
@@ -89,8 +100,11 @@ defmodule Almanac.PlacesTest do
   end
 
   test "what the rule for cities gets wrong is put right" do
-    {:ok, places} = Places.resolve("East Berlin")
-    assert places == []
+    for name <- ["East Berlin", "Konak", "Çankaya", "Kadıköy"] do
+      {:ok, places} = Places.resolve(name)
+      assert {name, Enum.filter(places, &(&1.kind == :city))} == {name, []}
+    end
+
     {:ok, [veracruz | _others]} = Places.resolve("Veracruz")
     assert veracruz.population < 1_000_000
   end
