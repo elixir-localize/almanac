@@ -56,6 +56,18 @@ iex> Almanac.Places.resolve("breakfast")
 {:ok, []}
 ```
 
+## Finding a country
+
+A country is found by its name, and by the short and other names CLDR has for it, such as `UK` and `Turkey`:
+
+```elixir
+iex> for name <- ["United Kingdom", "UK", "USA", "Turkey"] do
+...>   {:ok, [country]} = Almanac.Places.resolve(name)
+...>   country.id
+...> end
+[:GB, :GB, :US, :TR]
+```
+
 ## Finding an airport
 
 The airport codes `Almanac.Zones` knows are here with the coordinates of the airport, whose `:kind` is `:airport`:
@@ -121,4 +133,4 @@ The time zone of each city is worked out from [OpenStreetMap](https://www.openst
 Contains information from OpenStreetMap, © OpenStreetMap contributors, which is made available under the Open Database License (ODbL).
 ```
 
-A release has the file in it whether or not the application uses `Almanac.Places`. The license itself is in [LICENSE.md](https://github.com/elixir-localize/almanac/blob/v0.2.1/LICENSE.md), and says what it asks in full.
+A release has the file in it whether or not the application uses `Almanac.Places`. The license itself is in [LICENSE.md](https://github.com/elixir-localize/almanac/blob/v0.2.2/LICENSE.md), and says what it asks in full.

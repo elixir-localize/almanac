@@ -6,7 +6,11 @@ The design is in LocalizePad's [plans/three-layers.md](https://github.com/elixir
 
 * [ ] **Look into 33 coordinates** — Wikidata and OpenStreetMap put these cities more than 50 km apart, and one of them is wrong. Analysis in [plans/places.md](plans/places.md).
 
+* [ ] **Smaller cities** — Tromsø and Portland in Maine have fewer than 100,000 people and are not here, so a caller cannot tell that Portland is ambiguous. A limit of 50,000 is to be measured before it is decided.
+
 ## Done
+
+* [x] **Know countries by their short names** — `Almanac.Places` reads `UK`, `USA` and CLDR's other names. 2026-12-28.
 
 * [x] **Know where the airports are** — `Almanac.Places` answers the 28 codes of `Almanac.Zones`. 2026-12-28, v0.2.1.
 

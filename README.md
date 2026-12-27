@@ -149,4 +149,4 @@ Full API documentation is on [HexDocs](https://hexdocs.pm/almanac).
 
 ## License
 
-Apache License 2.0. The IANA time zone table and the cities from Wikidata are in the public domain, and the time zones of the cities, from OpenStreetMap, are under the Open Database License 1.0. See [LICENSE.md](https://github.com/elixir-localize/almanac/blob/v0.2.1/LICENSE.md).
+Apache License 2.0. The IANA time zone table and the cities from Wikidata are in the public domain, and the time zones of the cities, from OpenStreetMap, are under the Open Database License 1.0. See [LICENSE.md](https://github.com/elixir-localize/almanac/blob/v0.2.2/LICENSE.md).

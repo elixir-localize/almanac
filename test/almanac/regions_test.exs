@@ -77,6 +77,37 @@ defmodule Almanac.RegionsTest do
     assert Enum.reject(with_zone, &(&1.zone in known)) == []
   end
 
+  test "a country has its short and its other names" do
+    for {name, locale, territory} <- [
+          {"UK", :en, :GB},
+          {"uk", :de, :GB},
+          {"U.K.", :en, :GB},
+          {"US", :en, :US},
+          {"USA", :en, :US},
+          {"U.S.", :en, :US},
+          {"USA", :ja, :US},
+          {"EE. UU.", :es, :US},
+          {"英国", :ja, :GB},
+          {"Turkey", :en, :TR},
+          {"Ivory Coast", :en, :CI},
+          {"Elfenbeinküste", :de, :CI}
+        ] do
+      assert {^name, [%{kind: :territory, id: ^territory}]} = {name, Regions.find(name, locale)}
+    end
+  end
+
+  # A short name that two countries shared would answer with both.
+  test "a name of a country means that country alone" do
+    shared =
+      for locale <- [:en, :de, :fr, :es, :ja],
+          {{:folded, name}, places} <- Regions.rows(locale),
+          [_, _ | _] = countries <- [Enum.filter(places, &(&1.kind == :territory))] do
+        {locale, name, Enum.map(countries, & &1.id)}
+      end
+
+    assert shared == []
+  end
+
   test "a place that is a country and a part of one is here once" do
     assert [%{id: :PR, kind: :territory}] = Regions.find("Puerto Rico", :en)
     assert [%{id: :TW, kind: :territory}] = Regions.find("Taiwan", :en)

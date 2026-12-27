@@ -34,7 +34,8 @@ defmodule Almanac.Places do
   Its larger languages name nearly every city and its smaller ones few: Croatian
   has a name for about four in ten. English names are read in every locale, so a
   city with no name in the reader's language is still found by its English one.
-  The names of countries and states are CLDR's.
+  The names of countries and states are CLDR's, and a country has its short and
+  other names too, such as `UK` and `Turkey`.
 
   A name is matched with its accents folded, as `Almanac.Name.fold/1` does, so
   `San Jose` finds the city in California and `San José` in Costa Rica.

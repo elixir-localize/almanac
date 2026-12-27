@@ -214,6 +214,13 @@ defmodule Almanac.Regions do
     usvi: :VI
   }
 
+  # What CLDR calls a country: its name, the one for where there is little room,
+  # as `UK` is, and another it goes by, as Turkey is. Most have the first alone.
+  @styles [:standard, :short, :variant]
+
+  # Short names CLDR has not, or writes without the stops. Read in every locale.
+  @abbreviations [{"USA", :US}, {"U.S.", :US}, {"U.S.A.", :US}, {"U.K.", :GB}]
+
   # Parts of a country ISO has together under a code of their own.
   @within %{nlbq1: :BQ, nlbq2: :BQ, nlbq3: :BQ, no21: :SJ, no22: :SJ}
 
@@ -447,7 +454,7 @@ defmodule Almanac.Regions do
   @doc false
   @impl Table
   def rows(locale_id) do
-    names = Enum.uniq(territories(locale_id) ++ territories(:en))
+    names = Enum.uniq(territories(locale_id) ++ territories(:en) ++ abbreviations())
     states = Enum.uniq(subdivisions(locale_id) ++ subdivisions(:en))
 
     found =
@@ -478,7 +485,14 @@ defmodule Almanac.Regions do
 
   defp territories(locale_id) do
     for territory <- Territory.individual_territories(),
-        {:ok, name} <- [Territory.display_name(territory, locale: locale_id)] do
+        style <- @styles,
+        {:ok, name} <- [Territory.display_name(territory, locale: locale_id, style: style)] do
+      country(territory, name)
+    end
+  end
+
+  defp abbreviations do
+    for {name, territory} <- @abbreviations do
       country(territory, name)
     end
   end

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.2.2] — Unreleased
+
+### Added
+
+* `Almanac.Places` knows a country by its short and its other names, such as `UK`, `US`, `USA`, Turkey and Ivory Coast, in the reader's language and in English.
+
 ## [v0.2.1] — 2026-12-28
 
 ### Added
