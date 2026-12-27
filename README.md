@@ -1,10 +1,12 @@
 # Almanac
 
-Almanac answers what a reader means by a name, in their own language. `Tokio` is the time zone `Asia/Tokyo` to a German reader, `yen japonais` is the currency `:JPY` to a French one, and `週間` is the unit `week` to a Japanese one. The names come from the [Unicode CLDR](https://cldr.unicode.org), through [Localize](https://hexdocs.pm/localize).
+Almanac answers what a reader means by a name, in their own language. `Tokio` is the time zone `Asia/Tokyo` to a German reader, `yen japonais` is the currency `:JPY` to a French one, and `週間` is the unit `week` to a Japanese one. The names come from the [Unicode CLDR](https://cldr.unicode.org), through [Localize](https://hexdocs.pm/localize), and those of the larger cities from [Wikidata](https://www.wikidata.org).
 
 ## Features
 
 * **Time zones and cities** — a city, a country or an airport code gives an IANA time zone, and a zone gives the coordinates of its city.
+
+* **Places** — a name gives every place it can mean, among about 5,500 cities and every country and state, each with its time zone.
 
 * **Currencies** — a name in the singular or the plural gives an ISO 4217 code.
 
@@ -25,7 +27,7 @@ Requires **Elixir 1.20** or later on **OTP 27** or later.
 ```elixir
 def deps do
   [
-    {:almanac, "~> 0.1"}
+    {:almanac, "~> 0.2"}
   ]
 end
 ```
@@ -88,6 +90,27 @@ iex> Almanac.Weekdays.resolve("mon", :fr)
 :error
 ```
 
+## Places
+
+`Almanac.Places` answers with every place a name can mean, the most populous first. The cities are in a SQLite file that comes with Almanac, and reading it needs [exqlite](https://hexdocs.pm/exqlite), which is an optional dependency:
+
+```elixir
+def deps do
+  [
+    {:almanac, "~> 0.2"},
+    {:exqlite, "~> 0.44"}
+  ]
+end
+```
+
+```elixir
+iex> {:ok, [munich | _others]} = Almanac.Places.resolve("München", :de)
+iex> {munich.zone, munich.territories, munich.subdivision}
+{"Europe/Berlin", [:DE], :deby}
+```
+
+The time zones of the cities are worked out from OpenStreetMap, whose contributors have to be credited by an application that is shipped with them or shows them to the public. [Finding places](https://hexdocs.pm/almanac/places.html) has the words to use.
+
 ## Calendars
 
 `Almanac.Calendars` answers with the calendar modules of [Calendrical](https://hexdocs.pm/calendrical), which is an optional dependency. Add it to use them:
@@ -95,7 +118,7 @@ iex> Almanac.Weekdays.resolve("mon", :fr)
 ```elixir
 def deps do
   [
-    {:almanac, "~> 0.1"},
+    {:almanac, "~> 0.2"},
     {:calendrical, "~> 2.6"}
   ]
 end
@@ -108,11 +131,13 @@ iex> Almanac.Calendars.resolve("jüdischer Kalender", :de)
 
 ## Supervision
 
-Almanac keeps its names in a table that one supervised process owns, and starts it with your application. To run it in your own supervision tree instead, see [Almanac.Supervisor](https://hexdocs.pm/almanac/Almanac.Supervisor.html).
+Almanac keeps its names in a table that one supervised process owns, and reads its places through another. It starts both with your application. To run them in your own supervision tree instead, see [Almanac.Supervisor](https://hexdocs.pm/almanac/Almanac.Supervisor.html).
 
 ## Documentation
 
 * [Matching names](https://hexdocs.pm/almanac/matching_names.html) — what is folded, what is not, and why removing the accents yourself goes wrong.
+
+* [Finding places](https://hexdocs.pm/almanac/places.html) — which module to use, how to choose between two places of one name, and the credit the data asks for.
 
 * [Almanac](https://hexdocs.pm/almanac/Almanac.html) — the datasets, and how a name is matched.
 
@@ -124,4 +149,4 @@ Full API documentation is on [HexDocs](https://hexdocs.pm/almanac).
 
 ## License
 
-Apache License 2.0. The IANA time zone table it includes is in the public domain. See [LICENSE.md](https://github.com/elixir-localize/almanac/blob/v0.1.1/LICENSE.md).
+Apache License 2.0. The IANA time zone table and the cities from Wikidata are in the public domain, and the time zones of the cities, from OpenStreetMap, are under the Open Database License 1.0. See [LICENSE.md](https://github.com/elixir-localize/almanac/blob/v0.2.0/LICENSE.md).

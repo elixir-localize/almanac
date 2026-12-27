@@ -6,15 +6,16 @@ defmodule Almanac do
   names: `Tokio` is the time zone `Asia/Tokyo` to a German reader, `yen
   japonais` the currency `:JPY` to a French one, and `週間` the unit `week` to a
   Japanese one. The names are those of the Unicode CLDR, read through
-  [Localize](https://hexdocs.pm/localize), and the places are those of the IANA
-  time zone database.
+  [Localize](https://hexdocs.pm/localize), and the cities are those of the IANA
+  time zone database and of Wikidata.
 
   ## The datasets of names
 
   Each is a module with the same lookup: `resolve/2` answers what a name means
   and `maximum_length/1` how long a name can be.
 
-  * `Almanac.Zones` — large cities, countries and airport codes, to a time zone.
+  * `Almanac.Zones` — large cities, countries, some states and airport codes, to
+    a time zone.
 
   * `Almanac.Cities` — every city IANA names a time zone for, and where it is.
 
@@ -25,6 +26,12 @@ defmodule Almanac do
   * `Almanac.Weekdays` and `Almanac.Months` — to a number.
 
   * `Almanac.Calendars` — calendars, to a calendar module.
+
+  ## Every place a name can mean
+
+  `Almanac.Places` knows thousands of cities, and every country and state. A name
+  can mean several of them, so `Almanac.Places.resolve/2` answers with a list. It
+  needs the optional `:exqlite` dependency.
 
   ## Two other questions
 

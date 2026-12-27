@@ -2,7 +2,7 @@ defmodule Almanac.SupervisorTest do
   # Not async: it stops the application every other test looks names up in.
   use ExUnit.Case, async: false
 
-  alias Almanac.{Table, Zones}
+  alias Almanac.{Places, Table, Zones}
 
   test "an application can supervise Almanac itself" do
     ExUnit.CaptureLog.capture_log(fn -> Application.stop(:almanac) end)
@@ -14,6 +14,7 @@ defmodule Almanac.SupervisorTest do
 
     assert owner == Process.whereis(Almanac.Supervisor)
     assert Zones.resolve("Tokio", :de) == {:ok, "Asia/Tokyo"}
+    assert {:ok, [_vienna | _others]} = Places.resolve("Wien", :de)
 
     # So that the application can have the name back.
     stop_supervised!(Almanac.Supervisor)

@@ -1,7 +1,7 @@
 defmodule Almanac.MixProject do
   use Mix.Project
 
-  @version "0.1.1"
+  @version "0.2.0"
   @source_url "https://github.com/elixir-localize/almanac"
 
   def project do
@@ -33,7 +33,7 @@ defmodule Almanac.MixProject do
     ]
   end
 
-  # `mix/` has the task that fetches IANA's table of cities, which is for
+  # `mix/` has the tasks that download the data and build its files, which are for
   # maintaining this package and not for using it.
   defp elixirc_paths(:prod) do
     ["lib"]
@@ -59,10 +59,17 @@ defmodule Almanac.MixProject do
       # `Almanac.Calendars` answers with its modules and calls none of them.
       {:calendrical, "~> 2.6", optional: true},
 
+      # `Almanac.Places` keeps its cities in a SQLite file. Nothing else uses it.
+      {:exqlite, "~> 0.44", optional: true},
+
       # The tests ask it whether it knows every zone the cities are filed under.
       {:tz, "~> 0.28", only: [:dev, :test]},
 
-      # For `mix almanac.download_cities`.
+      # For `mix almanac.download_places`, which asks it for the time zone of
+      # each city.
+      {:tz_world, "~> 2.5", only: :dev, runtime: false},
+
+      # For the tasks that download data.
       {:req, "~> 0.5", only: [:dev, :test]},
       {:ex_doc, "~> 0.38", only: [:dev, :release], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
@@ -71,24 +78,41 @@ defmodule Almanac.MixProject do
   end
 
   # Locale data is downloaded and not kept here, and a locale without it is
-  # answered in English, so the tests fetch it before they start.
+  # answered in English, so the tests fetch it before they start. The files of
+  # places are built and not kept here, so they are built before the tests, and
+  # before the package that has them in it.
+  #
+  # That is a command of its own for the package, because compiling in the same one
+  # takes Hex's modules off the code path.
   defp aliases do
     [
-      test: ["localize.download_locales", "test"]
+      test: ["localize.download_locales", "almanac.build_places", "test"],
+      "hex.build": ["cmd mix almanac.build_places", "hex.build"],
+      "hex.publish": ["cmd mix almanac.build_places", "hex.publish"]
     ]
   end
 
   defp description do
-    "What a reader means by a name, in their own language: time zones, cities, currencies, " <>
+    "What a reader means by a name, in their own language: time zones, places, currencies, " <>
       "units, months, weekdays and calendars, matched by their CLDR names."
   end
 
   defp package do
     [
       maintainers: ["Kip Cole"],
-      licenses: ["Apache-2.0"],
+      licenses: ["Apache-2.0", "CC0-1.0", "ODbL-1.0"],
       links: links(),
-      files: ["lib", "priv/iana", "mix.exs", "README*", "CHANGELOG*", "LICENSE*"]
+      files: [
+        "lib",
+        "priv/iana",
+        "priv/places/places.db",
+        "priv/places/zones.db",
+        "priv/places/zone_names.tsv",
+        "mix.exs",
+        "README*",
+        "CHANGELOG*",
+        "LICENSE*"
+      ]
     ]
   end
 
@@ -104,7 +128,13 @@ defmodule Almanac.MixProject do
     [
       source_ref: "v#{@version}",
       main: "readme",
-      extras: ["README.md", "guides/matching_names.md", "CHANGELOG.md", "LICENSE.md"],
+      extras: [
+        "README.md",
+        "guides/matching_names.md",
+        "guides/places.md",
+        "CHANGELOG.md",
+        "LICENSE.md"
+      ],
       formatters: ["html", "markdown"],
       groups_for_modules: groups_for_modules()
     ]
@@ -121,6 +151,11 @@ defmodule Almanac.MixProject do
         Almanac.Weekdays,
         Almanac.Zones
       ],
+      Places: [
+        Almanac.Place,
+        Almanac.Places,
+        Almanac.Places.UnavailableError
+      ],
       "Other questions": [
         Almanac.CalendarNames,
         Almanac.HourMarkers
@@ -135,7 +170,9 @@ defmodule Almanac.MixProject do
       Internals: [
         Almanac.Locales,
         Almanac.Names,
+        Almanac.Places.Store,
         Almanac.Point,
+        Almanac.Regions,
         Almanac.Table,
         Almanac.ZoneTable
       ]

@@ -27,3 +27,7 @@ almanac-*.tar
 # Per-session working context for Claude Code; never committed
 CLAUDE.local.md
 .claude/
+
+# Built from data/places by `mix almanac.build_places`.
+/priv/places/*.db
+/priv/places/*.db.new

@@ -17,6 +17,47 @@ defmodule Almanac.ZonesTest do
     assert Zones.resolve("reykjavik", :de) == {:ok, "Atlantic/Reykjavik"}
   end
 
+  test "a city that shares another's zone is known in the reader's language" do
+    for {name, locale, zone} <- [
+          {"München", :de, "Europe/Berlin"},
+          {"Munich", :de, "Europe/Berlin"},
+          {"Mailand", :de, "Europe/Rome"},
+          {"Pékin", :fr, "Asia/Shanghai"},
+          {"北京", :ja, "Asia/Shanghai"},
+          {"大阪", :ja, "Asia/Tokyo"},
+          {"Barcelona", :en, "Europe/Madrid"},
+          {"Bangalore", :en, "Asia/Kolkata"},
+          {"Las Vegas", :en, "America/Los_Angeles"},
+          {"Kiev", :en, "Europe/Kyiv"}
+        ] do
+      assert {name, Zones.resolve(name, locale)} == {name, {:ok, zone}}
+    end
+  end
+
+  test "every city written down has a name" do
+    path = Application.app_dir(:almanac, "priv/places/zone_names.tsv")
+
+    named =
+      for line <- path |> File.read!() |> String.split("\n", trim: true),
+          ["Q" <> _number = id, _locale, _name] <- [String.split(line, "\t")],
+          uniq: true do
+        id
+      end
+
+    assert Enum.sort(named) == Enum.sort(Map.keys(Zones.cities()))
+  end
+
+  test "a state that keeps one zone has it, unless its name is another word" do
+    assert Zones.resolve("California") == {:ok, "America/Los_Angeles"}
+    assert Zones.resolve("Kalifornien", :de) == {:ok, "America/Los_Angeles"}
+    assert Zones.resolve("Hawaii") == {:ok, "Pacific/Honolulu"}
+    assert Zones.resolve("Queensland") == {:ok, "Australia/Brisbane"}
+
+    for name <- ["Texas", "Virginia", "Victoria", "Georgia (state)", "Portland"] do
+      assert {name, Zones.resolve(name)} == {name, :error}
+    end
+  end
+
   test "a country with several zones is not one, unless it is written down here" do
     assert Zones.resolve("Vereinigte Staaten", :de) == :error
     assert Zones.resolve("usa", :de) == {:ok, "America/New_York"}

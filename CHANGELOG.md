@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.2.0] — Unreleased
+
+### Added
+
+* `Almanac.Places` answers with every place a name can mean, among about 5,500 cities and every country and state, each with its time zone. It needs the optional `exqlite`.
+
+* `Almanac.Zones` knows 16 more large cities, such as Osaka and Barcelona, and 44 states that keep one time zone, such as California.
+
+* A guide, [Finding places](https://hexdocs.pm/almanac/places.html).
+
+### Changed
+
+* The package includes data from OpenStreetMap, under the Open Database License. An application that is shipped with it or shows it has to credit OpenStreetMap's contributors.
+
+### Fixed
+
+* `Almanac.Zones` knows a city that shares another's zone in the reader's language, and not only in English: `München` and `Mailand`.
+
 ## [v0.1.1] — 2026-12-27
 
 ### Added

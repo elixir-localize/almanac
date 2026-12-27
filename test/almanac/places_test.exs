@@ -1,0 +1,143 @@
+defmodule Almanac.PlacesTest do
+  use ExUnit.Case, async: true
+
+  alias Almanac.{Name, Place, Places}
+  alias Almanac.Places.Files
+
+  doctest Almanac.Places
+  doctest_file("guides/places.md")
+
+  # What each must mean first, in several languages.
+  @known [
+    {"Osaka", :en, "Q35765", "Asia/Tokyo"},
+    {"Barcelona", :en, "Q1492", "Europe/Madrid"},
+    {"Bangalore", :en, "Q1355", "Asia/Kolkata"},
+    {"Shenzhen", :en, "Q15174", "Asia/Shanghai"},
+    {"Hamburg", :en, "Q1055", "Europe/Berlin"},
+    {"Lyon", :en, "Q456", "Europe/Paris"},
+    {"Geneva", :en, "Q71", "Europe/Zurich"},
+    {"Manchester", :en, "Q18125", "Europe/London"},
+    {"Edinburgh", :en, "Q23436", "Europe/London"},
+    {"Cape Town", :en, "Q5465", "Africa/Johannesburg"},
+    {"Philadelphia", :en, "Q1345", "America/New_York"},
+    {"Atlanta", :en, "Q23556", "America/New_York"},
+    {"Las Vegas", :en, "Q23768", "America/Los_Angeles"},
+    {"San Diego", :en, "Q16552", "America/Los_Angeles"},
+    {"Austin", :en, "Q16559", "America/Chicago"},
+    {"Ottawa", :en, "Q1930", "America/Toronto"},
+    {"München", :de, "Q1726", "Europe/Berlin"},
+    {"Mailand", :de, "Q490", "Europe/Rome"},
+    {"Pékin", :fr, "Q956", "Asia/Shanghai"},
+    {"Londres", :es, "Q84", "Europe/London"},
+    {"大阪", :ja, "Q35765", "Asia/Tokyo"},
+    {"パリ", :ja, "Q90", "Europe/Paris"},
+    {"Dhanbad", :en, "Q244159", "Asia/Kolkata"},
+    {"Shibuya", :en, "Q193638", "Asia/Tokyo"},
+    {"Nice", :en, "Q33959", "Europe/Paris"},
+    {"Reykjavik", :en, "Q1764", "Atlantic/Reykjavik"}
+  ]
+
+  test "a city is found in the reader's language, with its time zone" do
+    for {name, locale, id, zone} <- @known do
+      assert {^name, {:ok, [%Place{kind: :city, id: ^id, zone: ^zone} | _others]}} =
+               {name, Places.resolve(name, locale)}
+    end
+  end
+
+  test "a city has its coordinates, population, country and state" do
+    {:ok, [munich | _others]} = Places.resolve("München", :de)
+    {longitude, latitude} = munich.coordinates
+
+    assert_in_delta longitude, 11.58, 0.1
+    assert_in_delta latitude, 48.14, 0.1
+    assert munich.population > 1_000_000
+    assert munich.territories == [:DE]
+    assert munich.subdivision == :deby
+  end
+
+  test "cities that share a name are all there, and their states tell them apart" do
+    {:ok, places} = Places.resolve("Kansas City")
+    assert places |> Enum.map(& &1.subdivision) |> Enum.sort() == [:usks, :usmo]
+  end
+
+  test "a country is before a city, and a city before a state" do
+    assert {:ok, [%{id: :GE}, %{id: :usga}]} = Places.resolve("Georgia")
+    {:ok, places} = Places.resolve("New York")
+    assert [%{kind: :city, id: "Q60"} | _others] = places
+    assert %{kind: :subdivision, id: :usny} = List.last(places)
+  end
+
+  test "a name is found without its accents" do
+    assert {:ok, [%{id: "Q72"} | _others]} = Places.resolve("ZURICH", :de)
+    assert {:ok, [%{id: "Q174"} | _others]} = Places.resolve("Sao Paulo", :en)
+  end
+
+  test "a city is found without the word that says it is one" do
+    assert {:ok, [%{id: "Q34600"} | _others]} = Places.resolve("京都", :ja)
+
+    # Of languages the tests have no locale for.
+    names = MapSet.new(Files.read("names.tsv"))
+    assert ["Q8684", "ko", "서울"] in names
+    assert ["Q956", "zh", "北京"] in names
+  end
+
+  test "a city has the country CLDR gives it" do
+    for {name, territory} <- [{"Amsterdam", :NL}, {"Hong Kong", :HK}, {"Taipei", :TW}] do
+      {:ok, places} = Places.resolve(name)
+      assert %{territories: [^territory]} = Enum.find(places, &(&1.kind == :city))
+    end
+  end
+
+  test "what the rule for cities gets wrong is put right" do
+    {:ok, places} = Places.resolve("East Berlin")
+    assert places == []
+    {:ok, [veracruz | _others]} = Places.resolve("Veracruz")
+    assert veracruz.population < 1_000_000
+  end
+
+  test "anything that is not a place is answered and never raises" do
+    for name <- [
+          "",
+          " ",
+          "breakfast",
+          nil,
+          7,
+          <<255, 254>>,
+          "'; DROP TABLE name",
+          String.duplicate("a", 5000)
+        ],
+        locale <- [:de, "not a locale", nil] do
+      assert Places.resolve(name, locale) == {:ok, []}
+    end
+  end
+
+  test "the longest name bounds every name" do
+    {:ok, longest} = Places.maximum_length(:de)
+    assert longest >= String.length("Villingen-Schwenningen")
+  end
+
+  # The file is built with the folding of its time, and a lookup uses today's.
+  test "every name is kept as it is folded now" do
+    path = Application.app_dir(:almanac, "priv/places/places.db")
+    {:ok, connection} = Exqlite.Sqlite3.open(path, mode: :readonly)
+    {:ok, statement} = Exqlite.Sqlite3.prepare(connection, "SELECT folded, name FROM name")
+    {:ok, rows} = Exqlite.Sqlite3.fetch_all(connection, statement)
+    :ok = Exqlite.Sqlite3.close(connection)
+
+    assert length(rows) > 100_000
+    assert for([folded, name] <- rows, Name.fold(name) != folded, do: name) == []
+  end
+
+  test "every city has a time zone Almanac knows, and a name in English" do
+    zones = Map.new(Files.read("zones.tsv"), &List.to_tuple/1)
+
+    for [id, _latitude, _longitude, _population, _territories, _state, name] <-
+          Files.read("cities.tsv") do
+      assert is_map_key(zones, id), "#{name} (#{id}) has no time zone"
+    end
+
+    for zone <- Enum.uniq(Map.values(zones)) do
+      assert match?({:ok, _now}, DateTime.now(zone)), "#{zone} is not a time zone"
+    end
+  end
+end

@@ -4,17 +4,19 @@ defmodule Almanac.Zones do
 
   A city is named in the reader's own language and in English: `Tokio` and
   `Tokyo` are both `Asia/Tokyo` in German. A country names a zone only
-  where it has exactly one. Airport codes and a few other names are written
-  here by hand, because CLDR has no answer for them.
+  where it has exactly one, and a state or province where all of it keeps one:
+  `Kalifornien` is `America/Los_Angeles`, and Texas names none. Airport codes and
+  a few other names are written here by hand, because CLDR has no answer for them.
 
   The names are kept in `Almanac.Table`, built for a locale the first time it is
   asked for.
 
   ## Where the names come from
 
-  City and country names are CLDR's, read through Localize. The identifiers
-  are IANA's. The aliases, the countries that span several zones and the
-  airport codes are this module's own.
+  The names of countries and states are CLDR's, read through Localize, and so are
+  those of the cities that a zone is named for. Those of the other cities are
+  Wikidata's. The identifiers are IANA's. The aliases, the countries that span
+  several zones and the airport codes are this module's own.
 
   ## Why a curated list rather than every IANA city
 
@@ -23,15 +25,17 @@ defmodule Almanac.Zones do
   tail of names that collide with ordinary words. This dataset is meant to be
   offered any word of any text, where a word wrongly taken for a place does
   more harm than a place that is missed. So it is curated to the large cities
-  people write down. `Almanac.Cities` has every city IANA's table does, for text
-  that is already known to name a place.
+  people write down. For text that is already known to name a place,
+  `Almanac.Cities` has every city IANA's table does, and `Almanac.Places` has
+  thousands more and answers with every place a name can mean.
 
   """
 
   @behaviour Almanac.Names
   @behaviour Almanac.Table
 
-  alias Almanac.{Locales, Name, Names, Table}
+  alias Almanac.{Locales, Name, Names, Regions, Table}
+  alias Almanac.Places.Store
 
   # The zones this module will name. Which zones are worth naming is a product
   # judgement and stays here.
@@ -104,32 +108,138 @@ defmodule Almanac.Zones do
     "Pacific/Honolulu"
   ]
 
-  # Names that are not the zone's own city: another city sharing the zone, or a
-  # form written without its accents. CLDR cannot supply these because they are
-  # not what the zone is called — `Asia/Shanghai` is Shanghai, and somebody
-  # writing `Beijing` still means that clock.
-  @aliases %{
-    "beijing" => "Asia/Shanghai",
-    "bogota" => "America/Bogota",
-    "boston" => "America/New_York",
-    "dallas" => "America/Chicago",
-    "delhi" => "Asia/Kolkata",
-    "frankfurt" => "Europe/Berlin",
-    "hanoi" => "Asia/Ho_Chi_Minh",
-    "houston" => "America/Chicago",
-    "kiev" => "Europe/Kyiv",
-    "miami" => "America/New_York",
-    "milan" => "Europe/Rome",
-    "montreal" => "America/Toronto",
-    "mumbai" => "Asia/Kolkata",
-    "munich" => "Europe/Berlin",
-    "rio de janeiro" => "America/Sao_Paulo",
-    "san francisco" => "America/Los_Angeles",
-    "sao paulo" => "America/Sao_Paulo",
-    "seattle" => "America/Los_Angeles",
-    "tel aviv" => "Asia/Jerusalem",
-    "wellington" => "Pacific/Auckland"
+  # Large cities that share the zone of another, by their Wikidata id. CLDR has no
+  # names for them, so those are Wikidata's, in `priv/places/zone_names.tsv`. The
+  # zones are written here by hand.
+  #
+  # A city goes in only when its name means one place to most readers. `Portland`
+  # and `Washington` each name two, in different zones, and stay out.
+  @cities %{
+    # Atlanta
+    "Q23556" => "America/New_York",
+    # Austin
+    "Q16559" => "America/Chicago",
+    # Barcelona
+    "Q1492" => "Europe/Madrid",
+    # Beijing
+    "Q956" => "Asia/Shanghai",
+    # Bengaluru
+    "Q1355" => "Asia/Kolkata",
+    # Boston
+    "Q100" => "America/New_York",
+    # Cape Town
+    "Q5465" => "Africa/Johannesburg",
+    # Dallas
+    "Q16557" => "America/Chicago",
+    # Delhi
+    "Q1353" => "Asia/Kolkata",
+    # Edinburgh
+    "Q23436" => "Europe/London",
+    # Frankfurt
+    "Q1794" => "Europe/Berlin",
+    # Geneva
+    "Q71" => "Europe/Zurich",
+    # Hamburg
+    "Q1055" => "Europe/Berlin",
+    # Hanoi
+    "Q1858" => "Asia/Ho_Chi_Minh",
+    # Houston
+    "Q16555" => "America/Chicago",
+    # Las Vegas
+    "Q23768" => "America/Los_Angeles",
+    # Lyon
+    "Q456" => "Europe/Paris",
+    # Manchester
+    "Q18125" => "Europe/London",
+    # Miami
+    "Q8652" => "America/New_York",
+    # Milan
+    "Q490" => "Europe/Rome",
+    # Montreal
+    "Q340" => "America/Toronto",
+    # Mumbai
+    "Q1156" => "Asia/Kolkata",
+    # Munich
+    "Q1726" => "Europe/Berlin",
+    # Osaka
+    "Q35765" => "Asia/Tokyo",
+    # Ottawa
+    "Q1930" => "America/Toronto",
+    # Philadelphia
+    "Q1345" => "America/New_York",
+    # Rio De Janeiro
+    "Q8678" => "America/Sao_Paulo",
+    # San Diego
+    "Q16552" => "America/Los_Angeles",
+    # San Francisco
+    "Q62" => "America/Los_Angeles",
+    # Seattle
+    "Q5083" => "America/Los_Angeles",
+    # Shenzhen
+    "Q15174" => "Asia/Shanghai",
+    # Tel Aviv
+    "Q33935" => "Asia/Jerusalem",
+    # Wellington
+    "Q23661" => "Pacific/Auckland"
   }
+
+  # Older names for a zone's own city, and names written another way.
+  @aliases %{
+    "bogota" => "America/Bogota",
+    "kiev" => "Europe/Kyiv",
+    "sao paulo" => "America/Sao_Paulo"
+  }
+
+  # States and provinces that keep one time zone, which `Almanac.Regions` has.
+  # Left out are the names a word of any text could be: `Virginia` and `Victoria`
+  # are people, `Georgia` is a country, and `Washington` and `New York` are first
+  # of all cities.
+  @states [
+    :usal,
+    :usar,
+    :usca,
+    :usco,
+    :usct,
+    :ushi,
+    :usia,
+    :usil,
+    :usla,
+    :usma,
+    :usmd,
+    :usmn,
+    :usmo,
+    :usms,
+    :usmt,
+    :usnc,
+    :usnh,
+    :usnj,
+    :usnm,
+    :usoh,
+    :usok,
+    :uspa,
+    :usri,
+    :ussc,
+    :usut,
+    :usvt,
+    :uswi,
+    :uswv,
+    :uswy,
+    :caab,
+    :camb,
+    :canb,
+    :cans,
+    :auqld,
+    :ausa,
+    :autas,
+    :auwa,
+    :aunt,
+    :gbeng,
+    :gbsct,
+    :gbwls,
+    :deby,
+    :esct,
+    :esan
+  ]
 
   # Countries, using the capital's zone where the country spans several.
   @countries %{
@@ -268,21 +378,71 @@ defmodule Almanac.Zones do
   end
 
   @doc false
+  @spec cities() :: %{String.t() => String.t()}
+  def cities do
+    @cities
+  end
+
+  @doc false
   @impl Table
   def rows(locale_id) do
     # The reader's own names first, then the identifier-derived ones. A German
     # reader should be understood when they write `Tokio`, and no less when they write
     # `Tokyo` — the IANA name is what half the world's software prints, and
     # somebody pasting a booking confirmation is not switching locale first.
-    Names.rows([
-      cities(locale_id),
-      cities(:en),
-      @aliases,
-      countries(locale_id),
-      countries(:en),
-      @countries,
-      @airports
-    ])
+    [own | read_too] = city_names(locale_id)
+
+    Names.rows(
+      [cities(locale_id), own, cities(:en)] ++
+        read_too ++
+        [
+          @aliases,
+          countries(locale_id),
+          countries(:en),
+          @countries,
+          states(locale_id),
+          states(:en),
+          @airports
+        ]
+    )
+  end
+
+  # The names of the cities CLDR has none for, the reader's own first. The file is
+  # part of the package, and without it only these cities go unnamed.
+  defp city_names(locale_id) do
+    named = Enum.group_by(name_rows(), fn [_id, locale, _name] -> locale end)
+
+    for locale <- Store.locales(Atom.to_string(locale_id)) do
+      for [id, _locale, name] <- Map.get(named, locale, []),
+          zone = Map.get(@cities, id),
+          not is_nil(zone),
+          into: %{} do
+        {Name.normalize(name), zone}
+      end
+    end
+  end
+
+  defp name_rows do
+    case File.read(Application.app_dir(:almanac, "priv/places/zone_names.tsv")) do
+      {:ok, text} ->
+        for line <- String.split(text, "\n", trim: true),
+            [_id, _locale, _name] = row <- [String.split(line, "\t")],
+            not String.starts_with?(line, "#") do
+          row
+        end
+
+      {:error, _reason} ->
+        []
+    end
+  end
+
+  defp states(locale_id) do
+    for state <- @states,
+        {:ok, zone} <- [Regions.zone(state)],
+        {:ok, name} <- [Localize.Territory.Subdivision.display_name(state, locale: locale_id)],
+        into: %{} do
+      {Name.normalize(name), zone}
+    end
   end
 
   # City name to zone, in the reader's language. English is not a special

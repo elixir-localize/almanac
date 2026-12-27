@@ -1,7 +1,9 @@
 defmodule Almanac.Supervisor do
   @moduledoc """
-  Supervises the one process Almanac needs, `Almanac.Table`, which owns the
-  table its names are kept in.
+  Supervises the two processes Almanac needs: `Almanac.Table`, which owns the
+  table its names are kept in, and `Almanac.Places.Store`, which reads the cities
+  of `Almanac.Places` from their file. The second starts without a file to read
+  where the optional `:exqlite` dependency is not there.
 
   The `:almanac` application starts this supervisor, so most applications need
   do nothing.
@@ -61,6 +63,6 @@ defmodule Almanac.Supervisor do
 
   @impl Supervisor
   def init(_options) do
-    Supervisor.init([Almanac.Table], strategy: :one_for_one)
+    Supervisor.init([Almanac.Table, Almanac.Places.Store], strategy: :one_for_one)
   end
 end

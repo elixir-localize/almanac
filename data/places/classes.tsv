@@ -1,0 +1,114 @@
+# The Wikidata classes `mix almanac.download_places` chooses cities by, written
+# by hand. `below` takes in every class below the one named. The rule that reads
+# them is in `Almanac.Places.Selection`, and the reasons in plans/places.md.
+#
+# kind	scope	id	class
+city	below	Q515	city
+city	only	Q5119	capital city
+city	only	Q1093829	city in the United States
+city	only	Q108178728	national capital
+settlement	below	Q486972	human settlement
+part	below	Q4286337	city district
+part	below	Q245260	conurbation
+part	below	Q1907114	metropolitan area
+part	below	Q123705	neighborhood
+part	below	Q2983893	quarter
+part	below	Q159313	urban agglomeration
+part	below	Q137773	ward of Japan
+part	only	Q2755753	area of London
+part	only	Q782614	autonomous region
+part	only	Q180673	ceremonial county of England
+part	only	Q1577513	commune of Burundi
+part	only	Q117209621	commune of the Democratic Republic of the Congo
+part	only	Q15634531	district of Bangkok
+part	only	Q705296	district of Taiwan
+part	only	Q1147395	district of Turkey
+part	only	Q98129123	federal member state of Somalia
+part	only	Q48336	province of Turkey
+part	only	Q2824648	province of Vietnam
+part	only	Q622499	refugee camp
+part	only	Q19832617	thana of Bangladesh
+part	only	Q735428	town of China
+part	only	Q17198545	township of Illinois
+part	only	Q17201685	township of Indiana
+part	only	Q6270791	township of Missouri
+part	only	Q620471	upazila of Bangladesh
+part	only	Q5951278	urban area of the United States
+part	only	Q6644510	urban district of Vietnam
+description	only	Q15661340	ancient city
+description	only	Q902814	border city
+description	only	Q133442	city-state
+description	only	Q1187811	college town
+description	only	Q3685462	commune of Haiti
+description	only	Q828359	commuter town
+description	only	Q62049	county seat
+description	only	Q1175512	county town
+description	only	Q1357964	county town
+description	only	Q1266029	edge city
+description	only	Q1066984	financial center
+description	only	Q27554677	former capital
+description	only	Q129268952	former national capital
+description	only	Q677678	fortified town
+description	only	Q208511	global city
+description	only	Q51929311	largest city
+description	only	Q174844	megacity
+description	only	Q200250	metropolis
+description	only	Q427961	metropolis
+description	only	Q15110	metropolitan city of Italy
+description	only	Q2716259	metropolitan municipality in Turkey
+description	only	Q148837	polis
+description	only	Q2264924	port city
+description	only	Q2202509	Roman city
+description	only	Q1200957	tourist destination
+description	only	Q67123843	town divided by border
+bare	only	Q738570	central business district
+bare	only	Q748198	gay village
+bare	only	Q486972	human settlement
+bare	only	Q3257686	locality
+bare	only	Q11499971	school zone
+bare	only	Q188509	suburb
+bare	only	Q2342385	urban area
+bare	only	Q702492	urban area
+bare	only	Q15092344	urban area in Norway
+bare	only	Q12813115	urban area in Sweden
+abolished_city	only	Q1381899	city in Vietnam
+abolished_city	only	Q2112349	district-level town of Vietnam
+abolished_city	only	Q3249005	provincial city of Vietnam
+municipality	only	Q2989398	commune of Algeria
+municipality	only	Q484170	commune of France
+municipality	only	Q3192808	commune of Madagascar
+municipality	only	Q747074	comune of Italy
+municipality	only	Q1070990	county-level city of China
+municipality	only	Q105074756	municipal corporation of West Bengal
+municipality	only	Q3243765	municipality of Argentina
+municipality	only	Q3184121	municipality of Brazil
+municipality	only	Q33146843	municipality of Catalonia
+municipality	only	Q2555896	municipality of Colombia
+municipality	only	Q1872284	municipality of Guatemala
+municipality	only	Q2602693	municipality of Honduras
+municipality	only	Q5055981	council of Asturias
+municipality	only	Q2276925	municipality of Galicia
+municipality	only	Q318727	municipality of Nicaragua
+municipality	only	Q605291	municipality of Niger
+municipality	only	Q755707	municipality of Norway
+municipality	only	Q13217644	municipality of Portugal
+municipality	only	Q2074737	municipality of Spain
+municipality	only	Q6005581	municipality of the Dominican Republic
+municipality	only	Q2039348	municipality of the Netherlands
+municipality	only	Q24764	municipality of the Philippines
+municipality	only	Q123754112	municipality of the Valencian Community
+municipality	only	Q41067667	municipality of Tunisia
+municipality	only	Q2225003	special municipality
+municipality	only	Q5327704	special ward of Japan
+municipality	only	Q6754979	special-level city in North Korea
+municipality	only	Q1044880	subprefecture-level city
+municipality	only	Q134587884	town in Myanmar
+municipality	only	Q3327862	urban commune of Morocco
+not_part	only	Q738570	central business district
+not_part	only	Q1187811	college town
+not_part	only	Q3685462	commune of Haiti
+not_part	only	Q1357964	county town
+not_part	only	Q6024226	metropolitan municipality
+not_part	only	Q2716259	metropolitan municipality in Turkey
+not_part	only	Q10270157	new town (UK)
+not_part	only	Q67123843	town divided by border

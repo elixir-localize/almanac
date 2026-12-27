@@ -1,0 +1,142 @@
+# What the rule for choosing cities gets wrong, written by hand and read by
+# `mix almanac.download_places`.
+#
+# `add` takes an entry the rule misses and `exclude` leaves out one it takes.
+# `distinct` keeps an entry that would be merged with a neighbour of its name.
+# `population` replaces a figure, and an empty one says it is not known.
+# `coordinates` gives a latitude and a longitude Wikidata lacks.
+# `territories` gives the country of a city whose state does not say.
+#
+# action	id	name	reason	value
+add	Q273030	Haridwar	Wikidata has no population for it	
+add	Q182049	Rustenburg	Wikidata has no population for it	
+add	Q174916	Tartus	Wikidata has no population for it	
+add	Q244159	Dhanbad	Wikidata has no population for it	
+add	Q209698	Kolhapur	Wikidata has no population for it	
+add	Q165422	Francistown	Wikidata has no population for it	
+add	Q4789666	Kannur	Wikidata has no population for it	
+add	Q242992	Bhavnagar	Wikidata has no population for it	
+add	Q1136189	Darbhanga	Wikidata has no population for it	
+add	Q218928	Antsiranana	Wikidata has no population for it	
+add	Q139706	Panipat	Wikidata has no population for it	
+add	Q41562	Thoothukudi	Wikidata has no population for it	
+add	Q878237	Etawah	Wikidata has no population for it	
+add	Q593193	Burhanpur	Wikidata has no population for it	
+add	Q836527	Tiruppur	Wikidata has no population for it	
+add	Q659887	Kottayam	Wikidata has no population for it	
+add	Q1452991	Firozabad	Wikidata has no population for it	
+add	Q956893	Malappuram	Wikidata has no population for it	
+add	Q847606	Nagercoil	Wikidata has no population for it	
+add	Q852528	Wad Madani	Wikidata has no population for it	
+add	Q861194	Chandrapur	Wikidata has no population for it	
+add	Q817218	Karur	Wikidata has no population for it	
+add	Q978780	Vasco da Gama	Wikidata has no population for it	
+add	Q1266413	Dewas	Wikidata has no population for it	
+add	Q855122	Nanded	Wikidata has no population for it	
+add	Q33334	Sikar	Wikidata has no population for it	
+add	Q1000495	Rewa	Wikidata has no population for it	
+add	Q526757	Azamgarh	Wikidata has no population for it	
+add	Q2087713	Morbi	Wikidata has no population for it	
+add	Q1772819	Wardha	Wikidata has no population for it	
+add	Q861827	Bokaro Steel City	Wikidata has no population for it	
+add	Q1707839	Haldwani	Wikidata has no population for it	
+add	Q1487593	Rampur	Wikidata has no population for it	
+add	Q1006355	Sagar	Wikidata has no population for it	
+add	Q861248	Bulandshahr	Wikidata has no population for it	
+add	Q593256	Kurukshetra	Wikidata has no population for it	
+add	Q639421	Pondicherry	Wikidata has no population for it	
+add	Q131662	Polokwane	Wikidata has no population for it	
+add	Q185591	Pietermaritzburg	Wikidata has no population for it	
+add	Q41561	Sonipat	Wikidata has no population for it	
+add	Q1015631	Welkom	Wikidata has no population for it	
+add	Q1015647	Klerksdorp	Wikidata has no population for it	
+add	Q874262	Ladysmith	Wikidata has no population for it	
+add	Q1011190	Taiping	Wikidata has no population for it	
+add	Q1922248	Navsari	Wikidata has no population for it	
+add	Q208389	Sabha	Wikidata has no population for it	
+add	Q325164	Kayes	Wikidata has no population for it	
+add	Q506578	Baidoa	Wikidata has no population for it	
+add	Q2750772	Nnewi	Wikidata has no population for it	
+add	Q57818	Huai'an	Wikidata has no coordinates for it	
+add	Q2141	Halifax	The city is classed as a metropolitan area	
+add	Q12273	Gijón	Classed only as a council of Asturias	
+add	Q1025408	Ernakulam	Classed only as a neighborhood	
+add	Q1003502	Secunderabad	Classed only as a zone of Hyderabad	
+exclude	Q20148959	San Pedro Zacachimalpa	A town with the population of a metropolitan area	
+exclude	Q65082202	Tanke	A part of Ilorin with a population that is not its own	
+exclude	Q188011	Santo Domingo	A small commune in Chile with a population that is not its own	
+exclude	Q24697413	Dagbon	A kingdom	
+exclude	Q974323	Murang'a	It has the population of its county	
+exclude	Q33271	Đồng Nai	A province, whose city Biên Hòa is here	
+exclude	Q33396	Quảng Ninh	A province	
+exclude	Q1741227	Quilamba Quiaxi	A municipality of Luanda	
+exclude	Q32005019	Thủ Đức	A part of Ho Chi Minh City	
+exclude	Q56037	East Berlin	A former part of Berlin	
+exclude	Q24843784	Kota Semarang	A second entry for Semarang	
+exclude	Q125378	Pudong New Area	A part of Shanghai	
+exclude	Q661533	Yangpu District	A part of Shanghai	
+exclude	Q708605	Binhai New Area	A part of Tianjin	
+exclude	Q6540045	Liangjiang New Area	A part of Chongqing	
+exclude	Q29109964	Xiong'an New Area	A development zone of several counties	
+distinct	Q486472	Kansas City	Kansas City in Kansas and in Missouri are two cities	
+population	Q173270	Veracruz	The highest figure is that of the state	405952
+population	Q204271	San Luis Potosí	The highest figure is that of the state	845941
+population	Q157915	Garoua	The highest figure is that of the region	235996
+population	Q601142	Masvingo	The only figure is that of the province	
+coordinates	Q57818	Huai'an	Wikidata has none	33.5 119.13
+exclude	Q3869982	Naissus	the Roman city, now Niš	
+exclude	Q12489692	Kerto	a village	
+exclude	Q33848291	Rio Tinto	a parish	
+exclude	Q24943561	Banani (neighbourhood)	a part of Dhaka	
+exclude	Q50382	Dongdaemun District	a part of Seoul	
+exclude	Q877813	Tai Po District	a part of Hong Kong	
+exclude	Q6487717	Lanzhou New Area	a part of Lanzhou	
+exclude	Q116796233	Yihe New Area	a development zone	
+exclude	Q1117116	Bordeaux Métropole	the area around Bordeaux	
+exclude	Q775761	Vereda El Campano	a village	
+exclude	Q506202	Spotsylvania County	a county	
+exclude	Q268729	Vichada Department	a state	
+exclude	Q1367672	Ayabaca Province	a province	
+exclude	Q1920572	Alto Amazonas Province	a province	
+exclude	Q3408414	Tinghir Province	a province	
+exclude	Q13403317	Tahoua Department	the area around Tahoua	
+exclude	Q843868	Wrexham County Borough	a county	
+exclude	Q1338527	Taoyuan County	a county of China	
+exclude	Q705188	Onsong County	a county	
+exclude	Q311341	Al-Ahsa Oasis	an oasis	
+exclude	Q2274595	Parque San Martín	a part of Merlo	
+exclude	Q12685199	Cochin	a second entry for Kochi	
+exclude	Q24013530	Donostia-San Sebastián	a second entry for San Sebastián	
+exclude	Q12401887		a second entry for Vigo	
+exclude	Q23990454	Vigo City	a second entry for Vigo	
+add	Q236680	Toshima	a special ward of Tokyo that is also classed as a neighbourhood	
+territories	Q168652	Hargeisa	its country has no code in Wikidata	SO
+territories	Q173310	Kirkuk	its country has no code in Wikidata	IQ
+territories	Q990218	Yenişehir	its country has no code in Wikidata	TR
+exclude	Q1882267	Avellaneda Partido	a second entry for Avellaneda	
+exclude	Q23984578	Las Palmas de Gran Canaria	a second entry for Las Palmas	
+exclude	Q133458081	Palma	a second entry for Palma de Mallorca	
+exclude	Q24011898	Castelló de la Plana	a second entry for Castellón de la Plana	
+exclude	Q2048755	Ferizaj Municipality	a second entry for Uroševac	
+exclude	Q3305250	Podgorica Capital City	a second entry for Podgorica	
+exclude	Q3625575	Prishtina Municipality	a second entry for Pristina	
+exclude	Q80349557	Xixón City	a second entry for Gijón	
+exclude	Q16898350	Jassy	a second entry for Iași	
+exclude	Q12172	Canton of Basel-Stadt	the canton around Basel	
+exclude	Q9038296	Des Moines Township	a part of Des Moines	
+exclude	Q4145619	Shchyolkovsky District	the area around Shchyolkovo	
+exclude	Q4308064	Murinsky urban settlement	the area around Murino	
+exclude	Q11253	Lower Manhattan	a part of New York	
+exclude	Q4986926	Bukit Merah	a part of Singapore	
+exclude	Q2099152	Plaza de la Revolución	a part of Havana	
+exclude	Q11406839	Senri New Town	a part of Toyonaka and Suita	
+exclude	Q536312	Caballito	a part of Buenos Aires	
+exclude	Q2064433	Almagro	a part of Buenos Aires	
+exclude	Q5668715	Dar El Salam	a part of Cairo	
+exclude	Q2993461	Old Cairo	a part of Cairo	
+exclude	Q2739389	Heliopolis	a part of Cairo	
+exclude	Q1021218	Sambizanga	a part of Luanda	
+exclude	Q1013648	Letopolis	an ancient city	
+exclude	Q13695	Tenochtitlan	an ancient city, now Mexico City	
+exclude	Q3695586	Kansai Science City	a development zone	
+territories	Q191718	Berbera	its country has no code in Wikidata	SO

@@ -1,0 +1,2592 @@
+# The names of the cities `Almanac.Zones` has, from Wikidata, under CC0. A name
+# that is the same as the one in a locale this one falls back to is left out.
+# Written by `mix almanac.download_places`, and not by hand.
+#
+# id	locale	name
+Q62	am	ሳን ፍራንሲስኰ
+Q62	ar	سان فرانسيسكو
+Q62	az	San-Fransisko
+Q62	ba	Сан-Франциско
+Q62	be	Сан-Францыска
+Q62	bg	Сан Франциско
+Q62	bho	सैन फ्रांसिस्को
+Q62	bn	সান ফ্রান্সিস্কো
+Q62	bo	སན་ཧྥུ་རན་སིས་ཁོ
+Q62	ce	Сан-Франциско
+Q62	ckb	سان فرانسیسکۆ
+Q62	cv	Сан-Франциско
+Q62	el	Σαν Φρανσίσκο
+Q62	eo	San-Francisko
+Q62	eu	San Frantzisko
+Q62	fa	سان فرانسیسکو
+Q62	gu	સેનફ્રાન્સિસ્કો
+Q62	haw	Kapalakiko
+Q62	he	סן פרנסיסקו
+Q62	hi	सैन फ्रांसिस्को
+Q62	hy	Սան Ֆրանցիսկո
+Q62	ja	サンフランシスコ
+Q62	ka	სან-ფრანცისკო
+Q62	kk	Сан-Франциско
+Q62	km	សាន់ហ្វ្រាន់ស៊ីស្កូ
+Q62	kn	ಸ್ಯಾನ್ ಫ್ರಾನ್ಸಿಸ್ಕೋ
+Q62	ko	샌프란시스코
+Q62	ks	سین فرٛانٛسِکو
+Q62	ky	Сан-Франциско
+Q62	lo	ຊານຟຣານຊິສໂກ
+Q62	lrc	سان فرانسیسکو
+Q62	lt	San Fransiskas
+Q62	lv	Sanfrancisko
+Q62	mi	Hana Paraniko
+Q62	mk	Сан Франциско
+Q62	ml	സാൻ ഫ്രാൻസിസ്കോ
+Q62	mn	Сан-Франциско
+Q62	mr	सॅन फ्रान्सिस्को
+Q62	mul	San Francisco
+Q62	my	ဆန်ဖရန်စစ္စကိုမြို့
+Q62	mzn	سان فرانسیسکو
+Q62	ne	सान फ्रान्सिस्को
+Q62	os	Сан-Франциско
+Q62	pa	ਸੈਨ ਫ਼ਰਾਂਸਿਸਕੋ
+Q62	pa-Arab	سان فرانسسکو
+Q62	ps	سان فرانسسکو
+Q62	pt	São Francisco
+Q62	ru	Сан-Франциско
+Q62	sah	Сан Франсиско
+Q62	sat	ᱥᱟᱱ ᱯᱷᱨᱟᱱᱥᱤᱥᱠᱳ
+Q62	scn	San Franciscu
+Q62	sd	سان فرانسسڪو
+Q62	si	සැන් ෆ්රැන්සිස්කෝ
+Q62	so	San Fransisko
+Q62	sr	Сан Франциско
+Q62	ta	சான் பிரான்சிஸ்கோ
+Q62	te	శాన్ ఫ్రాన్సిస్కో
+Q62	tg	Сан-Франсиско
+Q62	th	ซานฟรานซิสโก
+Q62	tk	San-Fransisko
+Q62	tok	ma Sanpansiko
+Q62	tt	Сан-Франциско
+Q62	ug	San Fransisko
+Q62	uk	Сан-Франциско
+Q62	ur	سان فرانسسکو
+Q62	uz	San Fransisko
+Q62	yi	סאן פראנציסקא
+Q62	yue	三藩
+Q62	yue	三藩市
+Q62	zgh	ⵙⴰⵏ ⴼⵔⴰⵏⵙⵉⵙⴽⵓ
+Q62	zh	旧金山
+Q62	zh-Hant	舊金山
+Q62	zh-Hant-HK	三藩
+Q62	zh-Hant-HK	三藩市
+Q71	af	Genève
+Q71	am	ዠኔቭ
+Q71	ar	جنيف
+Q71	ast	Xinebra
+Q71	az	Cenevrə
+Q71	ba	Женева
+Q71	be	Жэнева
+Q71	bg	Женева
+Q71	bho	जेनेवा
+Q71	bn	জেনেভা
+Q71	bo	ཀྲེ་ནེ་ཝ།
+Q71	bs	Ženeva
+Q71	ca	Ginebra
+Q71	ce	Женева
+Q71	ceb	Genève
+Q71	ckb	ژنێڤ
+Q71	cs	Ženeva
+Q71	cv	Женева
+Q71	cy	Genefa
+Q71	da	Genève
+Q71	de	Genf
+Q71	el	Γενεύη
+Q71	en	Geneva
+Q71	eo	Ĝenevo
+Q71	es	Ginebra
+Q71	et	Genf
+Q71	fa	ژنو
+Q71	fi	Geneve
+Q71	fr	Genève
+Q71	fy	Genêve
+Q71	ga	an Ghinéiv
+Q71	gl	Xenebra
+Q71	gsw	Gämf
+Q71	gu	જિનેવા
+Q71	he	ז'נבה
+Q71	hi	जिनेवा
+Q71	hr	Ženeva
+Q71	hsb	Genf
+Q71	hu	Genf
+Q71	hy	Ժնև
+Q71	id	Jenewa
+Q71	is	Genf
+Q71	it	Ginevra
+Q71	ja	ジュネーヴ
+Q71	jv	Jenéwa
+Q71	ka	ჟენევა
+Q71	kab	Jenev
+Q71	kk	Женева
+Q71	kn	ಜಿನಿವಾ
+Q71	ko	제네바
+Q71	ku	Jenev
+Q71	ky	Женева
+Q71	lb	Genf
+Q71	lld	Genevra
+Q71	lmo	Ginevra
+Q71	ln	Shnɛ́f
+Q71	lo	ເຊີແນວ
+Q71	lt	Ženeva
+Q71	lv	Ženēva
+Q71	mi	Himīwa
+Q71	mk	Женева
+Q71	ml	ജനീവ
+Q71	mn	Женев
+Q71	mr	जिनिव्हा
+Q71	mt	Ġinevra
+Q71	my	ဂျနီဗာမြို့
+Q71	nds	Genf
+Q71	ne	जेनेभा
+Q71	nl	Genève
+Q71	no	Genève
+Q71	oc	Genèva
+Q71	or	ଜେନେଭା
+Q71	os	Женевæ
+Q71	pa	ਜਿਨੇਵਾ
+Q71	pa-Arab	جنیوا
+Q71	pl	Genewa
+Q71	pms	Gëneva
+Q71	ps	ژینو
+Q71	pt	Genebra
+Q71	qu	Genève
+Q71	rm	Genevra
+Q71	ru	Женева
+Q71	sa	जिनीवा
+Q71	sc	Ginevra
+Q71	scn	Ginevra
+Q71	sd	جنيوا
+Q71	si	ජිනීවා
+Q71	sk	Ženeva
+Q71	sl	Ženeva
+Q71	so	Jineefa
+Q71	sq	Gjeneva
+Q71	sr	Женева
+Q71	sv	Genève
+Q71	szl	Genève
+Q71	ta	ஜெனீவா
+Q71	te	జెనీవా
+Q71	tg	Женева
+Q71	th	เจนีวา
+Q71	ti	ጀኔቫ
+Q71	tk	Ženewa
+Q71	to	Siniva
+Q71	tok	ma tomo Sene
+Q71	tr	Cenevre
+Q71	tt	Женева
+Q71	ug	Jenwe
+Q71	uk	Женева
+Q71	ur	جنیوا
+Q71	uz	Jeneva
+Q71	vec	Zenevra
+Q71	vi	Genève
+Q71	xh	EGeneva
+Q71	yi	גענף
+Q71	yue	日內瓦
+Q71	zgh	ⵊⵓⵏⵉⴼ
+Q71	zh	日内瓦
+Q71	zh-Hant	日內瓦
+Q100	am	ቦስቶን
+Q100	ar	بوسطن
+Q100	ba	Бостон
+Q100	be	Бостан
+Q100	bg	Бостън
+Q100	bho	बोस्टन
+Q100	bn	বস্টন
+Q100	bo	བོ་སེ་ཊོན།
+Q100	ce	Бостон
+Q100	ckb	بۆستن
+Q100	cv	Бостон
+Q100	el	Βοστώνη
+Q100	eo	Bostono
+Q100	fa	بوستون
+Q100	ga	Bostún
+Q100	gu	બોસ્ટન
+Q100	haw	Pokekona
+Q100	he	בוסטון
+Q100	hi	बोस्टन
+Q100	hy	Բոստոն
+Q100	ja	ボストン
+Q100	ka	ბოსტონი
+Q100	kk	Бостон
+Q100	kn	ಬಾಸ್ಟನ್
+Q100	ko	보스턴
+Q100	ks	بوسٹن
+Q100	ky	Бостон
+Q100	lo	ບອສຕັນ
+Q100	lt	Bostonas
+Q100	lv	Bostona
+Q100	mi	Pohotone
+Q100	mk	Бостон
+Q100	ml	ബോസ്റ്റൺ
+Q100	mn	Бостон
+Q100	mr	बॉस्टन
+Q100	mul	Boston
+Q100	my	ဘော့စတွန်မြို့
+Q100	mzn	بوستون (ماساچوست)
+Q100	ne	बोस्टन
+Q100	os	Бостон
+Q100	pa	ਬੌਸਟਨ
+Q100	pa-Arab	بوسٹن
+Q100	ru	Бостон
+Q100	sa	बास्टन्
+Q100	sah	Бостон
+Q100	sd	بوسٽن
+Q100	si	බොස්ටනය
+Q100	sr	Бостон
+Q100	ta	பாஸ்டன்
+Q100	te	బోస్టన్
+Q100	tg	Бустун
+Q100	th	บอสตัน
+Q100	tok	ma tomo Pasen
+Q100	tt	Бостон
+Q100	uk	Бостон
+Q100	ur	بوسٹن
+Q100	yi	באסטאן
+Q100	yue	波士頓
+Q100	zh	波士顿
+Q100	zh-Hant	波士頓
+Q340	am	ሞንትሬያል
+Q340	ar	مونتريال
+Q340	az	Monreal
+Q340	ba	Монреаль
+Q340	be	Манрэаль
+Q340	bg	Монреал
+Q340	bn	মন্ট্রিয়ল
+Q340	bs	Montréal
+Q340	ce	Монреаль
+Q340	ceb	Montréal
+Q340	ckb	مۆنتریال
+Q340	cs	Montréal
+Q340	cv	Монреаль
+Q340	cy	Montréal
+Q340	dz	མོན་ཊི་རི་ཡལ།
+Q340	el	Μόντρεαλ
+Q340	en	Montreal
+Q340	eo	Montrealo
+Q340	et	Montréal
+Q340	fa	مونترآل
+Q340	fil	Montréal
+Q340	fr	Montréal
+Q340	ga	Montréal
+Q340	gd	Montréal
+Q340	gsw	Montréal
+Q340	gu	મોન્ટ્રીયલ
+Q340	gv	Montréal
+Q340	ha	Montréal
+Q340	he	מונטריאול
+Q340	hi	मॉन्ट्रियल
+Q340	hr	Montréal
+Q340	hu	Montréal
+Q340	hy	Մոնրեալ
+Q340	is	Montréal
+Q340	it	Montréal
+Q340	ja	モントリオール
+Q340	ka	მონრეალი
+Q340	kk	Монреаль
+Q340	kl	Montréal
+Q340	km	ទីក្រុង Montreal
+Q340	kn	ಮಾಂಟ್ರಿಯಲ್
+Q340	ko	몬트리올
+Q340	ky	Монреаль
+Q340	lb	Montréal
+Q340	lmo	Montréal
+Q340	ln	Montréal
+Q340	lo	ມົງເລອານ
+Q340	lt	Monrealis
+Q340	lv	Monreāla
+Q340	mg	Montréal
+Q340	mk	Монтреал
+Q340	ml	മൊൺട്രിയാൽ
+Q340	mn	Монреал
+Q340	mr	माँत्रियाल
+Q340	my	မွန်းထရီးအောမြို့
+Q340	mzn	مونترئال
+Q340	ne	मोन्ट्रियल
+Q340	nl	Montréal
+Q340	no	Montréal
+Q340	nso	Montréal
+Q340	os	Монреаль
+Q340	pa	ਮੋਨਟਰਿਆਲ
+Q340	pa-Arab	مونٹریال
+Q340	pms	Montréal
+Q340	ps	مونټريال
+Q340	ro	Montréal
+Q340	ru	Монреаль
+Q340	sah	Монреал
+Q340	sat	ᱢᱳᱱᱴᱨᱤᱞ
+Q340	scn	Montréal
+Q340	sd	مونٽريال
+Q340	se	Montréal
+Q340	si	මොන්ට්රියල්
+Q340	smn	Montréal
+Q340	sq	Montreali
+Q340	sr	Монтреал
+Q340	sv	Montréal
+Q340	ta	மொன்றியல்
+Q340	te	మాంట్రియల్
+Q340	tg	Монреал
+Q340	th	มอนทรีออล
+Q340	tk	Montreýal
+Q340	tok	ma tomo Monkela
+Q340	tt	Монреаль
+Q340	ug	Montréal
+Q340	uk	Монреаль
+Q340	ur	مانٹریال
+Q340	uz	Monreal
+Q340	vi	Montréal
+Q340	yi	מאנטרעאל
+Q340	yue	滿地可
+Q340	zgh	ⵎⵓⵏⵜⵉⵔⵢⴰⵍ
+Q340	zh	蒙特利尔
+Q340	zh-Hant	蒙特利爾
+Q340	zh-Hant-HK	滿地可
+Q456	am	ልዮን
+Q456	ar	ليون
+Q456	az	Lion
+Q456	be	Ліён
+Q456	bg	Лион
+Q456	bn	লিওঁ
+Q456	bo	ལི་ཡོང་།
+Q456	ca	Lió
+Q456	ce	Лион
+Q456	ckb	لیۆن
+Q456	cv	Лион
+Q456	el	Λυών
+Q456	eo	Liono
+Q456	fa	لیون
+Q456	gl	Lión
+Q456	gu	લિયોન
+Q456	he	ליון
+Q456	hi	ल्यों
+Q456	hy	Լիոն
+Q456	it	Lione
+Q456	ja	リヨン
+Q456	ka	ლიონი
+Q456	kk	Лион
+Q456	km	លីយ៉ុង
+Q456	kn	ಲಿಯೋನ್
+Q456	ko	리옹
+Q456	ku	Liyon
+Q456	ky	Лион
+Q456	lij	Lion
+Q456	lmo	Liun
+Q456	lt	Lionas
+Q456	lv	Liona
+Q456	mk	Лион
+Q456	ml	ലിയോൺ
+Q456	mn	Лион
+Q456	mr	ल्यों
+Q456	mul	Lyon
+Q456	my	လီယွန်းမြို့
+Q456	mzn	لیون
+Q456	ne	लियोन
+Q456	oc	Lion
+Q456	om	Liyoon
+Q456	or	ଲିଓନ
+Q456	os	Лион
+Q456	pa	ਲਿਓਂ
+Q456	pa-Arab	لیون
+Q456	pms	Lion
+Q456	ps	لیون
+Q456	ru	Лион
+Q456	sc	Lione
+Q456	scn	Lioni
+Q456	sd	ليون، فرانس
+Q456	si	ලියොන්
+Q456	sq	Lion
+Q456	sr	Лион
+Q456	ta	லியோன்
+Q456	te	లియాన్
+Q456	tg	Лион
+Q456	th	ลียง
+Q456	tok	ma tomo Lijon
+Q456	tt	Лион
+Q456	ug	Lion
+Q456	uk	Ліон
+Q456	ur	لیون
+Q456	uz	Lion
+Q456	vec	Lion
+Q456	yi	ליאן
+Q456	yue	里昂
+Q456	zh	里昂
+Q490	af	Milaan
+Q490	am	ሚላኖ
+Q490	ar	ميلانو
+Q490	ast	Milán
+Q490	ba	Милан
+Q490	be	Мілан
+Q490	bg	Милано
+Q490	bn	মিলান
+Q490	bo	མི་ལཱན།
+Q490	br	Milano
+Q490	bs	Milano
+Q490	ca	Milà
+Q490	ce	Милан
+Q490	ceb	Milano
+Q490	ckb	میلان
+Q490	cs	Milán
+Q490	cv	Милан
+Q490	da	Milano
+Q490	de	Mailand
+Q490	el	Μιλάνο
+Q490	en	Milan
+Q490	eo	Milano
+Q490	es	Milán
+Q490	et	Milano
+Q490	fa	میلان
+Q490	fi	Milano
+Q490	fil	Milano
+Q490	fo	Milano
+Q490	fy	Milaan
+Q490	ga	Milano
+Q490	gd	Milano
+Q490	gl	Milán
+Q490	gsw	Mailand
+Q490	gu	મિલાન
+Q490	gv	Milaan
+Q490	ha	Milano
+Q490	he	מילאנו
+Q490	hi	मिलानो
+Q490	hr	Milano
+Q490	hsb	Mailand
+Q490	hu	Milánó
+Q490	hy	Միլան
+Q490	ie	Milano
+Q490	ii	ꂰꇂ
+Q490	is	Mílanó
+Q490	it	Milano
+Q490	ja	ミラノ
+Q490	ka	მილანი
+Q490	kab	Milano
+Q490	kk	Милан
+Q490	kl	Milano
+Q490	kn	ಮಿಲನ್
+Q490	ko	밀라노
+Q490	ks	میلان
+Q490	ku	Mîlano
+Q490	kw	Milano
+Q490	ky	Милан
+Q490	lb	Mailand
+Q490	lo	ມິລານ
+Q490	lt	Milanas
+Q490	lv	Milāna
+Q490	mg	Milano
+Q490	mi	Mirano
+Q490	mk	Милано
+Q490	ml	മിലാൻ
+Q490	mn	Милан
+Q490	mr	मिलान
+Q490	my	မီလန်မြို့
+Q490	mzn	میلان
+Q490	nds	Mailand
+Q490	ne	मिलान
+Q490	nl	Milaan
+Q490	no	Milano
+Q490	nqo	ߡߌߟߊ߲߫
+Q490	os	Милан
+Q490	pa	ਮਿਲਾਨ
+Q490	pa-Arab	میلان
+Q490	pl	Mediolan
+Q490	ps	میلان
+Q490	pt	Milão
+Q490	qu	Milano
+Q490	rm	Milaun
+Q490	ro	Milano
+Q490	ru	Милан
+Q490	sa	मिलानो
+Q490	sah	Милан
+Q490	sc	Milanu
+Q490	scn	Milanu
+Q490	sd	ميلانو
+Q490	shi	Milanu
+Q490	si	මිලානය
+Q490	sk	Miláno
+Q490	sl	Milano
+Q490	smn	Milano
+Q490	sq	Milano
+Q490	sr	Милано
+Q490	sv	Milano
+Q490	sw	Milano
+Q490	szl	Milano
+Q490	ta	மிலன்
+Q490	te	మిలన్
+Q490	tg	Милан
+Q490	th	มิลาน
+Q490	tok	ma tomo Milano
+Q490	tr	Milano
+Q490	tt	Милан
+Q490	uk	Мілан
+Q490	ur	میلان
+Q490	vec	Miłan
+Q490	vi	Milano
+Q490	yi	מילאן
+Q490	yue	米蘭
+Q490	zh	米兰
+Q490	zh-Hant	米蘭
+Q956	ady	Пекин
+Q956	am	ቤዪጂንግ
+Q956	ar	بكين
+Q956	as	বেইজিং
+Q956	ast	Beixín
+Q956	az	Pekin
+Q956	ba	Пекин
+Q956	be	Пекін
+Q956	bg	Пекин
+Q956	bho	बेइजिंग
+Q956	bn	বেইজিং
+Q956	bo	པེ་ཅིང་གྲོང་ཁྱེར།
+Q956	bs	Peking
+Q956	ca	Pequín
+Q956	ce	Пекин
+Q956	chr	ᏇᏥᏂ
+Q956	ckb	پەکین
+Q956	cs	Peking
+Q956	cv	Пекин
+Q956	de	Peking
+Q956	dsb	Peking
+Q956	el	Πεκίνο
+Q956	en	Beijing
+Q956	en	Peking
+Q956	eo	Pekino
+Q956	es	Pekín
+Q956	et	Peking
+Q956	eu	Pekin
+Q956	fa	پکن
+Q956	fi	Peking
+Q956	fr	Pékin
+Q956	fur	Pechin
+Q956	fy	Peking
+Q956	gl	Pequín
+Q956	gsw	Peking
+Q956	gu	બેઇજિંગ
+Q956	he	בייג'ינג
+Q956	hi	बीजिंग
+Q956	hr	Peking
+Q956	hsb	Peking
+Q956	hu	Peking
+Q956	hy	Պեկին
+Q956	ii	ꀙꏢꏃ
+Q956	is	Peking
+Q956	it	Pechino
+Q956	ja	北京
+Q956	ja	北京市
+Q956	ka	პეკინი
+Q956	kab	Pekin
+Q956	kk	Бейжің
+Q956	km	ប៉េកាំង
+Q956	kn	ಬೀಜಿಂಗ್
+Q956	ko	베이징
+Q956	ko	베이징시
+Q956	ks	بیٖجنٛگ
+Q956	ku	Pekîn
+Q956	ky	Бээжиң
+Q956	lb	Peking
+Q956	lij	Pechin
+Q956	lmo	Pechin
+Q956	ln	Beijíng
+Q956	lo	ປັກກິ່ງ
+Q956	lrc	پکن
+Q956	lt	Pekinas
+Q956	lv	Pekina
+Q956	mai	बेइजिङ
+Q956	mi	Peihinga
+Q956	mk	Пекинг
+Q956	ml	ബെയ്ജിങ്ങ്
+Q956	mn	Бээжин
+Q956	mr	बीजिंग
+Q956	my	ပေကျင်းမြို့
+Q956	mzn	پکن
+Q956	nds	Peking
+Q956	ne	बेइजिङ
+Q956	nl	Peking
+Q956	oc	Pequin
+Q956	om	Beejiingi
+Q956	or	ବେଜିଂ
+Q956	os	Пекин
+Q956	pa	ਬੀਜਿੰਗ
+Q956	pa-Arab	بیجنگ
+Q956	pl	Pekin
+Q956	pms	Pechin
+Q956	ps	بېجنګ
+Q956	pt	Pequim
+Q956	qu	Pikkin
+Q956	ru	Пекин
+Q956	sa	बीजिङ्ग्
+Q956	sah	Пекин
+Q956	sat	ᱵᱮᱡᱤᱝ
+Q956	scn	Pechinu
+Q956	sd	بيجنگ
+Q956	se	Peking
+Q956	si	බෙයිජිං
+Q956	sk	Peking
+Q956	sl	Peking
+Q956	smn	Peking
+Q956	sq	Pekini
+Q956	sr	Пекинг
+Q956	sv	Peking
+Q956	szl	Bejdżing
+Q956	ta	பெய்ஜிங்
+Q956	te	బీజింగ్
+Q956	tg	Пекин
+Q956	th	ปักกิ่ง
+Q956	tk	Pekin
+Q956	to	Peisingi
+Q956	tok	ma tomo Pesin
+Q956	tr	Pekin
+Q956	tt	Пекин
+Q956	ug	بېيجىڭ شەھىرى
+Q956	uk	Пекін
+Q956	ur	بیجنگ
+Q956	uz	Pekin
+Q956	vec	Pechin
+Q956	vi	Bắc Kinh
+Q956	yi	בייזשינג
+Q956	yue	北京
+Q956	yue	北京市
+Q956	za	Baekging
+Q956	zgh	ⴱⵉⴽⵉⵏ
+Q956	zh	北京
+Q956	zh	北京市
+Q956	zu	i-Beijing
+Q1055	am	ሃምቡርግ
+Q1055	ar	هامبورغ
+Q1055	ast	Hamburgu
+Q1055	az	Hamburq
+Q1055	ba	Гамбург
+Q1055	be	Гамбург
+Q1055	bg	Хамбург
+Q1055	bho	हैम्बर्ग
+Q1055	bn	হামবুর্গ
+Q1055	ce	Гамбург
+Q1055	ceb	Free and Hanseatic City of Hamburg
+Q1055	ckb	ھامبورگ
+Q1055	cs	Hamburk
+Q1055	cv	Гамбург
+Q1055	da	Hamborg
+Q1055	el	Αμβούργο
+Q1055	en	Hamburg
+Q1055	eo	Hamburgo
+Q1055	es	Hamburgo
+Q1055	eu	Hanburgo
+Q1055	fa	هامبورگ
+Q1055	fi	Hampuri
+Q1055	fr	Hambourg
+Q1055	fur	Amburc
+Q1055	fy	Hamboarch
+Q1055	gl	Hamburgo
+Q1055	gu	હેમ્બર્ગ
+Q1055	haw	Hamepuka
+Q1055	he	המבורג
+Q1055	hi	हैम्बर्ग
+Q1055	hy	Համբուրգ
+Q1055	is	Hamborg
+Q1055	it	Amburgo
+Q1055	ja	ハンブルク
+Q1055	ka	ჰამბურგი
+Q1055	kk	Гамбург
+Q1055	kn	ಹ್ಯಾಂಬರ್ಗ್
+Q1055	ko	함부르크
+Q1055	ks	ہیمبرگ
+Q1055	ky	Гамбург
+Q1055	lij	Ambûrgo
+Q1055	lmo	Amburgh
+Q1055	lt	Hamburgas
+Q1055	lv	Hamburga
+Q1055	mi	Hamupēke
+Q1055	mk	Хамбург
+Q1055	ml	ഹാംബർഗ്
+Q1055	mn	Хамбург
+Q1055	mr	हांबुर्ग
+Q1055	mt	Amburgu
+Q1055	my	ဟမ်းဗတ်မြို့
+Q1055	mzn	هامبورگ
+Q1055	nds	Hamborg
+Q1055	ne	ह्याम्बर्ग
+Q1055	oc	Amborg
+Q1055	os	Гамбург
+Q1055	pa	ਹਾਮਬੁਰਗ
+Q1055	pa-Arab	ہامبرگ
+Q1055	pms	Amborgh
+Q1055	ps	هامبورگ
+Q1055	pt	Hamburgo
+Q1055	ru	Гамбург
+Q1055	sc	Amburgo
+Q1055	scn	Amburgu
+Q1055	sd	ھئمبرگ(شھر)
+Q1055	se	Hamborg
+Q1055	si	හැම්බර්ග්
+Q1055	smn	Hambur
+Q1055	sq	Hamburgu
+Q1055	sr	Хамбург
+Q1055	ta	ஹாம்பெர்க்
+Q1055	te	హ్యాంబర్గ్
+Q1055	tg	Ҳамбург
+Q1055	th	ฮัมบวร์ค
+Q1055	tk	Gamburg
+Q1055	to	Hamipuki
+Q1055	tok	ma tomo Anpu
+Q1055	tt	Һамбург
+Q1055	uk	Гамбург
+Q1055	ur	ہامبرگ
+Q1055	uz	Gamburg
+Q1055	vec	Anburgo
+Q1055	yi	האמבורג
+Q1055	yue	漢堡
+Q1055	zh	汉堡
+Q1055	zh-Hant	漢堡
+Q1156	af	Moembaai
+Q1156	am	ሙምባይ
+Q1156	ar	مومباي
+Q1156	as	মুম্বাই
+Q1156	az	Mumbay
+Q1156	ba	Мумбай
+Q1156	be	Мумбаі
+Q1156	bg	Мумбай
+Q1156	bho	मुंबई
+Q1156	bn	মুম্বই
+Q1156	bo	འབོམ་སྦེ
+Q1156	ca	Bombai
+Q1156	ce	Мумбаи
+Q1156	ceb	Dakbayan sa Bombay
+Q1156	ckb	مومبای
+Q1156	cs	Bombaj
+Q1156	cv	Бомбей
+Q1156	el	Μουμπάι
+Q1156	en	Bombay
+Q1156	eo	Mumbajo
+Q1156	es	Bombay
+Q1156	fa	بمبئی/مومبای
+Q1156	fr	Bombay
+Q1156	fur	Bombay
+Q1156	gl	Bombai
+Q1156	gu	મુંબઈ
+Q1156	he	מומבאי
+Q1156	hi	मुम्बई
+Q1156	hy	Մումբայ
+Q1156	ja	ムンバイ
+Q1156	ka	მუმბაი
+Q1156	kab	Mumbay
+Q1156	kk	Мумбаи
+Q1156	kn	ಮುಂಬೈ
+Q1156	ko	뭄바이
+Q1156	kok	Bombaim
+Q1156	ks	بَمبَے
+Q1156	ky	Мумбаи
+Q1156	lo	ມຸມໄບ
+Q1156	lt	Mumbajus
+Q1156	lv	Mumbaja
+Q1156	mai	मुम्बई
+Q1156	mi	Mumupai
+Q1156	mk	Мумбај
+Q1156	ml	മുംബൈ
+Q1156	mn	Мумбай
+Q1156	mni	ꯃꯨꯝꯕꯥꯏ
+Q1156	mr	मुंबई
+Q1156	mul	Mumbai
+Q1156	my	မွမ်ဘိုင်းမြို့
+Q1156	mzn	بمبئی
+Q1156	ne	मुम्बई
+Q1156	or	ମୁମ୍ବାଇ
+Q1156	os	Мумбаи
+Q1156	pa	ਮੁੰਬਈ
+Q1156	pa-Arab	ممبئی
+Q1156	pl	Mumbaj
+Q1156	ps	ممبای
+Q1156	pt	Bombaim
+Q1156	ru	Мумбаи
+Q1156	sa	मुम्बई
+Q1156	sah	Мумбаи
+Q1156	sat	ᱢᱩᱢᱵᱟᱭ
+Q1156	sc	Bombay
+Q1156	sd	ممبئي
+Q1156	si	මුම්බායි
+Q1156	sk	Bombaj
+Q1156	sl	Mumbaj
+Q1156	sr	Мумбај
+Q1156	szl	Bůmbaj
+Q1156	ta	மும்பை
+Q1156	te	ముంబై
+Q1156	tg	Мумбай
+Q1156	th	มุมไบ
+Q1156	tok	ma tomo Munpa
+Q1156	tt	Мумбай
+Q1156	ug	Bombay
+Q1156	uk	Мумбай
+Q1156	ur	ممبئی
+Q1156	uz	Mumbay
+Q1156	yi	מומביי
+Q1156	yue	孟買
+Q1156	zh	孟买
+Q1156	zh-Hant	孟買
+Q1345	am	ፊላዴልፊያ
+Q1345	ar	فيلادلفيا
+Q1345	ast	Filadelfia
+Q1345	az	Filadelfiya
+Q1345	ba	Филадельфия
+Q1345	be	Філадэльфія
+Q1345	bg	Филаделфия
+Q1345	bm	Philadelphie
+Q1345	bn	ফিলাডেলফিয়া
+Q1345	ca	Filadèlfia
+Q1345	ce	Филадельфи
+Q1345	ckb	فیلادێلفیا
+Q1345	cs	Filadelfie
+Q1345	cv	Филадельфи
+Q1345	el	Φιλαδέλφεια
+Q1345	eo	Filadelfio
+Q1345	es	Filadelfia
+Q1345	eu	Filadelfia
+Q1345	fa	فیلادلفیا
+Q1345	fr	Philadelphie
+Q1345	gl	Filadelfia
+Q1345	gu	ફિલાડેલ્ફિયા, પેન્સિલવેનિયા
+Q1345	he	פילדלפיה
+Q1345	hi	फिलाडेल्फिया
+Q1345	hy	Ֆիլադելֆիա
+Q1345	it	Filadelfia
+Q1345	ja	フィラデルフィア
+Q1345	ka	ფილადელფია
+Q1345	kk	Филадельфия
+Q1345	km	ភីឡាដេលផ្យា
+Q1345	kn	ಫಿಲಡೆಲ್ಫಿಯಾ
+Q1345	ko	필라델피아
+Q1345	ks	فِلاڈیٚلفِیا
+Q1345	ku	Fîladelfiya
+Q1345	ky	Филадельфия
+Q1345	lrc	فیلادلفیا
+Q1345	lt	Filadelfija
+Q1345	lv	Filadelfija
+Q1345	mi	Whiratarawhira
+Q1345	mk	Филаделфија
+Q1345	ml	ഫിലഡെൽഫിയ
+Q1345	mn	Филадельфи
+Q1345	mr	फिलाडेल्फिया
+Q1345	mul	Philadelphia
+Q1345	my	ဖီလာဒဲလ်ဖီးယားမြို့
+Q1345	mzn	فیلادلفیا
+Q1345	ne	फिलाडेल्फिया
+Q1345	oc	Filadèlfia
+Q1345	os	Филадельфи
+Q1345	pa	ਫਿਲਾਡੇਲਫਿਆ
+Q1345	pa-Arab	فلاڈیلفیا
+Q1345	pl	Filadelfia
+Q1345	pms	Filadelfia
+Q1345	ps	پيلادېلپيا
+Q1345	pt	Filadélfia
+Q1345	ru	Филадельфия
+Q1345	sah	Филаделфиа
+Q1345	sat	ᱯᱷᱤᱞᱟᱰᱮᱞᱯᱷᱤᱭᱟ
+Q1345	sc	Filadelfia
+Q1345	sd	فلاڊيلفيا
+Q1345	si	ෆිලඩෙල්ෆියාව
+Q1345	sq	Filadelfia
+Q1345	sr	Филаделфија
+Q1345	szl	Filadelfijo
+Q1345	ta	பிலடெல்பியா
+Q1345	te	ఫిలడెల్ఫియా,పెన్సిల్వేనియా
+Q1345	tg	Филаделфия
+Q1345	th	ฟิลาเดลเฟีย
+Q1345	tk	Filadelfiýa
+Q1345	tok	ma tomo Pilatepija
+Q1345	tt	Филаделфия
+Q1345	ug	Filadélfiye
+Q1345	uk	Філадельфія
+Q1345	ur	فلاڈلفیا
+Q1345	uz	Filadelfiya
+Q1345	vec	Filadèlfia
+Q1345	wo	Filaadelfiya
+Q1345	yi	פילאדעלפיע
+Q1345	yue	費城
+Q1345	zh	费城
+Q1345	zh-Hant	費城
+Q1353	ady	Дели
+Q1353	am	ዴሊ
+Q1353	ar	دلهي
+Q1353	as	দিল্লী
+Q1353	az	Dehli
+Q1353	ba	Дели
+Q1353	be	Дэлі
+Q1353	bg	Делхи
+Q1353	bho	दिल्ली
+Q1353	bn	দিল্লি
+Q1353	ce	Дели
+Q1353	ceb	Delhi (kapital sa estado)
+Q1353	ckb	دەلھی
+Q1353	cs	Dillí
+Q1353	cv	Дели
+Q1353	el	Δελχί
+Q1353	en	Delhi
+Q1353	eo	Delhio
+Q1353	fa	دهلی
+Q1353	ga	Deilí
+Q1353	gu	દિલ્હી
+Q1353	he	דלהי
+Q1353	hi	दिल्ली
+Q1353	hy	Դելի
+Q1353	is	Delí
+Q1353	ja	デリー
+Q1353	ka	დელი
+Q1353	kk	Дели
+Q1353	km	ដេលី
+Q1353	kn	ದೆಹಲಿ
+Q1353	ko	델리
+Q1353	kok	दिल्ली
+Q1353	kok-Latn	Dil'li
+Q1353	ks	دِل
+Q1353	ku	Delhî
+Q1353	ky	Дели шаары
+Q1353	lrc	دهلی نو
+Q1353	lt	Delis
+Q1353	lv	Deli
+Q1353	mai	दिल्ली
+Q1353	mg	Faritan'i Delhi
+Q1353	mi	Teri
+Q1353	mk	Делхи
+Q1353	ml	ദില്ലി
+Q1353	mn	Дели
+Q1353	mni	ꯗꯦꯜꯍꯤ
+Q1353	mr	दिल्ली
+Q1353	my	ဒေလီမြို့
+Q1353	mzn	دهلی
+Q1353	ne	दिल्ली
+Q1353	or	ଦିଲ୍ଲୀ
+Q1353	os	Дели
+Q1353	pa	ਦਿੱਲੀ
+Q1353	pa-Arab	دہلی
+Q1353	ps	ډېلي
+Q1353	pt	Deli
+Q1353	qu	Dilhi
+Q1353	ru	Дели
+Q1353	sa	देहली
+Q1353	sah	Дели
+Q1353	sat	ᱫᱤᱞᱞᱤ
+Q1353	sd	دهلي
+Q1353	si	දිල්ලිය
+Q1353	sk	Dillí
+Q1353	sn	Category:Delhi
+Q1353	sr	Делхи
+Q1353	ta	தில்லி
+Q1353	te	ఢిల్లీ
+Q1353	tg	Деҳлӣ
+Q1353	th	เดลี
+Q1353	tk	Deli
+Q1353	to	Teli
+Q1353	tok	ma tomo Teli
+Q1353	tt	Dähli
+Q1353	ug	Déhli
+Q1353	uk	Делі
+Q1353	ur	دہلی
+Q1353	uz	Dehli
+Q1353	yi	דעלהי
+Q1353	yue	德里
+Q1353	zh	德里
+Q1355	am	በንጋሉሩ
+Q1355	ar	بنغالور
+Q1355	as	বেংগালুৰু
+Q1355	az	Banqalor
+Q1355	ba	Бангалор
+Q1355	be	Бангалор
+Q1355	bg	Бенгалуру
+Q1355	bho	बंगलौर
+Q1355	bn	বেঙ্গালুরু
+Q1355	ce	Бангалор
+Q1355	ceb	Benggaluru
+Q1355	ckb	بەنگالۆر
+Q1355	cs	Bengalúru
+Q1355	dsb	Bangalore
+Q1355	el	Μπανγκαλόρ
+Q1355	en	Bangalore
+Q1355	en	Bengaluru
+Q1355	en-CA	Beṅgaḷūru
+Q1355	en-GB	Beṅgaḷūru
+Q1355	eo	Bengaluro
+Q1355	es	Bangalore
+Q1355	fa	بنگلور
+Q1355	fil	Benggaluru
+Q1355	ga	Bangalore
+Q1355	gd	Bangalore
+Q1355	gu	બેંગલોર
+Q1355	he	בנגלור
+Q1355	hi	बेंगलुरु
+Q1355	hsb	Bangalore
+Q1355	hy	Բանգալոր
+Q1355	is	Bangalore
+Q1355	it	Bangalore
+Q1355	ja	ベンガルール
+Q1355	ka	ბენგალურუ
+Q1355	kk	Бангалор
+Q1355	kn	ಬೆಂಗಳೂರು
+Q1355	ko	벵갈루루
+Q1355	kok	ಬೆಂಗ್ಳುರ್
+Q1355	ks	بنگلور
+Q1355	ku	Bangalor
+Q1355	kw	Bengalour
+Q1355	ky	Бангалор
+Q1355	lld	Bangalore
+Q1355	lt	Bengalūras
+Q1355	lv	Bengalūru
+Q1355	mai	बेङ्गलोर
+Q1355	mg	Bangalore
+Q1355	mi	Pangaruru
+Q1355	mk	Бенгалуру
+Q1355	ml	ബെംഗളൂരു
+Q1355	mn	Бангалор
+Q1355	mr	बंगळूर
+Q1355	ms	Bangalore
+Q1355	my	ဘန်ဂလိုမြို့
+Q1355	mzn	بنگلور
+Q1355	ne	बेङ्गलोर
+Q1355	nl	Bangalore
+Q1355	no	Bangalore
+Q1355	or	ବେଙ୍ଗାଳୁରୁ
+Q1355	os	Бангалор
+Q1355	pa	ਬੰਗਲੌਰ
+Q1355	pa-Arab	بینگلور
+Q1355	ps	بنگلور
+Q1355	pt	Bangalore
+Q1355	qu	Bangalore
+Q1355	ru	Бангалор
+Q1355	sa	बेङ्गळूरु
+Q1355	sat	ᱵᱮᱝᱜᱟᱞᱩᱨᱩ
+Q1355	scn	Bangaluri
+Q1355	sd	بنگلورو
+Q1355	si	බැංගලෝර්
+Q1355	sk	Bangalúr
+Q1355	sq	Bangalore
+Q1355	sr	Бангалор
+Q1355	sv	Bangalore
+Q1355	sw	Bangalore
+Q1355	ta	பெங்களூர்
+Q1355	te	బెంగళూరు జిల్లా
+Q1355	tg	Бангалор
+Q1355	th	บังคาลอร์
+Q1355	tk	Bangalor
+Q1355	tok	ma tomo Penkalulu
+Q1355	tr	Bangalore
+Q1355	tt	Бәңгәлуру
+Q1355	ug	Ban'galor
+Q1355	uk	Бенгалуру
+Q1355	ur	بنگلور
+Q1355	uz	Bangalor
+Q1355	vec	Beṅgluru
+Q1355	yi	באנגאלאר
+Q1355	yo	Bangalore
+Q1355	yue	班加羅爾
+Q1355	zh	班加罗尔
+Q1355	zh-Hant	邦加羅爾
+Q1355	zh-Hant-HK	班加羅爾
+Q1492	am	ባርሴሎና
+Q1492	ar	برشلونة
+Q1492	az	Barselona
+Q1492	ba	Барселона
+Q1492	be	Барселона
+Q1492	bg	Барселона
+Q1492	bn	বার্সেলোনা
+Q1492	bo	བྷར་སེ་ལོ་ནཱ།
+Q1492	ce	Барселона
+Q1492	ckb	بارسێلۆنا
+Q1492	cv	Барселона
+Q1492	el	Βαρκελώνη
+Q1492	en	Barcelona
+Q1492	eo	Barcelono
+Q1492	eu	Bartzelona
+Q1492	fa	بارسلون
+Q1492	fil	Lungsod ng Barcelona
+Q1492	fr	Barcelone
+Q1492	gu	બાર્સિલોના
+Q1492	haw	Barca
+Q1492	he	ברצלונה
+Q1492	hi	बार्सिलोना
+Q1492	hy	Բարսելոնա
+Q1492	ii	ꀠꌏꇊꇁꌦ
+Q1492	is	Barselóna
+Q1492	it	Barcellona
+Q1492	ja	バルセロナ
+Q1492	ka	ბარსელონა
+Q1492	kab	Barseluna
+Q1492	kea	Barselóna
+Q1492	kk	Барселона
+Q1492	kn	ಬಾರ್ಸಿಲೋನಾ
+Q1492	ko	바르셀로나
+Q1492	ks	بارسِلونا
+Q1492	ku	Barselona
+Q1492	ky	Барселона
+Q1492	lij	Barçelónn-a
+Q1492	lo	ບາກເຊໂລນ
+Q1492	lt	Barselona
+Q1492	lv	Barselona
+Q1492	mai	बार्सिलोना
+Q1492	mg	Barselona
+Q1492	mk	Барселона
+Q1492	ml	ബാഴ്സലോണ
+Q1492	mn	Барселон
+Q1492	mr	बार्सिलोना
+Q1492	mt	Barċellona
+Q1492	my	ဘာစီလိုနာမြို့
+Q1492	mzn	بارسلون
+Q1492	ne	बार्सिलोना
+Q1492	or	ବାର୍ସିଲୋନା
+Q1492	os	Барселонæ
+Q1492	pa	ਬਾਰਸੀਲੋਨਾ
+Q1492	pa-Arab	بارسیلونا
+Q1492	pms	Barslon-a
+Q1492	ps	بارسلونا
+Q1492	ru	Барселона
+Q1492	sa	बार्सेलोना
+Q1492	sah	Барселона
+Q1492	sc	Bartzellona
+Q1492	scn	Barcillona
+Q1492	sd	بارسلونا
+Q1492	shi	Barsaluna
+Q1492	si	බාසිලෝනාව
+Q1492	sr	Барселона
+Q1492	szl	Barcelůna
+Q1492	ta	பார்செலோனா
+Q1492	te	బార్సిలోనా
+Q1492	tg	Барселона
+Q1492	th	บาร์เซโลนา
+Q1492	tk	Barselona
+Q1492	to	Pāselona
+Q1492	tok	ma tomo Paselona
+Q1492	tr	Barselona
+Q1492	tt	Барселона
+Q1492	ug	Barsélona
+Q1492	uk	Барселона
+Q1492	ur	برشلونہ
+Q1492	uz	Barselona
+Q1492	vec	Barcełona
+Q1492	yi	באַרצעלאָנע
+Q1492	yue	巴薩隆拿
+Q1492	zh	巴塞罗那
+Q1492	zh-Hant	巴塞隆納
+Q1492	zh-Hant-HK	巴塞隆拿
+Q1726	af	München
+Q1726	am	ሙኒክ
+Q1726	ar	ميونخ
+Q1726	ast	Múnic
+Q1726	az	Münxen
+Q1726	ba	Мюнхен
+Q1726	be	Мюнхен
+Q1726	bg	Мюнхен
+Q1726	bn	মিউনিখ
+Q1726	br	München
+Q1726	bs	München
+Q1726	ca	Múnic
+Q1726	ce	Муьнхен
+Q1726	ckb	میونشن
+Q1726	cs	Mnichov
+Q1726	cv	Мюнхен
+Q1726	cy	München
+Q1726	da	München
+Q1726	de	München
+Q1726	dsb	München
+Q1726	el	Μόναχο
+Q1726	en	Munich
+Q1726	eo	Munkeno
+Q1726	es	Múnich
+Q1726	et	München
+Q1726	fa	مونیخ
+Q1726	fi	München
+Q1726	fo	München
+Q1726	fy	München
+Q1726	ga	München
+Q1726	gd	München
+Q1726	gl	Múnic
+Q1726	gsw	Münche
+Q1726	gu	મ્યૂનિખ
+Q1726	gv	München
+Q1726	ha	München
+Q1726	haw	Munike
+Q1726	he	מינכן
+Q1726	hi	म्यूनिख
+Q1726	hr	München
+Q1726	hsb	Mnichow
+Q1726	hu	München
+Q1726	hy	Մյունխեն
+Q1726	ia	München
+Q1726	ie	München
+Q1726	is	München
+Q1726	it	Monaco di Baviera
+Q1726	ja	ミュンヘン
+Q1726	jv	München
+Q1726	ka	მიუნხენი
+Q1726	kab	Myunix
+Q1726	kk	Мюнхен
+Q1726	kn	ಮ್ಯೂನಿಕ್
+Q1726	ko	뮌헨
+Q1726	ksh	München
+Q1726	ku	Munîh
+Q1726	ky	Мүнхен
+Q1726	lb	München
+Q1726	lij	Monego de Bavèa
+Q1726	lld	Minca
+Q1726	lmo	Monegh de Baviera
+Q1726	lt	Miunchenas
+Q1726	lv	Minhene
+Q1726	mg	München
+Q1726	mi	Mūniki
+Q1726	mk	Минхен
+Q1726	ml	മ്യൂണിച്ച്
+Q1726	mn	Мюнхен
+Q1726	mni	ꯃꯨꯅꯤꯛ
+Q1726	mr	म्युन्शेन
+Q1726	my	မြူးနစ်ချ်မြို့
+Q1726	mzn	مونیخ
+Q1726	nds	München
+Q1726	ne	म्यूनिख
+Q1726	nl	München
+Q1726	no	München
+Q1726	oc	Munic
+Q1726	os	Мюнхен
+Q1726	pa	ਮਿਊਨਿਖ
+Q1726	pa-Arab	میونخ
+Q1726	pl	Monachium
+Q1726	pms	Mùnich ëd Baviera
+Q1726	pt	Munique
+Q1726	qu	München
+Q1726	rm	Minca
+Q1726	ro	München
+Q1726	ru	Мюнхен
+Q1726	sah	Мүнхэн
+Q1726	sc	Monaco de Baviera
+Q1726	scn	Mònacu
+Q1726	sd	ميونخ
+Q1726	se	München
+Q1726	shi	Myunix
+Q1726	shn	မိဝ်းၼိတ်ႉၶျ်
+Q1726	si	මියුනික්
+Q1726	sk	Mníchov
+Q1726	sl	München
+Q1726	so	München
+Q1726	sq	Mynihu
+Q1726	sr	Минхен
+Q1726	sr-Latn	Minhen
+Q1726	su	München
+Q1726	sv	München
+Q1726	sw	München
+Q1726	szl	München
+Q1726	ta	மியூனிக்
+Q1726	te	మ్యూనిక్
+Q1726	tg	Мюнхен
+Q1726	th	มิวนิก
+Q1726	tk	Mýunhen
+Q1726	to	Muniki
+Q1726	tok	ma tomo Minsen
+Q1726	tr	Münih
+Q1726	tt	Мүнхен
+Q1726	ug	Myunxén
+Q1726	uk	Мюнхен
+Q1726	ur	میونخ
+Q1726	uz	Myunxen
+Q1726	vec	Monaco de Baviera
+Q1726	vi	München
+Q1726	yi	מינכן
+Q1726	yue	慕尼黑
+Q1726	zh	慕尼黑
+Q1794	am	ፍራንክፉርት
+Q1794	ar	فرانكفورت
+Q1794	as	ফ্ৰেংকফুট
+Q1794	ast	Frankfurt del Main
+Q1794	az	Frankfurt-Mayn
+Q1794	ba	Майндағы Франкфурт
+Q1794	be	Франкфурт-на-Майне
+Q1794	bg	Франкфурт на Майн
+Q1794	bn	ফ্রাঙ্কফুর্ট
+Q1794	bs	Frankfurt na Majni
+Q1794	ca	Frankfurt del Main
+Q1794	ce	Майн-тӀера-Франкфурт
+Q1794	ceb	Frangkfort sa Meno
+Q1794	ckb	فرانکفورت
+Q1794	cs	Frankfurt nad Mohanem
+Q1794	cv	Франкфурт
+Q1794	dsb	Frankfurt nad Mainom
+Q1794	el	Φρανκφούρτη
+Q1794	en	Frankfurt
+Q1794	en	Frankfurt am Main
+Q1794	eo	Frankfurto ĉe Majno
+Q1794	es	Fráncfort del Meno
+Q1794	fa	فرانکفورت آم ماین
+Q1794	fr	Francfort-sur-le-Main
+Q1794	gu	ફ્રેંકફર્ટ
+Q1794	he	פרנקפורט על המיין
+Q1794	hi	फ़्रैंकफ़र्ट
+Q1794	hr	Frankfurt na Majni
+Q1794	hsb	Frankobrod nad Mohanom
+Q1794	hy	Ֆրանկֆուրտ
+Q1794	it	Francoforte sul Meno
+Q1794	ja	フランクフルト・アム・マイン
+Q1794	ka	მაინის ფრანკფურტი
+Q1794	kk	Майндағы Франкфурт
+Q1794	kn	ಫ್ರಾಂಕ್ಫರ್ಟ್
+Q1794	ko	프랑크푸르트암마인
+Q1794	ky	Майндагы Франкфурт
+Q1794	lij	Francoforte inscio Men
+Q1794	lld	Frankfurt sul Main
+Q1794	lmo	Francufort sül Men
+Q1794	lt	Frankfurtas prie Maino
+Q1794	lv	Frankfurte pie Mainas
+Q1794	mg	Franckfort/Main
+Q1794	mi	Parewhiti
+Q1794	mk	Франкфурт на Мајна
+Q1794	ml	ഫ്രാൻഫർട്ട്
+Q1794	mn	Майн дахь Франкфурт
+Q1794	mr	फ्रांकफुर्ट
+Q1794	mul	Frankfurt am Main
+Q1794	my	ဖရန့်ဖွတ်မြို့
+Q1794	nds	Frankfort an’n Main
+Q1794	ne	फ्र्याङ्कफर्ट
+Q1794	oc	Francfòrt de Men
+Q1794	os	Франкфурт-Майныл
+Q1794	pa	ਫ਼ਰਾਂਕਫ਼ੁਰਟ
+Q1794	pa-Arab	فرینکفرٹ
+Q1794	pl	Frankfurt nad Menem
+Q1794	pms	Franchfort sël Men
+Q1794	ps	فرانکفورت
+Q1794	ro	Frankfurt pe Main
+Q1794	ru	Франкфурт-на-Майне
+Q1794	sah	Франкфурт
+Q1794	sc	Francoforte sul Meno
+Q1794	scn	Francuforti supr'ô Menu
+Q1794	sd	فرينڪفرٽ
+Q1794	si	ෆ්රෑන්ක්ෆර්ට්
+Q1794	sk	Frankfurt nad Mohanom
+Q1794	sl	Frankfurt ob Majni
+Q1794	sq	Frankfurti mbi Main
+Q1794	sr	Франкфурт на Мајни
+Q1794	ta	பிராங்க்ஃபுர்ட்
+Q1794	te	ఫ్రాంక్ఫుర్ట్
+Q1794	tg	Франкфурт
+Q1794	th	แฟรงก์เฟิร์ต
+Q1794	to	Falanefūti
+Q1794	tok	ma tomo Panpu
+Q1794	tt	Франкфурт
+Q1794	ug	Frankfort
+Q1794	uk	Франкфурт-на-Майні
+Q1794	ur	فرینکفرٹ
+Q1794	vec	Francofòrte sul Mèn
+Q1794	yi	פראנקפורט
+Q1794	yue	法蘭克福
+Q1794	zh	美因河畔法兰克福
+Q1794	zh-Hant	美茵河畔法蘭克福
+Q1794	zh-Hant-HK	法蘭克福
+Q1858	am	ሀኖይ
+Q1858	ar	هانوي
+Q1858	ast	Ḥanói
+Q1858	az	Hanoy
+Q1858	ba	Ханой
+Q1858	be	Ханой
+Q1858	bg	Ханой
+Q1858	bn	হ্যানয়
+Q1858	bo	ཧེ་ནོ།
+Q1858	br	Ha Noi
+Q1858	ce	Ханой
+Q1858	ckb	ھانۆی
+Q1858	cs	Hanoj
+Q1858	cv	Ханой
+Q1858	el	Ανόι
+Q1858	en	Hanoi
+Q1858	eo	Hanojo
+Q1858	es	Hanói
+Q1858	fa	هانوی
+Q1858	fr	Hanoï
+Q1858	ga	Hanáí
+Q1858	gu	હનોઈ
+Q1858	he	האנוי
+Q1858	hi	हनोई
+Q1858	hy	Հանոյ
+Q1858	ii	ꉼꆍ
+Q1858	is	Hanoí
+Q1858	ja	ハノイ
+Q1858	ka	ჰანოი
+Q1858	kk	Ханой
+Q1858	km	ហាណូយ
+Q1858	kn	ಹಾನೊಯ್
+Q1858	ko	하노이
+Q1858	ky	Ханой
+Q1858	lo	ຮ່າໂນ້ຍ
+Q1858	lrc	هانوی
+Q1858	lt	Hanojus
+Q1858	lv	Hanoja
+Q1858	mk	Ханој
+Q1858	ml	ഹാനോയ്
+Q1858	mn	Ханой
+Q1858	mr	हनोई
+Q1858	my	ဟနွိုင်းမြို့
+Q1858	mzn	هانوی
+Q1858	nds	Hà Nội
+Q1858	ne	हनोइ
+Q1858	oc	Hanòi
+Q1858	or	ହାନୋଇ
+Q1858	os	Ханой
+Q1858	pa	ਹਨੋਈ
+Q1858	pa-Arab	ہنوئی
+Q1858	ps	هانوی
+Q1858	pt	Hanói
+Q1858	qu	Ha Nui
+Q1858	ru	Ханой
+Q1858	sa	हनोई
+Q1858	sah	Ханой
+Q1858	sat	ᱦᱟᱱᱚᱭ
+Q1858	sd	هنوئي
+Q1858	si	හැනෝයි
+Q1858	sk	Hanoj
+Q1858	sl	Hanoj
+Q1858	sr	Ханој
+Q1858	ta	ஹனோய்
+Q1858	te	హనోయ్
+Q1858	tg	Ханой
+Q1858	th	ฮานอย
+Q1858	tk	Hanoýi
+Q1858	tok	ma A Noje
+Q1858	tt	Hanoy
+Q1858	ug	خانوي
+Q1858	uk	Ханой
+Q1858	ur	ہنوئی
+Q1858	uz	Xanoy
+Q1858	vi	Hà Nội
+Q1858	yi	האנוי
+Q1858	yue	河內
+Q1858	za	Hanoi Si
+Q1858	zh	河内
+Q1858	zh-Hant	河內
+Q1858	zh-Hant-HK	河內
+Q1858	zh-Hant-HK	河內市
+Q1858	zu	i-Hanoi
+Q1930	ady	Оттава
+Q1930	am	ኦታዋ
+Q1930	ar	أوتاوا
+Q1930	as	অট'ৱা
+Q1930	az	Ottava
+Q1930	ba	Оттава
+Q1930	be	Атава
+Q1930	bg	Отава
+Q1930	bho	ओटावा
+Q1930	bn	অটোয়া
+Q1930	bo	ཨོ་ཏ་ཝ།
+Q1930	ce	Оттава
+Q1930	chr	ᎠᏔᏩ, ᎨᎾᏓ
+Q1930	ckb	ئۆتاوا
+Q1930	cv	Оттава
+Q1930	dz	ཨོ་ཊ་ཝ།
+Q1930	el	Οττάβα
+Q1930	eo	Otavo
+Q1930	fa	اتاوا
+Q1930	gu	ઓટાવા
+Q1930	haw	ʻOttawa
+Q1930	he	אוטווה
+Q1930	hi	ओटावा
+Q1930	hy	Օտտավա
+Q1930	ja	オタワ
+Q1930	ka	ოტავა
+Q1930	kk	Оттава
+Q1930	km	អូតាវ៉ា
+Q1930	kn	ಆಟ್ಟಾವಾ
+Q1930	ko	오타와
+Q1930	ks	اوٹاوا
+Q1930	ky	Оттава
+Q1930	lrc	اتاوا
+Q1930	lt	Otava
+Q1930	lv	Otava
+Q1930	mi	Otawa
+Q1930	mk	Отава
+Q1930	ml	ഓട്ടവ
+Q1930	mn	Оттава
+Q1930	mr	ओटावा
+Q1930	mul	Ottawa
+Q1930	my	အော့တဝမြို့
+Q1930	mzn	اوتآوآ
+Q1930	or	ଓଟାୱା
+Q1930	os	Оттавæ
+Q1930	pa	ਓਟਾਵਾ
+Q1930	pa-Arab	اوٹاوا
+Q1930	ps	آټاوا
+Q1930	ru	Оттава
+Q1930	sah	Оттава
+Q1930	sd	اوٽاوا
+Q1930	shi	Uṭawa
+Q1930	si	ඕටවා
+Q1930	sr	Отава
+Q1930	ta	ஒட்டாவா
+Q1930	te	అటావా
+Q1930	tg	Оттава
+Q1930	th	ออตตาวา
+Q1930	to	ʻOtauā
+Q1930	tok	ma tomo Alawa
+Q1930	tt	Оттава
+Q1930	uk	Оттава
+Q1930	ur	اوٹاوا
+Q1930	uz	Ottava
+Q1930	yi	אטאווא
+Q1930	yue	渥太華
+Q1930	zh	渥太华
+Q1930	zh-Hant	渥太華
+Q1930	zu	i-Ottawa
+Q5083	am	ስያትል
+Q5083	ar	سياتل
+Q5083	az	Sietl
+Q5083	ba	Сиэтл
+Q5083	be	Сіэтл
+Q5083	bg	Сиатъл
+Q5083	bn	সিয়াটল
+Q5083	ce	Сиэтл
+Q5083	ckb	سیاتڵ
+Q5083	el	Σιάτλ
+Q5083	fa	سیاتل
+Q5083	gd	Siatal
+Q5083	gu	સિએટલ
+Q5083	he	סיאטל
+Q5083	hi	सीऐटल
+Q5083	hy	Սիեթլ
+Q5083	ja	シアトル
+Q5083	ka	სიეტლი
+Q5083	kk	Сиэтл
+Q5083	km	ស៊ីតថល
+Q5083	kn	ಸಿಯಾಟಲ್
+Q5083	ko	시애틀
+Q5083	lo	ຊີແອດເຕິນ
+Q5083	lt	Sietlas
+Q5083	lv	Sietla
+Q5083	mi	Heātara
+Q5083	mk	Сиетл
+Q5083	ml	സിയാറ്റിൽ
+Q5083	mn	Сиэтл
+Q5083	mr	सिअ ॅटल
+Q5083	mul	Seattle
+Q5083	my	ဆေအတလ်မြို့
+Q5083	om	Siyaatil
+Q5083	os	Сиэтл
+Q5083	pa	ਸੀਐਟਲ
+Q5083	pa-Arab	سیاٹل
+Q5083	ps	سیاتل
+Q5083	ru	Сиэтл
+Q5083	sah	Сиэтл
+Q5083	sd	سياٽيل
+Q5083	si	සියැටල්
+Q5083	sr	Сијетл
+Q5083	ta	சியாட்டில்
+Q5083	te	సియాటెల్
+Q5083	tg	Сиэтл
+Q5083	th	ซีแอตเทิล
+Q5083	tk	Sietl
+Q5083	tok	ma Sijato
+Q5083	tt	Сиэтл
+Q5083	ug	Séatl
+Q5083	uk	Сіетл
+Q5083	ur	سیاٹل
+Q5083	uz	Sietl
+Q5083	yi	סיאטל
+Q5083	yue	西雅圖
+Q5083	zh	西雅图
+Q5083	zh-Hant	西雅圖
+Q5465	af	Kaapstad
+Q5465	am	ኬፕ ታውን
+Q5465	ar	كيب تاون
+Q5465	as	কেপ টাউন
+Q5465	ast	Ciudá d'El Cabu
+Q5465	az	Keyptaun
+Q5465	ba	Кейптаун
+Q5465	be	Кейптаўн
+Q5465	bg	Кейптаун
+Q5465	bn	কেপ টাউন
+Q5465	br	Ar C'hab
+Q5465	ca	Ciutat del Cap
+Q5465	ce	Кейптаун
+Q5465	ckb	کەیپ تاون
+Q5465	cs	Kapské Město
+Q5465	cy	Tref y Penrhyn
+Q5465	de	Kapstadt
+Q5465	el	Κέιπ Τάουν
+Q5465	en	Cape Town
+Q5465	eo	Kaburbo
+Q5465	es	Ciudad del Cabo
+Q5465	et	Kaplinn
+Q5465	eu	Lurmutur Hiria
+Q5465	fa	کیپتاون
+Q5465	fi	Kapkaupunki
+Q5465	fr	Le Cap
+Q5465	fy	Kaapstêd
+Q5465	gd	Baile a' Chip
+Q5465	gl	Cidade do Cabo
+Q5465	gsw	Kapstadt
+Q5465	gu	કેપ ટાઉન
+Q5465	gv	Balley ny Rheynn
+Q5465	he	קייפטאון
+Q5465	hi	केप टाउन
+Q5465	hr	Kaapstad
+Q5465	hsb	Kapstadt
+Q5465	hu	Fokváros
+Q5465	hy	Քեյփթաուն
+Q5465	ia	Citate del Capo
+Q5465	is	Höfðaborg
+Q5465	it	Città del Capo
+Q5465	ja	ケープタウン
+Q5465	ka	კეიპტაუნი
+Q5465	kk	Кейптаун
+Q5465	kn	ಕೇಪ್ ಟೌನ್
+Q5465	ko	케이프타운
+Q5465	ks	کیپ ٹاؤن
+Q5465	ky	Кейптаун
+Q5465	lb	Kapstad
+Q5465	lij	Çittæ do Capo
+Q5465	lld	Zità dl Cap
+Q5465	lmo	Cità del Cap
+Q5465	lt	Keiptaunas
+Q5465	lv	Keiptauna
+Q5465	mi	Kēpa Tāone
+Q5465	mk	Кејптаун
+Q5465	ml	കേപ് ടൗൺ
+Q5465	mn	Кейптаун
+Q5465	mr	केपटाउन
+Q5465	my	ကိပ်တောင်းမြို့
+Q5465	mzn	کیپ تاؤن
+Q5465	nds	Kapstadt
+Q5465	ne	केप टाउन
+Q5465	nl	Kaapstad
+Q5465	oc	Ciutat del Cap
+Q5465	or	କେପ ଟାଉନ
+Q5465	os	Кейптаун
+Q5465	pa	ਕੇਪਟਾਊਨ
+Q5465	pa-Arab	کیپ ٹاؤن
+Q5465	pl	Kapsztad
+Q5465	pms	Sità dël Cap
+Q5465	ps	کيپ ټاؤن
+Q5465	pt	Cidade do Cabo
+Q5465	ru	Кейптаун
+Q5465	sah	Кейптаун
+Q5465	sat	ᱠᱮᱯ ᱴᱟᱣᱩᱱ
+Q5465	sc	Tzitade de su Cabu
+Q5465	scn	Citati dû Capu
+Q5465	sd	ڪيپ ٽائون
+Q5465	si	කේප් ටවුන්
+Q5465	sk	Kapské Mesto
+Q5465	smn	Kapkaavpug
+Q5465	so	Kab town
+Q5465	sq	Kepi
+Q5465	sr	Кејптаун
+Q5465	st	Motse Kapa
+Q5465	sv	Kapstaden
+Q5465	szl	Kapsztad
+Q5465	ta	கேப் டவுன்
+Q5465	te	కేప్ టౌన్
+Q5465	tg	Кейптаун
+Q5465	th	เคปทาวน์
+Q5465	tk	Keýptaun
+Q5465	to	Kēpatauni
+Q5465	tok	ma tomo Ketan
+Q5465	tr	Kap Şehri
+Q5465	tt	Кейптаун
+Q5465	ug	Kapétown
+Q5465	uk	Кейптаун
+Q5465	ur	کیپ ٹاؤن
+Q5465	uz	Keyptaun
+Q5465	vec	Sità del Cao
+Q5465	xh	IKapa
+Q5465	yi	קאפשטאט
+Q5465	yue	急當
+Q5465	zh	开普敦
+Q5465	zh-Hant	開普敦
+Q5465	zu	IKapa
+Q8652	am	ሚያሚ
+Q8652	ar	ميامي
+Q8652	az	Mayami
+Q8652	be	Маямі
+Q8652	bg	Маями
+Q8652	bn	মায়ামি
+Q8652	ce	Майами
+Q8652	ceb	Miami (kapital sa kondado sa Estados Unidos, Florida)
+Q8652	ckb	مەیامی
+Q8652	cv	Майами
+Q8652	el	Μαϊάμι
+Q8652	eo	Miamo
+Q8652	fa	میامی
+Q8652	gu	માયામિ
+Q8652	he	מיאמי
+Q8652	hi	मियामी
+Q8652	hy	Մայամի
+Q8652	ja	マイアミ
+Q8652	ka	მაიამი
+Q8652	kk	Майами
+Q8652	kn	ಮಿಯಾಮಿ
+Q8652	ko	마이애미
+Q8652	ks	مِیامی
+Q8652	ky	Майами
+Q8652	lo	ໄມອາມີ
+Q8652	lt	Majamis
+Q8652	lv	Maiami
+Q8652	mk	Мајами
+Q8652	ml	മയാമി
+Q8652	mn	Майами
+Q8652	mr	मायामी
+Q8652	mul	Miami
+Q8652	my	မိုင်ယာမီမြို့
+Q8652	mzn	میامی
+Q8652	ne	माईयामी
+Q8652	os	Майами
+Q8652	pa-Arab	میامی
+Q8652	ps	ميامي
+Q8652	qu	Maimi
+Q8652	ru	Майами
+Q8652	sah	Майами
+Q8652	sat	ᱢᱤᱭᱟᱢᱤ
+Q8652	sd	ميامي
+Q8652	si	මියාමි
+Q8652	sr	Мајами
+Q8652	ta	மயாமி
+Q8652	te	మయామి
+Q8652	tg	Майами
+Q8652	th	ไมแอมี
+Q8652	tk	Maýami
+Q8652	tt	Маями
+Q8652	uk	Маямі
+Q8652	ur	میامی
+Q8652	uz	Mayami
+Q8652	yi	מיאמי
+Q8652	yue	邁亞美
+Q8652	zh	迈阿密
+Q8652	zh-Hant	邁阿密
+Q8678	ady	Рио-де-Жанейро
+Q8678	am	ሪዮ ዴ ጃኔይሮ
+Q8678	ar	ريو دي جانيرو
+Q8678	as	ৰিঅ' ডি জেনেৰ'
+Q8678	az	Rio-de-Janeyro
+Q8678	ba	Рио-де-Жанейро
+Q8678	be	Рыа-дэ-Жанэйра
+Q8678	bg	Рио де Жанейро
+Q8678	bho	रियो डि जेनेरो
+Q8678	bn	রিউ দি জানেইরু
+Q8678	bo	རིའོ་ཌེ་ཇ་ནེའུ་རའོ།
+Q8678	ce	Рио-де-Жанейро
+Q8678	chr	ᏫᎣ Ꮥ ᏣᏁᎢᎶ
+Q8678	ckb	ڕیۆ دێ ژانێرۆ
+Q8678	cv	Рио-де-Жанейро
+Q8678	dz	རིའོ་དེ་ཞ་ནེའི་རོ་
+Q8678	el	Ρίο Ντε Τζανέιρο
+Q8678	eo	Rio-de-Ĵanejro
+Q8678	es	Río de Janeiro
+Q8678	fa	ریو د ژانیرو
+Q8678	fy	Rio de Janêro
+Q8678	gl	Río de Xaneiro
+Q8678	gu	રિયો ડિ જેનેરો
+Q8678	haw	Riū-Ianuali
+Q8678	he	ריו דה ז'ניירו
+Q8678	hi	रियो डि जेनेरो
+Q8678	hy	Ռիո դե Ժանեյրո
+Q8678	ja	リオデジャネイロ
+Q8678	ka	რიო-დე-ჟანეირო
+Q8678	kbd	Рио-де-Жанейро
+Q8678	kk	Рио-де-Жанейро
+Q8678	km	រីអូ ដេ ចាណេរ៉ូ
+Q8678	kn	ರಿಯೋ ಡಿ ಜನೈರೊ
+Q8678	ko	리우데자네이루
+Q8678	ks	رِیو ڈی جینیرو
+Q8678	ky	Рио-де-Жанейро
+Q8678	lo	ຣີໂອເດຈາເນໂຣ
+Q8678	lt	Rio de Žaneiras
+Q8678	lv	Riodežaneiro
+Q8678	mai	रियो दी जेनेरियो
+Q8678	mi	Rio Tihiēro
+Q8678	mk	Рио де Жанеиро
+Q8678	ml	റിയോ ഡി ജനീറോ
+Q8678	mn	Рио-де-Жанейро
+Q8678	mr	रियो दि जानेरो
+Q8678	mul	Rio de Janeiro
+Q8678	my	ရီယို ဒီ ဂျီးနေးရိုးမြို့
+Q8678	mzn	ریو دو ژانیرو
+Q8678	ne	रियो दी जेनेरियो
+Q8678	or	ରିଓ ଡି ଜେନିରୋ
+Q8678	os	Рио-де-Жанейро
+Q8678	pa	ਰਿਓ ਡੀ ਜਨੇਰੋ
+Q8678	pa-Arab	ریو ڈی جینرو
+Q8678	ps	رايو ډي جينېرو
+Q8678	ru	Рио-де-Жанейро
+Q8678	sah	Рио де Жанейро
+Q8678	sat	ᱨᱤᱭᱳ ᱰᱤ ᱡᱮᱱᱮᱨᱚ
+Q8678	scn	Riu de Janeiru
+Q8678	sd	ريو ڊي جينيرو
+Q8678	shi	Ryyu Di Janirru
+Q8678	si	රියෝ ද ජැනෙයිරෝ
+Q8678	sq	Rio de Zhaneiro
+Q8678	sr	Рио де Жанеиро
+Q8678	ta	ரியோ டி ஜனேரோ
+Q8678	te	రియో డి జనీరో
+Q8678	tg	Рио-де-Жанейро
+Q8678	th	รีโอเดจาเนโร
+Q8678	ti	ሪሆ ቴ ተኔሂሮ
+Q8678	tk	Rio-de-Žaneýro
+Q8678	tok	ma tomo Kiju Si Sanelu
+Q8678	tt	Рио-де-Жанейро
+Q8678	tyv	Рио-де-Жанейро
+Q8678	ug	Rio dé Janéyro
+Q8678	uk	Ріо-де-Жанейро
+Q8678	ur	ریو دے جینیرو
+Q8678	uz	Rio-de-Janeyro
+Q8678	yi	ריא דע זשאנערא
+Q8678	yue	里約熱內盧
+Q8678	zh	里约热内卢
+Q8678	zh-Hant	里約熱內盧
+Q15174	ar	شينزين
+Q15174	az	Şençjen
+Q15174	ba	Шэньчжэнь
+Q15174	be	Шэньчжэнь
+Q15174	bg	Шънджън
+Q15174	bn	শেনচেন
+Q15174	ckb	شێنجێن
+Q15174	cs	Šen-čen
+Q15174	dz	ཤིན་ཅན། རྒྱ་ནག། Shinzhen, China
+Q15174	el	Σεντσέν
+Q15174	eo	Ŝenĵeno
+Q15174	fa	شنژن
+Q15174	gu	શેનઝેન
+Q15174	he	שנג'ן
+Q15174	hi	शेनचेन
+Q15174	hr	Šenžen
+Q15174	hu	Sencsen
+Q15174	hy	Շենժեն
+Q15174	ja	深圳
+Q15174	ja	深圳市
+Q15174	ka	შენცენი
+Q15174	kk	Шэньчжэнь
+Q15174	kn	ಶೆನ್ಝೆನ್
+Q15174	ko	선전
+Q15174	ko	선전시
+Q15174	ky	Шэньчжэнь
+Q15174	lo	ເສີນເຈີ້ນ
+Q15174	lt	Šendženas
+Q15174	lv	Šeņdžeņa
+Q15174	mai	शेनझेन
+Q15174	mk	Шенџен
+Q15174	ml	ഷെഞ്ജെൻ
+Q15174	mn	Шэньжэнь
+Q15174	mr	षेंचेन
+Q15174	mul	Shenzhen
+Q15174	my	ရှိန်းကျိန့်မြို့
+Q15174	ne	शेनझेन
+Q15174	os	Шэньчжэнь
+Q15174	pa	ਸ਼ੈਨਜ਼ੈਨ
+Q15174	pa-Arab	شینژین
+Q15174	ps	شینزن
+Q15174	ru	Шэньчжэнь
+Q15174	sah	Дьэндьэн
+Q15174	sd	شينزين
+Q15174	shn	ဝဵင်းသျႅင်းၸၢင်ႇ
+Q15174	si	ෂෙන්සෙන්
+Q15174	sk	Šen-čen
+Q15174	sl	Šendžen
+Q15174	sr	Шенџен
+Q15174	ta	சென்சென்
+Q15174	te	షెన్జెన్
+Q15174	th	เชินเจิ้น
+Q15174	tk	Şenszen
+Q15174	tok	ma tomo Sensen
+Q15174	tt	Шэньчжэнь
+Q15174	ug	شېنجېن شەھىرى
+Q15174	uk	Шеньчжень
+Q15174	ur	شینزین
+Q15174	uz	Shenchjen
+Q15174	vi	Thâm Quyến
+Q15174	yue	深圳
+Q15174	za	Sinhcin
+Q15174	zh	深圳
+Q15174	zh	深圳市
+Q16552	am	ሳንዲየጎ
+Q16552	ar	سان دييغو
+Q16552	az	San-Dieqo
+Q16552	be	Сан-Дыега
+Q16552	bg	Сан Диего
+Q16552	bn	স্যান ডিয়েগো
+Q16552	ce	Сан-Диего
+Q16552	ceb	San Diego (kapital sa kondado sa Estados Unidos, California)
+Q16552	ckb	سان دیێگۆ
+Q16552	cv	Сан-Диего
+Q16552	el	Σαν Ντιέγκο
+Q16552	eo	San-Diego
+Q16552	fa	سن دیگو
+Q16552	gu	સેન ડિયાગો
+Q16552	he	סן דייגו
+Q16552	hi	सैन डिएगो
+Q16552	hy	Սան Դիեգո
+Q16552	ja	サン・ディエゴ
+Q16552	ka	სან-დიეგო
+Q16552	kk	Сан-Диего
+Q16552	kn	ಸ್ಯಾನ್ ಡಿಯಾಗೋ
+Q16552	ko	샌디에고
+Q16552	ks	سین ڈِیاگو
+Q16552	lrc	سانی ویل
+Q16552	lt	San Diegas
+Q16552	lv	Sandjego
+Q16552	mi	Hanga Tieko
+Q16552	mk	Сан Диего
+Q16552	ml	സാൻ ഡിയേഗോ
+Q16552	mn	Сан-Диего
+Q16552	mr	सॅन डियेगो
+Q16552	mul	San Diego
+Q16552	mzn	سن دیگو
+Q16552	os	Сан-Диего
+Q16552	pa	ਸਾਨ ਦੀਏਗੋ
+Q16552	pa-Arab	سان ڈیاگو
+Q16552	ru	Сан-Диего
+Q16552	sah	Сан Диего
+Q16552	scn	San Diegu
+Q16552	sd	سان ڊياگو
+Q16552	si	සැන් දියාගෝ
+Q16552	sr	Сан Дијего
+Q16552	ta	சான் டியேகோ
+Q16552	te	శాన్ డియాగో
+Q16552	tg	Сан Диего
+Q16552	th	แซนดีเอโก
+Q16552	tk	San-Diýego
+Q16552	tok	ma Sansijeko
+Q16552	tt	Сан-Диего
+Q16552	ug	San Diyégo
+Q16552	uk	Сан-Дієго
+Q16552	ur	سان ڈیگو
+Q16552	yi	סאַן דיעגא
+Q16552	yue	聖地牙哥
+Q16552	zh	圣迭戈
+Q16552	zh-Hant	聖迭戈
+Q16552	zh-Hant-HK	聖地牙哥
+Q16555	am	ሂውስተን
+Q16555	ar	هيوستن
+Q16555	az	Hyuston
+Q16555	be	Х’юстан
+Q16555	bg	Хюстън
+Q16555	bho	ह्यूस्टन
+Q16555	bn	হিউস্টন
+Q16555	ce	Хьюстон
+Q16555	ckb	ھیووستن
+Q16555	cv	Хьюстон
+Q16555	el	Χιούστον
+Q16555	en	Houston
+Q16555	eo	Hustono
+Q16555	fa	هیوستون
+Q16555	gu	હ્યુસ્ટન
+Q16555	he	יוסטון
+Q16555	hi	ह्युस्टन
+Q16555	hy	Հյուստոն
+Q16555	ja	ヒューストン
+Q16555	ka	ჰიუსტონი
+Q16555	kk	Хьюстон
+Q16555	kn	ಹ್ಯೂಸ್ಟನ್
+Q16555	ko	휴스턴
+Q16555	ks	ہیوسٹن
+Q16555	lt	Hiustonas
+Q16555	lv	Hjūstona
+Q16555	mai	ह्युस्टन
+Q16555	mi	Hūhetene
+Q16555	mk	Хјустон
+Q16555	ml	ഹ്യൂസ്റ്റൺ
+Q16555	mn	Хьюстон
+Q16555	mr	ह्युस्टन
+Q16555	my	ဟူစတန်မြို့
+Q16555	ne	ह्युस्टन
+Q16555	os	Хьюстон
+Q16555	pa	ਹੂਸਟਨ
+Q16555	pa-Arab	ہیوسٹن
+Q16555	ps	هیوستون
+Q16555	ru	Хьюстон
+Q16555	sah	Хьюстон
+Q16555	sd	ھوسٽن
+Q16555	si	හූස්ටන්
+Q16555	sr	Хјустон
+Q16555	ta	ஹியூஸ்டன்
+Q16555	te	హ్యూస్టన్
+Q16555	tg	Ҳюстон
+Q16555	th	ฮิวสตัน
+Q16555	tt	Хьюстон
+Q16555	ug	Hyuston
+Q16555	uk	Х’юстон
+Q16555	ur	ہوسٹن
+Q16555	uz	Xyuston
+Q16555	yi	היוסטן
+Q16555	yue	侯斯頓
+Q16555	zh	休斯敦
+Q16555	zh-Hant	休士頓
+Q16555	zh-Hant-HK	侯斯頓
+Q16557	am	ዳላስ
+Q16557	ar	دالاس
+Q16557	be	Далас
+Q16557	bg	Далас
+Q16557	bn	ডালাস
+Q16557	ce	Даллас
+Q16557	ceb	Dallas (kapital sa kondado sa Estados Unidos, Texas)
+Q16557	ckb	داڵاس
+Q16557	el	Ντάλας
+Q16557	fa	دالاس
+Q16557	gu	ડલ્લાસ
+Q16557	he	דאלאס
+Q16557	hi	डैलस
+Q16557	hy	Դալաս
+Q16557	ja	ダラス
+Q16557	ka	დალასი
+Q16557	kk	Даллас
+Q16557	kn	ಡಲ್ಲಾಸ್
+Q16557	ko	댈러스
+Q16557	ks	ڈیلاس
+Q16557	ky	Даллас шаары
+Q16557	lt	Dalasas
+Q16557	lv	Dalasa
+Q16557	mi	Tarihi
+Q16557	mk	Далас
+Q16557	ml	ഡാളസ്
+Q16557	mn	Даллас
+Q16557	mr	डॅलस
+Q16557	mul	Dallas
+Q16557	my	ဒါးလတ်စ်မြို့
+Q16557	os	Даллас
+Q16557	pa	ਡਾਲਸ
+Q16557	pa-Arab	ڈیلاس
+Q16557	ru	Даллас
+Q16557	sah	Даллас
+Q16557	sd	ڊلاس
+Q16557	si	ඩලස්
+Q16557	sr	Далас
+Q16557	ta	டாலஸ்
+Q16557	te	డల్లాస్
+Q16557	tg	Даллас
+Q16557	th	แดลลัส
+Q16557	tok	ma tomo Tala
+Q16557	tt	Дәлас
+Q16557	uk	Даллас
+Q16557	ur	ڈیلاس
+Q16557	yue	達拉斯
+Q16557	zh	达拉斯
+Q16557	zh-Hant	達拉斯
+Q16559	am	ኦስቲን
+Q16559	ar	أوستن
+Q16559	az	Ostin
+Q16559	be	Осцін
+Q16559	bg	Остин
+Q16559	bn	অস্টিন
+Q16559	ce	Остин
+Q16559	chr	ᎠᏍᏘᏂ
+Q16559	ckb	ئۆستن، تێکساس
+Q16559	cv	Остин
+Q16559	el	Ώστιν
+Q16559	eo	Aŭstino
+Q16559	fa	آستین
+Q16559	gu	ઓસ્ટિન
+Q16559	he	אוסטין
+Q16559	hi	ऑस्टिन
+Q16559	hy	Օստին
+Q16559	ja	オースティン
+Q16559	ka	ოსტინი
+Q16559	kk	Остин
+Q16559	kn	ಆಸ್ಚಿನ್
+Q16559	ko	오스틴
+Q16559	ks	آسٹِن
+Q16559	ky	Остин
+Q16559	lt	Ostinas
+Q16559	lv	Ostina
+Q16559	mk	Остин
+Q16559	ml	ഓസ്റ്റിൻ
+Q16559	mn	Остин
+Q16559	mr	ऑस्टिन
+Q16559	mul	Austin
+Q16559	my	အော်စတင်မြို့
+Q16559	os	Остин
+Q16559	pa	ਆਸਟਿਨ
+Q16559	pa-Arab	آسٹن
+Q16559	ru	Остин
+Q16559	sa	आस्टिन्
+Q16559	sah	Остин
+Q16559	si	ඔස්ටින්
+Q16559	sr	Остин
+Q16559	ta	ஆஸ்டின்
+Q16559	te	ఆస్టిన్
+Q16559	th	ออสติน
+Q16559	tk	Awstin
+Q16559	tok	ma tomo Osin
+Q16559	tt	Остин
+Q16559	uk	Остін
+Q16559	ur	آسٹن
+Q16559	uz	Ostin
+Q16559	yi	אסטין
+Q16559	yue	柯士甸
+Q16559	zh	奥斯汀
+Q16559	zh-Hant	奧斯汀
+Q16559	zh-Hant-HK	柯士甸
+Q18125	am	ማንችስተር
+Q18125	ar	مانشستر
+Q18125	az	Mançester
+Q18125	ba	Манчестер
+Q18125	be	Манчэстэр
+Q18125	bg	Манчестър
+Q18125	bn	ম্যানচেস্টার
+Q18125	ce	Манчестер
+Q18125	ckb	مەنچستر
+Q18125	cy	Manceinion
+Q18125	el	Μάντσεστερ
+Q18125	eo	Manĉestro
+Q18125	es	Mánchester
+Q18125	fa	منچستر
+Q18125	ga	Manchain
+Q18125	gu	માન્ચેસ્ટર
+Q18125	gv	Manchuin
+Q18125	he	מנצ'סטר
+Q18125	hi	मैन्चेस्टर
+Q18125	hy	Մանչեսթեր
+Q18125	ia	Manchester (Anglaterra)
+Q18125	ja	マンチェスター
+Q18125	ka	მანჩესტერი
+Q18125	kk	Манчестер
+Q18125	km	មែនឈេសទ័រ
+Q18125	kn	ಮ್ಯಾಂಚೆಸ್ಟರ್
+Q18125	ko	맨체스터
+Q18125	ks	مانچِسٹَر
+Q18125	kw	Mankenyon
+Q18125	ky	Манчестер
+Q18125	lo	ແມນເຊສເຕີ
+Q18125	lt	Mančesteris
+Q18125	lv	Mančestra
+Q18125	mai	म्यानचेस्टर
+Q18125	mi	Mānaheta
+Q18125	mk	Манчестер
+Q18125	ml	മാഞ്ചസ്റ്റർ
+Q18125	mn	Манчестер
+Q18125	mni	ꯃꯥꯟꯆꯦꯁ꯭ꯇꯔ
+Q18125	mr	मँचेस्टर
+Q18125	mul	Manchester
+Q18125	my	မန်ချက်စတာမြို့
+Q18125	mzn	منچستر
+Q18125	ne	म्यानचेस्टर
+Q18125	os	Манчестер
+Q18125	pa	ਮਾਨਚੈਸਟਰ
+Q18125	pa-Arab	مانچسٹر
+Q18125	ru	Манчестер
+Q18125	sd	مانچسٽر
+Q18125	si	මැන්චෙස්ටර්
+Q18125	sq	Mançester
+Q18125	sr	Манчестер
+Q18125	ta	மான்செஸ்டர்
+Q18125	te	మాంచెస్టర్
+Q18125	tg	Манчестер
+Q18125	th	แมนเชสเตอร์
+Q18125	tt	Mançester
+Q18125	ug	Manchéstér
+Q18125	uk	Манчестер
+Q18125	ur	مانچسٹر
+Q18125	yi	מאנטשעסטער
+Q18125	yue	曼徹斯特
+Q18125	zh	曼彻斯特
+Q18125	zh-Hant	曼徹斯特
+Q23436	af	Edinburg
+Q23436	am	ኤዲንቦሮ
+Q23436	ar	إدنبرة
+Q23436	ast	Edimburgu
+Q23436	az	Edinburq
+Q23436	ba	Эдинбург
+Q23436	be	Эдынбург
+Q23436	bg	Единбург
+Q23436	bho	एडिनबर्ग
+Q23436	bn	এডিনবরা
+Q23436	br	Dinedin
+Q23436	ca	Edimburg
+Q23436	ce	Эдинбург
+Q23436	ceb	Edinburgh (kapital sa apil sa nasod)
+Q23436	ckb	ئێدینبەرە
+Q23436	cv	Эдинбург
+Q23436	cy	Caeredin
+Q23436	el	Εδιμβούργο
+Q23436	eo	Edinburgo
+Q23436	es	Edimburgo
+Q23436	eu	Edinburgo
+Q23436	fa	ادینبرو
+Q23436	fr	Édimbourg
+Q23436	fur	Edinburc
+Q23436	fy	Edinboarch
+Q23436	ga	Dún Éideann
+Q23436	gd	Dùn Èideann
+Q23436	gl	Edimburgo
+Q23436	gu	એડિનબર્ગ
+Q23436	gv	Doon Edin
+Q23436	haw	Ekinipāla
+Q23436	he	אדינבורו
+Q23436	hi	एडिनबरा
+Q23436	hy	Էդինբուրգ
+Q23436	ia	Edimburgo
+Q23436	is	Edinborg
+Q23436	it	Edimburgo
+Q23436	ja	エディンバラ
+Q23436	ka	ედინბურგი
+Q23436	kab	Idinburg
+Q23436	kk	Эдинбург
+Q23436	kn	ಎಡಿನ್ಬರ್ಗ್
+Q23436	ko	에든버러
+Q23436	ks	ایڈِنبرگ
+Q23436	kw	Karedin
+Q23436	ky	Эдинбург
+Q23436	lij	Edimburgo
+Q23436	lmo	Edimbùrgh
+Q23436	lo	ເອແດມບວກ
+Q23436	lt	Edinburgas
+Q23436	lv	Edinburga
+Q23436	mi	Ētinipara
+Q23436	mk	Единбург
+Q23436	ml	എഡിൻബറോ
+Q23436	mn	Эдинбург
+Q23436	mni	ꯏꯗꯤꯟꯕꯔꯒ
+Q23436	mr	एडिनबरा
+Q23436	mt	Edinburgu
+Q23436	mul	Edinburgh
+Q23436	my	အက်ဒင်ဗာရာမြို့
+Q23436	mzn	ادینبورگ
+Q23436	oc	Edimborg
+Q23436	os	Эдинбург
+Q23436	pa	ਐਡਿਨਬਰਾ
+Q23436	pa-Arab	ایڈنبرا
+Q23436	pl	Edynburg
+Q23436	pms	Edimborgh
+Q23436	ps	ایدینبرګ
+Q23436	pt	Edimburgo
+Q23436	ru	Эдинбург
+Q23436	scn	Edimburgu
+Q23436	sd	ايڊنبرا
+Q23436	shn	ဝဵင်းဢႄးတိၼ်ႇပရႃႇ
+Q23436	si	එඩින්බරෝ
+Q23436	sl	Edinburg
+Q23436	sq	Edinburg
+Q23436	sr	Единбург
+Q23436	ta	எடின்பரோ
+Q23436	te	ఎడిన్బర్గ్
+Q23436	th	เอดินบะระ
+Q23436	tk	Edinburg
+Q23436	tok	ma tomo Esin
+Q23436	tt	Эдинбург
+Q23436	ug	Idinburg
+Q23436	uk	Единбург
+Q23436	ur	ایڈنبرا
+Q23436	uz	Edinburg
+Q23436	vec	Ebora
+Q23436	xh	I-Edinburgh
+Q23436	yi	עדינבורג
+Q23436	yue	愛丁堡
+Q23436	zgh	ⵉⴷⵉⵏⴱⵓⵔⴳ
+Q23436	zh	爱丁堡
+Q23436	zh-Hant	愛丁堡
+Q23556	am	አትላንታ
+Q23556	ar	أتلانتا
+Q23556	ba	Атланта
+Q23556	be	Атланта
+Q23556	bg	Атланта
+Q23556	bn	আটলান্টা
+Q23556	bo	ཨ་ཊི་ལཱན་ཊཱ།
+Q23556	ce	Атланта
+Q23556	ckb	ئەتڵانتا
+Q23556	el	Ατλάντα
+Q23556	fa	آتلانتا
+Q23556	gu	એટલાન્ટા
+Q23556	haw	ʻAtalana
+Q23556	he	אטלנטה
+Q23556	hi	अटलांटा
+Q23556	hy	Ատլանտա
+Q23556	ja	アトランタ
+Q23556	ka	ატლანტა
+Q23556	kk	Атланта
+Q23556	kn	ಅಟ್ಲಾಂಟಾ
+Q23556	ko	애틀랜타
+Q23556	ks	اٹلانٹا
+Q23556	ky	Атланта
+Q23556	lrc	آتلانتا
+Q23556	mk	Атланта
+Q23556	ml	അറ്റ്ലാന്റാ നഗരം
+Q23556	mn	Атланта
+Q23556	mr	अटलांटा
+Q23556	mul	Atlanta
+Q23556	my	အတ္တလန္တာမြို့
+Q23556	mzn	اتلانتا
+Q23556	ne	एट्लान्टा
+Q23556	nqo	ߡߊߙߑߕߍ߲߫ ߟߎߕߍߙ ߞߌ߲ߜ߭ ߘߐ߰ߡߊ߲
+Q23556	os	Атлантæ
+Q23556	pa	ਅਟਲਾਂਟਾ
+Q23556	pa-Arab	اٹلانٹا
+Q23556	ru	Атланта
+Q23556	sa	अटलान्टा
+Q23556	sah	Атланта
+Q23556	sd	ائٽلانٽا
+Q23556	shn	ဝဵင်းဢႅတ်ႉတလၢၼ်းတႃႇ
+Q23556	si	ඇට්ලන්ටාව
+Q23556	sr	Атланта
+Q23556	ta	அட்லான்டா
+Q23556	te	అట్లాంటా
+Q23556	tg	Атланта
+Q23556	th	แอตแลนตา
+Q23556	tok	ma tomo Alana
+Q23556	tt	Атланта
+Q23556	uk	Атланта
+Q23556	ur	اٹلانٹا، جارجیا
+Q23556	yi	אטלאנטא
+Q23556	yue	亞特蘭大
+Q23556	zgh	ⴰⵜⵍⴰⵏⵜⴰ
+Q23556	zh	亚特兰大
+Q23556	zh-Hant	亞特蘭大
+Q23661	am	ዌሊንግተን
+Q23661	ar	ويلينغتون
+Q23661	az	Vellinqton
+Q23661	ba	Веллингтон
+Q23661	be	Уэлінгтан
+Q23661	bg	Уелингтън
+Q23661	bho	वेलिंग्टन
+Q23661	bn	ওয়েলিংটন
+Q23661	bo	ཝེ་ལིང་ཐོན།
+Q23661	ce	Веллингтон
+Q23661	ceb	Wellington (ulohang dakbayan)
+Q23661	ckb	وێڵینگتن
+Q23661	cv	Веллингтон
+Q23661	el	Ουέλλινγκτον
+Q23661	eo	Velingtono
+Q23661	fa	ولینگتون
+Q23661	gd	Te Whanga-nui-a-Tara
+Q23661	gu	વેલિંગ્ટન
+Q23661	haw	Welinakona
+Q23661	he	ולינגטון
+Q23661	hi	वेलिंग्टन
+Q23661	hy	Վելինգտոն
+Q23661	ja	ウェリントン
+Q23661	ka	ველინგტონი
+Q23661	kk	Веллингтон
+Q23661	kn	ವೆಲ್ಲಿಂಗ್ಟನ್
+Q23661	ko	웰링턴
+Q23661	ky	Веллингтон
+Q23661	lt	Velingtonas
+Q23661	lv	Velingtona
+Q23661	mai	वेलिङ्गटन
+Q23661	mi	Te Whanga-nui-a-Tara
+Q23661	mk	Велингтон
+Q23661	ml	വെല്ലിംഗ്ടൺ
+Q23661	mn	Веллингтон
+Q23661	mr	वेलिंग्टन
+Q23661	mul	Wellington
+Q23661	my	ဝယ်လင်တန်မြို့
+Q23661	ne	वेलिङ्गटन
+Q23661	os	Веллингтон
+Q23661	pa	ਵੈਲਿੰਗਟਨ
+Q23661	pa-Arab	ویلنگٹن
+Q23661	ps	ولینګتون
+Q23661	ru	Веллингтон
+Q23661	sah	Уэллингтон
+Q23661	sat	ᱣᱮᱞᱤᱝᱴᱚᱱ
+Q23661	sd	ويلنگٽن
+Q23661	shn	ဝဵင်းဝႄႇလိင်းတၢၼ်ႇ
+Q23661	si	වෙලිංටන්
+Q23661	sr	Велингтон
+Q23661	ta	வெலிங்டன்
+Q23661	te	వెలింగ్టన్
+Q23661	tg	Веллингтон
+Q23661	th	เวลลิงตัน
+Q23661	to	ʻUēlingatoni
+Q23661	tt	Веллиңтон
+Q23661	ug	ۋېللىنگتون
+Q23661	uk	Веллінгтон
+Q23661	ur	ویلنگٹن
+Q23661	uz	Vellington
+Q23661	yi	װעלינגטאן
+Q23661	yue	威靈頓
+Q23661	zh	惠灵顿
+Q23661	zh-Hant	威靈頓
+Q23661	zu	i-Wellington
+Q23768	am	ላስ ቬጋስ
+Q23768	ar	لاس فيغاس
+Q23768	as	লাছ ভেগাছ
+Q23768	az	Las-Veqas
+Q23768	be	Лас-Вегас
+Q23768	bg	Лас Вегас
+Q23768	bho	लास वेगास
+Q23768	bn	লাস ভেগাস
+Q23768	ce	Лас-Вегас
+Q23768	ckb	لاس ڤێگاس
+Q23768	el	Λας Βέγκας
+Q23768	eo	Lasvegaso
+Q23768	fa	لاسوگاس
+Q23768	gu	લાસ વેગાસ
+Q23768	he	לאס וגאס
+Q23768	hi	लास वेगास
+Q23768	hy	Լաս Վեգաս
+Q23768	ja	ラスベガス
+Q23768	ka	ლას-ვეგასი
+Q23768	kk	Лас-Вегас
+Q23768	kn	ಲಾಸ್ ವೇಗಸ್
+Q23768	ko	라스베이거스
+Q23768	ky	Лас-Вегас
+Q23768	lo	ລາສເວກັສ
+Q23768	lt	Las Vegasas
+Q23768	lv	Lasvegasa
+Q23768	mai	लस भेगास
+Q23768	mk	Лас Вегас
+Q23768	ml	ലാസ് വെയ്ഗസ്
+Q23768	mn	Лас Вегас
+Q23768	mr	लास व्हेगस
+Q23768	mul	Las Vegas
+Q23768	my	လပ်ဗီးဂပ်စ်မြို့
+Q23768	mzn	لاس وگاس
+Q23768	ne	लस भेगस
+Q23768	os	Лас-Вегас
+Q23768	pa	ਲਾਸ ਵੇਗਸ
+Q23768	pa-Arab	لاس ویگاس
+Q23768	ps	لاس ویګاس
+Q23768	ru	Лас-Вегас
+Q23768	sah	Лас Вегас
+Q23768	si	ලාස් වේගාස්
+Q23768	sr	Лас Вегас
+Q23768	sw	Las Vegas, Nevada
+Q23768	ta	லாஸ் வேகஸ்
+Q23768	te	లాస్ వెగాస్
+Q23768	tg	Лас Вегас
+Q23768	th	ลาสเวกัส
+Q23768	tk	Las-Wegas
+Q23768	tt	Лас-Вегас
+Q23768	uk	Лас-Вегас
+Q23768	ur	لاس ویگاس
+Q23768	yi	לאס וועגאס
+Q23768	yue	拉斯維加斯
+Q23768	zh	拉斯维加斯
+Q23768	zh-Hant	拉斯維加斯
+Q33935	am	ቴል አቪቭ
+Q33935	ar	تل أبيب
+Q33935	az	Tel-Əviv
+Q33935	ba	Тель-Авив
+Q33935	be	Тэль-Авіў
+Q33935	bg	Тел Авив
+Q33935	bn	তেল আবিব
+Q33935	ca	Tel-Aviv
+Q33935	ce	Тель-Авив
+Q33935	ckb	تێل ئەڤیڤ
+Q33935	cv	Тель-Авив
+Q33935	de	Tel Aviv-Jaffa
+Q33935	el	Τελ Αβίβ
+Q33935	en	Tel Aviv
+Q33935	eo	Tel-Avivo
+Q33935	fa	تلآویو
+Q33935	fil	Tel-Abib
+Q33935	fo	Tel Aviv-Jaffa
+Q33935	gsw	Tel Aviv-Jaffa
+Q33935	gu	તેલ અવિવ
+Q33935	ha	Tel Abib
+Q33935	hi	तेल अविव
+Q33935	hu	Tel-Aviv
+Q33935	hy	Թել Ավիվ
+Q33935	is	Tel Avív
+Q33935	ja	テルアビブ
+Q33935	ka	თელ-ავივი
+Q33935	kk	Тель-Авив
+Q33935	kn	ಟೆಲ್ ಅವಿವ್
+Q33935	ko	텔아비브
+Q33935	ku	Tel Avîv
+Q33935	ky	Тель-Авив
+Q33935	lo	ເທວອາວີຟ
+Q33935	lrc	تئل آڤیڤ
+Q33935	lt	Tel Avivas
+Q33935	lv	Telaviva
+Q33935	mg	Tel-Aviv-Jaffa
+Q33935	mi	Terawiwi
+Q33935	mk	Тел Авив
+Q33935	ml	ടെൽ അവീവ്
+Q33935	mn	Тел-Авив
+Q33935	mr	तेल अवीव
+Q33935	mul	תל אביב-יפו
+Q33935	mzn	تل آویو
+Q33935	ne	तेल अभिभ
+Q33935	or	ତେଲ ଆଭିଭ
+Q33935	os	Тель-Авив
+Q33935	pa	ਤਲ ਅਵੀਵ
+Q33935	pa-Arab	تل ابیب
+Q33935	pl	Tel Awiw-Jafa
+Q33935	ps	تل آویو
+Q33935	ru	Тель-Авив
+Q33935	sah	Тель-Авив
+Q33935	sat	ᱛᱮᱞ ᱟᱵᱤᱵᱽ
+Q33935	si	ටෙල් අවිව්
+Q33935	sk	Tel Aviv - Jafo
+Q33935	sr	Тел Авив
+Q33935	szl	Tel Awiw-Jafa
+Q33935	ta	டெல் அவீவ்
+Q33935	te	టెల్ అవీవ్
+Q33935	tg	Талл-Абиб
+Q33935	th	เทลอาวีฟ
+Q33935	tk	Tel Awiw
+Q33935	tok	ma tomo Telawi
+Q33935	tt	Тел-Әвив
+Q33935	ug	تېلاۋىف
+Q33935	uk	Тель-Авів
+Q33935	ur	تل ابیب
+Q33935	uz	Tel-aviv
+Q33935	yue	特拉維夫
+Q33935	zgh	ⵜⴰⵍ ⴰⴱⵉⴱ
+Q33935	zh	特拉维夫
+Q33935	zh-Hant	特拉維夫
+Q35765	ady	Осака
+Q35765	am	ኦሳካ
+Q35765	ar	أوساكا
+Q35765	ba	Осака
+Q35765	be	Осака
+Q35765	bg	Осака
+Q35765	bn	ওসাকা
+Q35765	ce	Осака
+Q35765	chr	ᎣᏌᎧ
+Q35765	ckb	ئۆساکا
+Q35765	cs	Ósaka
+Q35765	cv	Осака
+Q35765	el	Οσάκα
+Q35765	en	Osaka
+Q35765	eo	Osako
+Q35765	et	Ōsaka
+Q35765	fa	اوساکا
+Q35765	fil	Lungsod ng Osaka
+Q35765	ga	Ósaca
+Q35765	gl	Osaca
+Q35765	gu	ઓસાકા
+Q35765	he	אוסקה
+Q35765	hi	ओसाका
+Q35765	hu	Oszaka
+Q35765	hy	Օսակա
+Q35765	ja	大阪
+Q35765	ja	大阪市
+Q35765	ka	ოსაკა
+Q35765	kk	Осака
+Q35765	kn	ಒಸಾಕಾ
+Q35765	ko	오사카
+Q35765	ko	오사카시
+Q35765	ks	اوساکا
+Q35765	ky	Осака
+Q35765	mi	Ohaka
+Q35765	mk	Осака
+Q35765	ml	ഒസാക്ക
+Q35765	mn	Осака
+Q35765	mr	ओसाका
+Q35765	mul	Ōsaka-shi
+Q35765	my	အိုဆာကာမြို့
+Q35765	mzn	اوساکا
+Q35765	ne	ओसाका
+Q35765	os	Осакæ
+Q35765	pa	ਓਸਾਕਾ
+Q35765	pa-Arab	اوساکا
+Q35765	ps	اوساکا
+Q35765	qu	Ōsaka
+Q35765	ru	Осака
+Q35765	sah	Осака
+Q35765	sat	ᱳᱥᱟᱠᱟ
+Q35765	sc	Ōsaka
+Q35765	sd	اوساڪا
+Q35765	si	ඕසකා
+Q35765	sr	Осака
+Q35765	ta	ஒசாக்கா
+Q35765	te	ఒసాకా
+Q35765	tg	Осака
+Q35765	th	โอซากะ
+Q35765	tok	ma tomo Osaka
+Q35765	tt	Осака
+Q35765	ug	ئوساكا
+Q35765	uk	Осака
+Q35765	ur	اوساکا
+Q35765	vi	Ōsaka
+Q35765	yue	大阪
+Q35765	yue	大阪市
+Q35765	zh	大阪
+Q35765	zh	大阪市
