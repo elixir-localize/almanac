@@ -39,9 +39,12 @@ defmodule Almanac.Places do
   A name is matched with its accents folded, as `Almanac.Name.fold/1` does, so
   `San Jose` finds the city in California and `San José` in Costa Rica.
 
+  The few airport codes `Almanac.Zones` knows, such as `LHR`, are here too, with
+  where each airport is.
+
   ## Where the data comes from, and its license
 
-  The cities, their names, places and populations are from
+  The cities, their names, places and populations, and the airports are from
   [Wikidata](https://www.wikidata.org), which puts no conditions on them. The time
   zones of the cities are worked out from
   [OpenStreetMap](https://www.openstreetmap.org/copyright), and are under the Open
@@ -51,7 +54,7 @@ defmodule Almanac.Places do
 
   """
 
-  alias Almanac.{Locales, Place, Regions}
+  alias Almanac.{Airports, Locales, Place, Regions}
   alias Almanac.Places.{Store, UnavailableError}
 
   @doc """
@@ -59,8 +62,8 @@ defmodule Almanac.Places do
 
   ### Arguments
 
-  * `name` is the name of a city, a country, a state or a province, in any case,
-    with or without its accents.
+  * `name` is the name of a city, a country, a state or a province, or the code
+    of an airport, in any case, with or without its accents.
 
   * `locale` is the locale the name is written in. English names are read in
     every locale. The default is `:en`.
@@ -68,8 +71,8 @@ defmodule Almanac.Places do
   ### Returns
 
   * `{:ok, places}` where `places` is a list of `t:Almanac.Place.t/0`. The
-    countries are first, then the cities with the most populous first, and then
-    the states. It is empty when the name is no place's, or
+    countries are first, then the cities with the most populous first, then the
+    states, and then an airport. It is empty when the name is no place's, or
 
   * `{:error, exception}` when the cities cannot be read. The exception is an
     `Almanac.Places.UnavailableError`.
@@ -97,7 +100,7 @@ defmodule Almanac.Places do
       cities = Enum.map(rows, &city/1)
       {states, countries} = Enum.split_with(Regions.find(name, locale), &state?/1)
 
-      {:ok, countries ++ cities ++ states}
+      {:ok, countries ++ cities ++ states ++ Airports.find(name)}
     end
   end
 

@@ -168,6 +168,7 @@ defmodule Almanac.MixProject do
         Almanac.Text
       ],
       Internals: [
+        Almanac.Airports,
         Almanac.Locales,
         Almanac.Names,
         Almanac.Places.Store,

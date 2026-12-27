@@ -34,7 +34,7 @@ defmodule Almanac.Zones do
   @behaviour Almanac.Names
   @behaviour Almanac.Table
 
-  alias Almanac.{Locales, Name, Names, Regions, Table}
+  alias Almanac.{Airports, Locales, Name, Names, Regions, Table}
   alias Almanac.Places.Store
 
   # The zones this module will name. Which zones are worth naming is a product
@@ -270,39 +270,6 @@ defmodule Almanac.Zones do
     "usa" => "America/New_York"
   }
 
-  # Airport codes, which people use as shorthand for a city rather than an
-  # airport: `7:30am LAX`.
-  @airports %{
-    "ams" => "Europe/Amsterdam",
-    "atl" => "America/New_York",
-    "bkk" => "Asia/Bangkok",
-    "bos" => "America/New_York",
-    "cdg" => "Europe/Paris",
-    "dfw" => "America/Chicago",
-    "dub" => "Europe/Dublin",
-    "dxb" => "Asia/Dubai",
-    "fco" => "Europe/Rome",
-    "fra" => "Europe/Berlin",
-    "hkg" => "Asia/Hong_Kong",
-    "hnd" => "Asia/Tokyo",
-    "iad" => "America/New_York",
-    "ist" => "Europe/Istanbul",
-    "jfk" => "America/New_York",
-    "lax" => "America/Los_Angeles",
-    "lhr" => "Europe/London",
-    "mel" => "Australia/Melbourne",
-    "mex" => "America/Mexico_City",
-    "mia" => "America/New_York",
-    "muc" => "Europe/Berlin",
-    "nrt" => "Asia/Tokyo",
-    "ord" => "America/Chicago",
-    "sfo" => "America/Los_Angeles",
-    "sin" => "Asia/Singapore",
-    "syd" => "Australia/Sydney",
-    "yyz" => "America/Toronto",
-    "zrh" => "Europe/Zurich"
-  }
-
   @doc """
   Resolves a name to a zone identifier.
 
@@ -402,7 +369,7 @@ defmodule Almanac.Zones do
           @countries,
           states(locale_id),
           states(:en),
-          @airports
+          Airports.zones()
         ]
     )
   end

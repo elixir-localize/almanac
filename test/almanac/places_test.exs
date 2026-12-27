@@ -158,6 +158,22 @@ defmodule Almanac.PlacesTest do
     assert apart == []
   end
 
+  # Wikidata has Kemerovo in Novosibirsk's province until 1943. It says only where
+  # Seville once was, which is still the province it is in.
+  test "a city is in the state it is in now" do
+    states = Map.new(Files.read("cities.tsv"), &{hd(&1), Enum.at(&1, 5)})
+
+    for {id, state} <- [
+          {"Q6066", "rukem"},
+          {"Q5196", "ruce"},
+          {"Q156752", "ua59"},
+          {"Q8717", "esse"},
+          {"Q38380", "fr49"}
+        ] do
+      assert {id, states[id]} == {id, state}
+    end
+  end
+
   test "the north of Vietnam has the zone of the rest of it" do
     zones = Map.new(Files.read("zones.tsv"), &List.to_tuple/1)
 

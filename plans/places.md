@@ -1,6 +1,6 @@
 # Places
 
-**Status:** implemented (v0.2.0), 2026-12-28
+**Status:** implemented (v0.2.1), 2026-12-28
 
 A dataset of the world's larger cities, with their names in every language, their coordinates, country, state and time zone, built from Wikidata. Countries and states keep the names CLDR gives them through Localize.
 
@@ -278,7 +278,9 @@ A separate package, `almanac_places`, was considered. It would keep the download
 
 ### Done
 
-* [x] **States with no zone** — written from the words of IANA's `zone.tab`, for every country with several zones. The 40 without one keep two times, or are uninhabited islands IANA has no zone for. 2026-12-28.
+* [x] **Airports, and cities in a state they once were in** — the 28 codes of `Almanac.Zones` have coordinates, and the download follows where a place was only when where it is gives no state. 2026-12-28, v0.2.1.
+
+* [x] **States with no zone** — written from the words of IANA's `zone.tab`, for every country with several zones. The 40 without one keep two times, or are uninhabited islands IANA has no zone for. 2026-12-28, v0.2.1.
 
 * [x] **Review and release** — published as v0.2.0. 2026-12-28.
 

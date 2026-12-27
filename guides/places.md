@@ -10,7 +10,7 @@ Three modules know the names of places, and they are for different text.
 |---|---|---|
 | `Almanac.Zones` | About 100 large cities, countries, some states and airport codes | A word of any text |
 | `Almanac.Cities` | Every city IANA names a time zone for | A city known to have a zone |
-| `Almanac.Places` | About 5,400 cities, every country and every state | Text known to name a place |
+| `Almanac.Places` | About 5,400 cities, every country, every state and the same airport codes | Text known to name a place |
 
 `Nice`, `Reading` and `Mobile` are cities, and a sentence that has one of those words is seldom about the city. Use `Almanac.Places` where the reader has already said that a place comes next: a field that asks for a city, or the words after "in".
 
@@ -56,6 +56,18 @@ iex> Almanac.Places.resolve("breakfast")
 {:ok, []}
 ```
 
+## Finding an airport
+
+The airport codes `Almanac.Zones` knows are here with the coordinates of the airport, whose `:kind` is `:airport`:
+
+```elixir
+iex> {:ok, [munich]} = Almanac.Places.resolve("MUC")
+iex> {munich.kind, munich.coordinates, munich.zone}
+{:airport, {11.7861, 48.3538}, "Europe/Berlin"}
+```
+
+There are 28 of them, the ones most often written in place of a city.
+
 ## When a name means several places
 
 `Almanac.Places` chooses none. The answer is in this order:
@@ -65,6 +77,8 @@ iex> Almanac.Places.resolve("breakfast")
 2. Cities, with the most populous first.
 
 3. States and provinces.
+
+4. The airport a code names.
 
 Taking the first is a good guess where nobody can be asked. Where somebody can, the country and state of each say which is which:
 

@@ -6,11 +6,13 @@ The design is in LocalizePad's [plans/three-layers.md](https://github.com/elixir
 
 * [ ] **Look into 33 coordinates** — Wikidata and OpenStreetMap put these cities more than 50 km apart, and one of them is wrong. Analysis in [plans/places.md](plans/places.md).
 
-* [ ] **Put Kemerovo in its own state** — Wikidata leads to Novosibirsk's code and not Kemerovo's (`rukem`), and `corrections.tsv` has no way to say so.
-
 ## Done
 
-* [x] **Give more states a time zone** — every state that one clock serves has one, from IANA's table. 2026-12-28.
+* [x] **Know where the airports are** — `Almanac.Places` answers the 28 codes of `Almanac.Zones`. 2026-12-28, v0.2.1.
+
+* [x] **Put Kemerovo in its own state** — the download no longer follows where a place once was. 2026-12-28, v0.2.1.
+
+* [x] **Give more states a time zone** — every state that one clock serves has one, from IANA's table. 2026-12-28, v0.2.1.
 
 * [x] **Know the world's larger cities and its states** — `Almanac.Places`, and 16 cities and 44 states more in `Almanac.Zones`. 2026-12-28, v0.2.0.
 

@@ -56,6 +56,15 @@ defmodule Mix.Tasks.Almanac.DownloadPlaces do
   # An area with a code is a state or province. Few cities are further below one.
   @levels 6
 
+  # Where a place is now. Wikidata also has where it once was, with the date that
+  # ended: Kemerovo was in the province of Novosibirsk until 1943.
+  @located_in "SELECT DISTINCT ?c ?v { VALUES ?c { %ids% } ?c p:P131 ?s . " <>
+                "?s a wikibase:BestRank; ps:P131 ?v " <>
+                "FILTER NOT EXISTS { ?s pq:P582 ?end } }"
+
+  # For a city whose present place leads to no state, as Seville's does not.
+  @ever_located_in "SELECT DISTINCT ?c ?v { VALUES ?c { %ids% } ?c wdt:P131 ?v }"
+
   # A move or a change this large is worth a look, in kilometres and as a ratio.
   @moved 20
   @grown 1.5
@@ -296,20 +305,26 @@ defmodule Mix.Tasks.Almanac.DownloadPlaces do
 
   defp subdivisions(cities) do
     ids = Enum.map(cities, & &1.id)
-    {above, codes} = climb(ids, MapSet.new(ids), %{}, %{}, @levels)
+    now = states(ids, @located_in)
+    unknown = Enum.filter(ids, &is_nil(Map.fetch!(now, &1)))
 
+    Map.merge(now, states(unknown, @ever_located_in))
+  end
+
+  defp states(ids, located_in) do
+    {above, codes} = climb(ids, MapSet.new(ids), {%{}, %{}}, located_in, @levels)
     Map.new(ids, fn id -> {id, nearest([id], above, codes, @levels)} end)
   end
 
-  defp climb([], _seen, above, codes, _levels) do
-    {above, codes}
+  defp climb([], _seen, found, _located_in, _levels) do
+    found
   end
 
-  defp climb(_ids, _seen, above, codes, 0) do
-    {above, codes}
+  defp climb(_ids, _seen, found, _located_in, 0) do
+    found
   end
 
-  defp climb(ids, seen, above, codes, levels) do
+  defp climb(ids, seen, {above, codes}, located_in, levels) do
     new_codes =
       ids
       |> Wikidata.about(900, "SELECT DISTINCT ?c ?v { VALUES ?c { %ids% } ?c wdt:P300 ?v }")
@@ -318,7 +333,7 @@ defmodule Mix.Tasks.Almanac.DownloadPlaces do
     # Nothing above an area with a code is asked for.
     new_above =
       (ids -- Map.keys(new_codes))
-      |> Wikidata.about(900, "SELECT DISTINCT ?c ?v { VALUES ?c { %ids% } ?c wdt:P131 ?v }")
+      |> Wikidata.about(900, located_in)
       |> grouped()
 
     next =
@@ -329,7 +344,8 @@ defmodule Mix.Tasks.Almanac.DownloadPlaces do
       |> Enum.reject(&MapSet.member?(seen, &1))
 
     seen = MapSet.union(seen, MapSet.new(next))
-    climb(next, seen, Map.merge(above, new_above), Map.merge(codes, new_codes), levels - 1)
+    found = {Map.merge(above, new_above), Map.merge(codes, new_codes)}
+    climb(next, seen, found, located_in, levels - 1)
   end
 
   # The nearest code CLDR has, when there is only one.

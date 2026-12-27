@@ -2,13 +2,17 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v0.2.1] — Unreleased
+## [v0.2.1] — 2026-12-28
 
 ### Added
 
 * `Almanac.Places` has the time zone of the states of Russia, Mexico, Brazil, Indonesia, Kazakhstan and the other countries that keep several, where one clock serves all of a state.
 
+* `Almanac.Places` answers the 28 airport codes `Almanac.Zones` knows, such as `LHR`, with the coordinates of the airport. The `:kind` of each is `:airport`.
+
 ### Fixed
+
+* `Almanac.Places` no longer puts a city in a state it was once in, as it did Kemerovo, and gives a state to 11 cities that had none.
 
 * `Almanac.Places` gives Hanoi and 17 other cities in the north of Vietnam `Asia/Ho_Chi_Minh`, as `Almanac.Zones` does, and not `Asia/Bangkok`.
 
