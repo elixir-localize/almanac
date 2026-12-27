@@ -276,9 +276,9 @@ A separate package, `almanac_places`, was considered. It would keep the download
 
 * [ ] **Look into the 33 coordinates** — find out which source is wrong where they are more than 50 km apart.
 
-* [ ] **States with no zone** — those of Russia, Mexico, Indonesia, Kazakhstan and others with several zones are not written down.
-
 ### Done
+
+* [x] **States with no zone** — written from the words of IANA's `zone.tab`, for every country with several zones. The 40 without one keep two times, or are uninhabited islands IANA has no zone for. 2026-12-28.
 
 * [x] **Review and release** — published as v0.2.0. 2026-12-28.
 

@@ -79,7 +79,7 @@ iex> for place <- places do
 
 ## When a place has no time zone
 
-A country or a state that keeps several time zones has `nil` for its zone. So does a state that nobody has yet written one down for. Ask for a city in it instead.
+A country that keeps several time zones has `nil` for its zone. So do about 40 states, such as Texas, because a zone is given only when one clock serves all of the state. Ask for a city in it instead.
 
 ```elixir
 iex> {:ok, [texas]} = Almanac.Places.resolve("Texas")
@@ -107,4 +107,4 @@ The time zone of each city is worked out from [OpenStreetMap](https://www.openst
 Contains information from OpenStreetMap, © OpenStreetMap contributors, which is made available under the Open Database License (ODbL).
 ```
 
-A release has the file in it whether or not the application uses `Almanac.Places`. The license itself is in [LICENSE.md](https://github.com/elixir-localize/almanac/blob/v0.2.0/LICENSE.md), and says what it asks in full.
+A release has the file in it whether or not the application uses `Almanac.Places`. The license itself is in [LICENSE.md](https://github.com/elixir-localize/almanac/blob/v0.2.1/LICENSE.md), and says what it asks in full.

@@ -2,6 +2,8 @@
 # https://github.com/evansiroky/timezone-boundary-builder, which are made from
 # OpenStreetMap: (c) OpenStreetMap contributors. This file is made available
 # under the Open Database License 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+# The north of Vietnam has Asia/Ho_Chi_Minh and not the Asia/Bangkok of the
+# boundaries, since IANA lists the one zone for the country.
 # Written by `mix almanac.download_places`, and not by hand.
 #
 # id	time zone
@@ -203,13 +205,13 @@ Q1850	Asia/Phnom_Penh
 Q1851	Europe/Moscow
 Q1854	Asia/Ho_Chi_Minh
 Q1856	Asia/Manila
-Q1858	Asia/Bangkok
+Q1858	Asia/Ho_Chi_Minh
 Q1861	Asia/Bangkok
 Q1863	Europe/Andorra
 Q1865	Asia/Kuala_Lumpur
 Q1867	Asia/Taipei
 Q1874	Europe/Kyiv
-Q1877	Asia/Bangkok
+Q1877	Asia/Ho_Chi_Minh
 Q1880	America/Santiago
 Q1891	Europe/Rome
 Q1895	Europe/Moscow
@@ -838,7 +840,7 @@ Q25475	Asia/Tbilisi
 Q25732	Europe/Stockholm
 Q25804	Europe/Oslo
 Q25923	Arctic/Longyearbyen
-Q26019	Asia/Bangkok
+Q26019	Asia/Ho_Chi_Minh
 Q26101	Asia/Tokyo
 Q26134	Asia/Beirut
 Q26155	Asia/Beirut
@@ -855,7 +857,7 @@ Q26525	Europe/Oslo
 Q26555	Europe/Amsterdam
 Q26556	Europe/Amsterdam
 Q26569	Asia/Beirut
-Q26581	Asia/Bangkok
+Q26581	Asia/Ho_Chi_Minh
 Q26590	America/Ciudad_Juarez
 Q26600	Asia/Tokyo
 Q26793	Europe/Oslo
@@ -914,26 +916,26 @@ Q31487	Europe/Warsaw
 Q31594	Asia/Amman
 Q33116	Asia/Ho_Chi_Minh
 Q33147	America/Chicago
-Q33204	Asia/Bangkok
+Q33204	Asia/Ho_Chi_Minh
 Q33264	America/Denver
 Q33292	Europe/Kyiv
 Q33334	Asia/Kolkata
 Q33342	Europe/Kyiv
 Q33345	Europe/Simferopol
 Q33349	Europe/Kyiv
-Q33373	Asia/Bangkok
+Q33373	Asia/Ho_Chi_Minh
 Q33377	Asia/Kolkata
 Q33405	America/Chicago
-Q33408	Asia/Bangkok
+Q33408	Asia/Ho_Chi_Minh
 Q33418	Asia/Ho_Chi_Minh
 Q33421	Asia/Ho_Chi_Minh
-Q33428	Asia/Bangkok
+Q33428	Asia/Ho_Chi_Minh
 Q33469	Asia/Ho_Chi_Minh
 Q33486	America/New_York
 Q33555	America/Denver
 Q33581	Europe/Kyiv
 Q33613	Europe/Kyiv
-Q33682	Asia/Bangkok
+Q33682	Asia/Ho_Chi_Minh
 Q33935	Asia/Jerusalem
 Q33959	Europe/Paris
 Q33986	America/Santiago
@@ -979,23 +981,23 @@ Q35925	Asia/Manila
 Q35997	Europe/Istanbul
 Q36036	Europe/Kyiv
 Q36081	Asia/Ho_Chi_Minh
-Q36082	Asia/Bangkok
+Q36082	Asia/Ho_Chi_Minh
 Q36091	America/Chicago
 Q36093	Asia/Ho_Chi_Minh
 Q36160	Asia/Ho_Chi_Minh
 Q36168	America/Barbados
-Q36175	Asia/Bangkok
+Q36175	Asia/Ho_Chi_Minh
 Q36214	America/Santiago
 Q36260	Pacific/Apia
 Q36262	America/Antigua
 Q36281	America/Dominica
 Q36307	America/Argentina/Salta
 Q36312	America/Edmonton
-Q36354	Asia/Bangkok
+Q36354	Asia/Ho_Chi_Minh
 Q36399	Asia/Ho_Chi_Minh
 Q36405	Europe/London
 Q36433	Europe/Lisbon
-Q36497	Asia/Bangkok
+Q36497	Asia/Ho_Chi_Minh
 Q36526	Pacific/Port_Moresby
 Q36529	Asia/Tehran
 Q36600	Europe/Amsterdam
@@ -1512,7 +1514,7 @@ Q71489	Asia/Shanghai
 Q72125	Europe/Rome
 Q72259	Europe/London
 Q72778	Asia/Shanghai
-Q72818	Asia/Bangkok
+Q72818	Asia/Ho_Chi_Minh
 Q72877	Asia/Shanghai
 Q72907	Asia/Shanghai
 Q72945	Asia/Shanghai
@@ -1742,7 +1744,7 @@ Q129259	Europe/Belgrade
 Q129361	America/New_York
 Q129649	Europe/Istanbul
 Q130191	Europe/London
-Q130324	Asia/Bangkok
+Q130324	Asia/Ho_Chi_Minh
 Q130469	Asia/Kabul
 Q130514	Africa/Cairo
 Q131127	Europe/Sarajevo
@@ -4491,7 +4493,7 @@ Q1028262	Asia/Shanghai
 Q1028279	America/Toronto
 Q1030019	America/Mexico_City
 Q1030184	America/New_York
-Q1031051	Asia/Bangkok
+Q1031051	Asia/Ho_Chi_Minh
 Q1043513	America/Bogota
 Q1044225	Africa/Abidjan
 Q1044689	America/Caracas
@@ -4745,7 +4747,7 @@ Q1362976	Asia/Shanghai
 Q1363661	Asia/Shanghai
 Q1364651	Asia/Shanghai
 Q1364679	Asia/Shanghai
-Q1365138	Asia/Bangkok
+Q1365138	Asia/Ho_Chi_Minh
 Q1365146	America/Managua
 Q1365433	Asia/Shanghai
 Q1365505	Asia/Shanghai
@@ -5213,7 +5215,7 @@ Q2987563	Asia/Ho_Chi_Minh
 Q2988951	Africa/Cairo
 Q3015844	Africa/Abidjan
 Q3020034	Africa/Casablanca
-Q3031171	Asia/Bangkok
+Q3031171	Asia/Ho_Chi_Minh
 Q3043375	Asia/Yangon
 Q3049021	Asia/Karachi
 Q3093516	Africa/Abidjan

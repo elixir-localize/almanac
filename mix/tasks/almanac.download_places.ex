@@ -392,10 +392,10 @@ defmodule Mix.Tasks.Almanac.DownloadPlaces do
     end
   end
 
-  defp zone(%{coordinates: {latitude, longitude}, id: id, english: english}) do
+  defp zone({%{coordinates: {latitude, longitude}, id: id, english: english}, territories}) do
     case TzWorld.timezone_at({longitude, latitude}, TzWorld.Backend.SpatialIndex) do
       {:ok, zone} ->
-        [[id, zone]]
+        [[id, listed_zone(zone, territories)]]
 
       {:error, _reason} ->
         info("No time zone at #{english} (#{id})")
@@ -403,16 +403,28 @@ defmodule Mix.Tasks.Almanac.DownloadPlaces do
     end
   end
 
+  # The boundaries put the north of Vietnam in Bangkok's zone, whose clock it kept
+  # until 1975. The two have agreed since, and IANA's `zone.tab`, CLDR and so
+  # `Almanac.Zones` have the one zone for the whole country.
+  defp listed_zone("Asia/Bangkok", "VN") do
+    "Asia/Ho_Chi_Minh"
+  end
+
+  defp listed_zone(zone, _territories) do
+    zone
+  end
+
   # ── Writing ──────────────────────────────────────────────────────────
 
   defp write(cities, subdivisions) do
     before = Files.read("cities.tsv")
     rows = Enum.map(cities, &city_row(&1, Map.fetch!(subdivisions, &1.id)))
+    with_territories = Enum.zip(cities, Enum.map(rows, &Enum.at(&1, 4)))
     aliases = Enum.group_by(Files.read("aliases.tsv"), &hd/1)
 
     Files.write("cities.tsv", cities_heading(), rows)
     Files.write("names.tsv", names_heading(), Enum.flat_map(cities, &name_rows(&1, aliases)))
-    Files.write("zones.tsv", zones_heading(), Enum.flat_map(cities, &zone/1))
+    Files.write("zones.tsv", zones_heading(), Enum.flat_map(with_territories, &zone/1))
     write_zone_names(cities, aliases)
     report(before, rows)
   end
@@ -500,6 +512,8 @@ defmodule Mix.Tasks.Almanac.DownloadPlaces do
     https://github.com/evansiroky/timezone-boundary-builder, which are made from
     OpenStreetMap: (c) OpenStreetMap contributors. This file is made available
     under the Open Database License 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+    The north of Vietnam has Asia/Ho_Chi_Minh and not the Asia/Bangkok of the
+    boundaries, since IANA lists the one zone for the country.
     Written by `mix almanac.download_places`, and not by hand.
 
     id\ttime zone

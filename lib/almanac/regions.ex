@@ -9,9 +9,9 @@ defmodule Almanac.Regions do
   ## Which time zone a state keeps
 
   That of its country, where the country has one. For the countries that have
-  several, the states that keep one zone throughout are written here by hand. A
-  state that is not among them has no zone, either because it keeps two, as
-  Texas does, or because nobody has yet written it down.
+  several, the states that keep one time throughout are written here by hand. A
+  state that has no zone keeps more than one time, as Texas does, or is an
+  uninhabited island that IANA has no zone for, as Jarvis Island is.
 
   """
 
@@ -22,67 +22,167 @@ defmodule Almanac.Regions do
   alias Localize.Territory
   alias Localize.Territory.Subdivision
 
-  # A state goes in only when all of it keeps the one zone. Florida, Kansas and
-  # Texas are among those that do not, and Arizona's Navajo Nation changes its
-  # clocks where the rest of Arizona does not.
+  # The zones are those of IANA's own table, `priv/iana/zone.tab`, which says in
+  # words what each is for. They are not worked out from where the cities are: that
+  # comes from OpenStreetMap, whose license this module is to be free of.
+  #
+  # A state goes in only when the same clock serves all of it, whether by one zone
+  # or by two that agree. Florida, Kansas and Texas are among those that do not, and
+  # Arizona's Navajo Nation changes its clocks where the rest of Arizona does not.
+  # Pernambuco and Valparaíso each have far islands on another time.
   @zones %{
-    "America/New_York" => [
-      :usct,
-      :usdc,
-      :usde,
-      :usga,
-      :usma,
-      :usmd,
-      :usme,
-      :usnc,
-      :usnh,
-      :usnj,
-      :usny,
-      :usoh,
-      :uspa,
-      :usri,
-      :ussc,
-      :usva,
-      :usvt,
-      :uswv
-    ],
-    "America/Chicago" => [
-      :usal,
-      :usar,
-      :usia,
-      :usil,
-      :usla,
-      :usmn,
-      :usmo,
-      :usms,
-      :usok,
-      :uswi
-    ],
-    "America/Denver" => [:usco, :usmt, :usnm, :usut, :uswy],
-    "America/Los_Angeles" => [:usca, :uswa],
-    "Pacific/Honolulu" => [:ushi],
-    "America/Edmonton" => [:caab],
-    "America/Winnipeg" => [:camb],
-    "America/Moncton" => [:canb],
-    "America/Halifax" => [:cans, :cape],
-    "Australia/Sydney" => [:auact],
-    "Australia/Darwin" => [:aunt],
-    "Australia/Adelaide" => [:ausa],
-    "Australia/Hobart" => [:autas],
-    "Australia/Melbourne" => [:auvic],
-    "Australia/Perth" => [:auwa],
-    "Australia/Brisbane" => [:auqld],
-    "America/Sao_Paulo" => [:brdf, :bres, :brgo, :brmg, :brpr, :brrj, :brrs, :brsc, :brsp],
-    "America/Bahia" => [:brba]
+    # United States.
+    "America/New_York" => ~w(
+      usct usdc usde usga usma usmd usme usnc usnh usnj usny usoh uspa usri ussc usva
+      usvt uswv
+    )a,
+    "America/Chicago" => ~w(usal usar usia usil usla usmn usmo usms usok uswi)a,
+    "America/Denver" => ~w(usco usmt usnm usut uswy)a,
+    "America/Los_Angeles" => ~w(usca uswa)a,
+    "Pacific/Honolulu" => ~w(ushi)a,
+    "Pacific/Midway" => ~w(um71)a,
+    "Pacific/Wake" => ~w(um79)a,
+    # Canada.
+    "America/Edmonton" => ~w(caab cant)a,
+    "America/Winnipeg" => ~w(camb)a,
+    "America/Moncton" => ~w(canb)a,
+    "America/Halifax" => ~w(cans cape)a,
+    "America/Regina" => ~w(cask)a,
+    "America/Whitehorse" => ~w(cayt)a,
+    # Mexico.
+    "America/Mexico_City" => ~w(
+      mxagu mxchp mxcmx mxcol mxgro mxgua mxhid mxjal mxmex mxmic mxmor mxoax mxpue
+      mxque mxslp mxtab mxtla mxver mxzac
+    )a,
+    "America/Cancun" => ~w(mxroo)a,
+    "America/Merida" => ~w(mxcam mxyuc)a,
+    "America/Monterrey" => ~w(mxdur)a,
+    "America/Mazatlan" => ~w(mxbcs mxsin)a,
+    "America/Hermosillo" => ~w(mxson)a,
+    "America/Tijuana" => ~w(mxbcn)a,
+    # Brazil.
+    "America/Sao_Paulo" => ~w(brdf bres brgo brmg brpr brrj brrs brsc brsp)a,
+    "America/Bahia" => ~w(brba)a,
+    "America/Fortaleza" => ~w(brce brma brpb brpi brrn)a,
+    "America/Maceio" => ~w(bral brse)a,
+    "America/Belem" => ~w(brap brpa)a,
+    "America/Araguaina" => ~w(brto)a,
+    "America/Campo_Grande" => ~w(brms)a,
+    "America/Cuiaba" => ~w(brmt)a,
+    "America/Porto_Velho" => ~w(brro)a,
+    "America/Boa_Vista" => ~w(brrr)a,
+    "America/Rio_Branco" => ~w(brac)a,
+    # Argentina.
+    "America/Argentina/Buenos_Aires" => ~w(arb arc)a,
+    "America/Argentina/Cordoba" => ~w(are arg arh arn arp ars arw arx)a,
+    "America/Argentina/Salta" => ~w(ara arl arq arr)a,
+    "America/Argentina/Jujuy" => ~w(ary)a,
+    "America/Argentina/Tucuman" => ~w(art)a,
+    "America/Argentina/Catamarca" => ~w(ark aru)a,
+    "America/Argentina/La_Rioja" => ~w(arf)a,
+    "America/Argentina/San_Juan" => ~w(arj)a,
+    "America/Argentina/Mendoza" => ~w(arm)a,
+    "America/Argentina/San_Luis" => ~w(ard)a,
+    "America/Argentina/Rio_Gallegos" => ~w(arz)a,
+    "America/Argentina/Ushuaia" => ~w(arv)a,
+    # Chile, Ecuador and Greenland.
+    "America/Coyhaique" => ~w(clai)a,
+    "America/Punta_Arenas" => ~w(clma)a,
+    "Pacific/Galapagos" => ~w(ecw)a,
+    "America/Nuuk" => ~w(glku glqe glqt glsm)a,
+    # Russia.
+    "Europe/Kaliningrad" => ~w(rukgd)a,
+    "Europe/Moscow" => ~w(
+      ruad ruark rubel rubry ruce rucu ruda ruin ruiva rukb rukc rukda rukl ruklu ruko
+      rukos rukr rukrs rulen rulip rume rumo rumos rumow rumur runen rungr runiz ruorl
+      rupnz rupsk ruros rurya ruse rusmo ruspe rusta ruta rutam rutul rutve ruvla ruvlg
+      ruvor ruyar
+    )a,
+    "Europe/Kirov" => ~w(rukir)a,
+    "Europe/Volgograd" => ~w(ruvgg)a,
+    "Europe/Astrakhan" => ~w(ruast)a,
+    "Europe/Saratov" => ~w(rusar)a,
+    "Europe/Ulyanovsk" => ~w(ruuly)a,
+    "Europe/Samara" => ~w(rusam ruud)a,
+    "Asia/Yekaterinburg" => ~w(ruba ruche rukgn rukhm ruore ruper rusve rutyu ruyan)a,
+    "Asia/Omsk" => ~w(ruoms)a,
+    "Asia/Novosibirsk" => ~w(runvs)a,
+    "Asia/Barnaul" => ~w(rual rualt)a,
+    "Asia/Tomsk" => ~w(rutom)a,
+    "Asia/Novokuznetsk" => ~w(rukem)a,
+    "Asia/Krasnoyarsk" => ~w(rukk rukya ruty)a,
+    "Asia/Irkutsk" => ~w(rubu ruirk)a,
+    "Asia/Chita" => ~w(ruzab)a,
+    "Asia/Yakutsk" => ~w(ruamu)a,
+    "Asia/Vladivostok" => ~w(rukha rupri ruyev)a,
+    "Asia/Magadan" => ~w(rumag)a,
+    "Asia/Sakhalin" => ~w(rusak)a,
+    "Asia/Kamchatka" => ~w(rukam)a,
+    "Asia/Anadyr" => ~w(ruchu)a,
+    # The rest of Europe.
+    "Europe/Simferopol" => ~w(ua40 ua43)a,
+    "Atlantic/Canary" => ~w(escn esgc estf)a,
+    "Atlantic/Azores" => ~w(pt20)a,
+    "Atlantic/Madeira" => ~w(pt30)a,
+    "Asia/Famagusta" => ~w(cy04 cy06)a,
+    # The rest of Asia.
+    "Asia/Jakarta" => ~w(idjw idsm)a,
+    "Asia/Pontianak" => ~w(idkb idkt)a,
+    "Asia/Makassar" => ~w(idki idks idku idnu idsl)a,
+    "Asia/Jayapura" => ~w(idml idpp)a,
+    "Asia/Kuching" => ~w(my12 my13 my15)a,
+    "Asia/Qyzylorda" => ~w(kz43)a,
+    "Asia/Qostanay" => ~w(kz39)a,
+    "Asia/Aqtobe" => ~w(kz15)a,
+    "Asia/Aqtau" => ~w(kz47)a,
+    "Asia/Atyrau" => ~w(kz23)a,
+    "Asia/Oral" => ~w(kz27)a,
+    "Asia/Hovd" => ~w(mn043 mn046 mn071)a,
+    "Asia/Gaza" => ~w(psdeb psgza pskys psngz psrfh)a,
+    "Asia/Samarkand" => ~w(uzbu uznw uzqa uzqr uzsa uzsu uzxo)a,
+    # The Democratic Republic of the Congo.
+    "Africa/Kinshasa" => ~w(cdbc cdeq cdkg cdkl cdkn cdmn cdmo cdnu cdsu cdtu)a,
+    "Africa/Lubumbashi" => ~w(
+      cdbu cdhk cdhl cdhu cdit cdkc cdke cdks cdlo cdlu cdma cdnk cdsa cdsk cdta cdto
+    )a,
+    # Australia and the Pacific.
+    "Australia/Sydney" => ~w(auact)a,
+    "Australia/Darwin" => ~w(aunt)a,
+    "Australia/Adelaide" => ~w(ausa)a,
+    "Australia/Hobart" => ~w(autas)a,
+    "Australia/Melbourne" => ~w(auvic)a,
+    "Australia/Perth" => ~w(auwa)a,
+    "Australia/Brisbane" => ~w(auqld)a,
+    "Pacific/Chatham" => ~w(nzcit)a,
+    "Pacific/Bougainville" => ~w(pgnsb)a,
+    "Pacific/Chuuk" => ~w(fmtrk fmyap)a,
+    "Pacific/Pohnpei" => ~w(fmpni)a,
+    "Pacific/Kosrae" => ~w(fmksa)a,
+    "Pacific/Tarawa" => ~w(kig)a,
+    "Pacific/Kanton" => ~w(kip)a,
+    "Pacific/Kiritimati" => ~w(kil)a,
+    "Pacific/Majuro" => ~w(mht)a,
+    "Pacific/Kwajalein" => ~w(mhl)a
   }
 
-  # Countries that have a second zone in a few places alone, and those places.
+  # Countries most of whose states keep one zone, and the states that have none.
+  # Those that keep another are in `@zones`, which is read first.
   @mostly_one_zone %{
+    CL: {"America/Santiago", [:clvs]},
     CN: {"Asia/Shanghai", [:cnxj]},
+    CY: {"Asia/Nicosia", []},
     DE: {"Europe/Berlin", []},
-    ES: {"Europe/Madrid", [:escn, :esgc, :estf]},
-    NZ: {"Pacific/Auckland", [:nzcit]},
-    PT: {"Europe/Lisbon", [:pt20, :pt30]}
+    EC: {"America/Guayaquil", []},
+    ES: {"Europe/Madrid", []},
+    KZ: {"Asia/Almaty", []},
+    MN: {"Asia/Ulaanbaatar", []},
+    MY: {"Asia/Kuala_Lumpur", []},
+    NZ: {"Pacific/Auckland", []},
+    PG: {"Pacific/Port_Moresby", []},
+    PS: {"Asia/Hebron", []},
+    PT: {"Europe/Lisbon", []},
+    UA: {"Europe/Kyiv", []},
+    UZ: {"Asia/Tashkent", []}
   }
 
   # Places ISO gives a code as a country, and another as a part of one.
@@ -190,25 +290,34 @@ defmodule Almanac.Regions do
 
   """
   @spec zone(atom()) :: {:ok, String.t()} | :error
-  def zone(subdivision) when is_map_key(@state_zones, subdivision) do
+  def zone(subdivision) do
+    zone(subdivision, above())
+  end
+
+  defp zone(subdivision, _above) when is_map_key(@state_zones, subdivision) do
     Map.fetch(@state_zones, subdivision)
   end
 
-  def zone(subdivision) do
-    case territory(subdivision) do
-      nil -> :error
-      country -> zone_within(subdivision, country)
+  # A state within another has the other's zone, as Bali has that of the islands
+  # CLDR lists it under.
+  defp zone(subdivision, above) do
+    higher = Map.get(above, subdivision)
+
+    if is_map_key(above, higher) do
+      zone(higher, above)
+    else
+      zone_within(subdivision, territory(subdivision, above))
     end
   end
 
-  defp zone_within(state, _country) when is_map_key(@state_zones, state) do
-    Map.fetch(@state_zones, state)
+  defp zone_within(_state, nil) do
+    :error
   end
 
   defp zone_within(state, country) when is_map_key(@mostly_one_zone, country) do
-    {zone, elsewhere} = Map.fetch!(@mostly_one_zone, country)
+    {zone, without} = Map.fetch!(@mostly_one_zone, country)
 
-    if state in elsewhere do
+    if state in without do
       :error
     else
       {:ok, zone}
@@ -380,24 +489,24 @@ defmodule Almanac.Regions do
     above = above()
 
     for state <- Map.keys(above), name = Map.get(names, state), not is_nil(name) do
-      state_place(state, Map.get(@countries_too, state), territory(state, above), name)
+      state_place(state, Map.get(@countries_too, state), name, above)
     end
   end
 
-  defp state_place(state, nil, country, name) do
+  defp state_place(state, nil, name, above) do
     %Place{
       kind: :subdivision,
       id: state,
       name: name,
       subdivision: state,
-      territories: [country],
-      zone: value(zone_within(state, country))
+      territories: [territory(state, above)],
+      zone: value(zone(state, above))
     }
   end
 
   # A place with both codes is here once, as the country, by either of its names:
   # CLDR has "Hong Kong SAR China" for the one and "Hong Kong" for the other.
-  defp state_place(_state, territory, _country, name) do
+  defp state_place(_state, territory, name, _above) do
     country(territory, name)
   end
 

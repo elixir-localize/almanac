@@ -142,6 +142,34 @@ defmodule Almanac.PlacesTest do
     assert for([folded, name] <- rows, Name.fold(name) != folded, do: name) == []
   end
 
+  # A caller finds the coordinates of the city `Almanac.Zones` means by its zone. A name
+  # that also means a country, as Mexico does, is the country's there.
+  test "a city Almanac.Zones knows has the same zone here" do
+    apart =
+      for locale <- [:en, :de, :fr, :es, :ja],
+          {{:exact, name}, zone} <- Almanac.Zones.rows(locale),
+          {:ok, places} = Places.resolve(name, locale),
+          not Enum.any?(places, &(&1.kind == :territory)),
+          [_ | _] = cities <- [Enum.filter(places, &(&1.kind == :city))],
+          zone not in Enum.map(cities, & &1.zone) do
+        {locale, name, zone, Enum.map(cities, & &1.zone)}
+      end
+
+    assert apart == []
+  end
+
+  test "the north of Vietnam has the zone of the rest of it" do
+    zones = Map.new(Files.read("zones.tsv"), &List.to_tuple/1)
+
+    cities =
+      for [id, _latitude, _longitude, _population, "VN", _state, _name] <-
+            Files.read("cities.tsv") do
+        zones[id]
+      end
+
+    assert Enum.uniq(cities) == ["Asia/Ho_Chi_Minh"]
+  end
+
   test "every city has a time zone Almanac knows, and a name in English" do
     zones = Map.new(Files.read("zones.tsv"), &List.to_tuple/1)
 
