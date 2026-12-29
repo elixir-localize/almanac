@@ -10,6 +10,8 @@ The design is in LocalizePad's [plans/three-layers.md](https://github.com/elixir
 
 ## Done
 
+* [x] **Short calendar names in Italian** — `ebraico` as well as `calendario ebraico`. 2026-12-29.
+
 * [x] **Know countries by their short names** — `Almanac.Places` reads `UK`, `USA` and CLDR's other names. 2026-12-28.
 
 * [x] **Know where the airports are** — `Almanac.Places` answers the 28 codes of `Almanac.Zones`. 2026-12-28, v0.2.1.

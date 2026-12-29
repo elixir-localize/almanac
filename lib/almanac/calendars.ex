@@ -21,6 +21,10 @@ defmodule Almanac.Calendars do
   Vietnamese, and other words for one it does, such as `hebräisch` beside
   CLDR's `jüdisch`.
 
+  Those of the second kind, and the names without the word for calendar, are in
+  English, French, German, Italian, Japanese and Spanish. In any other language a
+  calendar is read by the whole name CLDR gives it.
+
   ## The calendar modules
 
   They are those of [Calendrical](https://hexdocs.pm/calendrical), and
@@ -113,6 +117,19 @@ defmodule Almanac.Calendars do
       "calendario musulmán" => Calendrical.Islamic.UmmAlQura,
       "calendario vietnamita" => Calendrical.Vietnamese
     },
+    it: %{
+      "calendario bengalese" => Calendrical.Bangla,
+      "calendario buddhista" => Calendrical.Buddhist,
+      "calendario coreano" => Calendrical.Korean,
+      "calendario egiriano" => Calendrical.Islamic.UmmAlQura,
+      "calendario etiopico" => Calendrical.Ethiopic,
+      "calendario giudaico" => Calendrical.Hebrew,
+      "calendario giuliano" => Calendrical.Julian,
+      "calendario indiano" => Calendrical.Indian,
+      "calendario islamico" => Calendrical.Islamic.UmmAlQura,
+      "calendario musulmano" => Calendrical.Islamic.UmmAlQura,
+      "calendario vietnamita" => Calendrical.Vietnamese
+    },
     ja: %{
       "グレゴリオ暦" => Calendar.ISO,
       "ヒジュラ暦" => Calendrical.Islamic.UmmAlQura,
@@ -130,7 +147,8 @@ defmodule Almanac.Calendars do
     en: ~r/ calendar$/,
     de: ~r/[ -]kalender$/,
     fr: ~r/^calendrier /,
-    es: ~r/^calendario (de la )?/
+    es: ~r/^calendario (de la )?/,
+    it: ~r/^calendario /
   }
 
   @german_endings ["er", "e", "en", "em", "es"]

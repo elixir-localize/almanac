@@ -27,6 +27,8 @@ defmodule Almanac.TableTest do
     end
   end
 
+  # The table builds for every other test as well, one dataset at a time, so its
+  # turn can be long in coming.
   test "readers who ask at once wait for one build" do
     Process.register(self(), Slow)
 
@@ -37,7 +39,8 @@ defmodule Almanac.TableTest do
           :ok = Table.ensure(Slow, :en)
           Table.lookup(Slow, :en, "two")
         end,
-        max_concurrency: 20
+        max_concurrency: 20,
+        timeout: :infinity
       )
       |> Enum.to_list()
 

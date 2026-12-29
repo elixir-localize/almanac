@@ -9,7 +9,7 @@ defmodule Almanac.CalendarsTest do
   @not_calendars [:iso8601, :iso8601_alt_variant]
 
   test "every calendar CLDR names is read by that name, in every locale" do
-    for locale <- [:en, :"en-GB", :"en-AU", :de, :fr, :es, :ja] do
+    for locale <- [:en, :"en-GB", :"en-AU", :de, :fr, :es, :it, :ja] do
       {:ok, %{calendar: names}} =
         Localize.Locale.get(locale, [:locale_display_names, :types])
 
@@ -25,13 +25,30 @@ defmodule Almanac.CalendarsTest do
           {"Hebrew calendar", "Hebrew", :en},
           {"Hebräischer Kalender", "hebräisch", :de},
           {"calendrier hébreu", "hébreu", :fr},
-          {"calendario hebreo", "hebreo", :es}
+          {"calendario hebreo", "hebreo", :es},
+          {"calendario ebraico", "ebraico", :it},
+          {"calendario giudaico", "giudaico", :it}
         ] do
       assert Calendars.resolve(full, locale) == {:ok, {Calendrical.Hebrew, :full}}
       assert Calendars.resolve(short, locale) == {:ok, {Calendrical.Hebrew, :short}}
     end
 
     assert Calendars.resolve("ユダヤ暦", :ja) == {:ok, {Calendrical.Hebrew, :full}}
+  end
+
+  test "an Italian name is read, whether CLDR has it or not" do
+    for {name, calendar} <- [
+          {"gregoriano", Calendar.ISO},
+          {"cinese", Calendrical.Chinese},
+          {"minguo", Calendrical.Roc},
+          {"giuliano", Calendrical.Julian},
+          {"coreano", Calendrical.Korean},
+          {"vietnamita", Calendrical.Vietnamese},
+          {"indiano", Calendrical.Indian}
+        ] do
+      assert Calendars.resolve(name, :it) == {:ok, {calendar, :short}}
+      assert Calendars.resolve("Calendario #{name}", :it) == {:ok, {calendar, :full}}
+    end
   end
 
   test "a German name is read in every case" do
@@ -50,6 +67,8 @@ defmodule Almanac.CalendarsTest do
           {"islamisch", :de},
           {"hégirien", :fr},
           {"islámico", :es},
+          {"egiriano", :it},
+          {"hijri", :it},
           {"イスラム暦", :ja}
         ] do
       assert {:ok, {Calendrical.Islamic.UmmAlQura, _form}} = Calendars.resolve(name, locale)

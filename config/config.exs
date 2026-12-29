@@ -4,7 +4,7 @@ import Config
 # not read, so none of this reaches an application that uses Almanac.
 config :localize,
   default_locale: :en,
-  supported_locales: [:en, :"en-AU", :"en-GB", :de, :fr, :es, :ja],
+  supported_locales: [:en, :"en-AU", :"en-GB", :de, :fr, :es, :it, :ja],
   allow_runtime_locale_download: true
 
 if config_env() in [:dev, :test] do

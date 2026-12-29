@@ -8,6 +8,8 @@ All notable changes to this project will be documented in this file. This projec
 
 * `Almanac.Places` knows a country by its short and its other names, such as `UK`, `US`, `USA`, Turkey and Ivory Coast, in the reader's language and in English.
 
+* `Almanac.Calendars` reads Italian names without the word for calendar, such as `ebraico`, and those CLDR lacks, such as `giuliano`.
+
 ## [v0.2.1] — 2026-12-28
 
 ### Added
