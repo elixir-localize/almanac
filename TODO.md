@@ -10,11 +10,11 @@ The design is in LocalizePad's [plans/three-layers.md](https://github.com/elixir
 
 ## Done
 
-* [x] **Leave out towns whose population is wrong** — Palermo in Colombia came before the one in Italy. Parachinar and Niani are out too. 2026-12-30.
+* [x] **Leave out towns whose population is wrong** — Palermo in Colombia came before the one in Italy. Parachinar and Niani are out too. 2026-12-30, v0.2.2.
 
-* [x] **Short calendar names in Italian** — `ebraico` as well as `calendario ebraico`. 2026-12-29.
+* [x] **Short calendar names in Italian** — `ebraico` as well as `calendario ebraico`. 2026-12-29, v0.2.2.
 
-* [x] **Know countries by their short names** — `Almanac.Places` reads `UK`, `USA` and CLDR's other names. 2026-12-28.
+* [x] **Know countries by their short names** — `Almanac.Places` reads `UK`, `USA` and CLDR's other names. 2026-12-28, v0.2.2.
 
 * [x] **Know where the airports are** — `Almanac.Places` answers the 28 codes of `Almanac.Zones`. 2026-12-28, v0.2.1.
 

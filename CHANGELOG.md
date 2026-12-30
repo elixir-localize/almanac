@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v0.2.2] — Unreleased
+## [v0.2.2] — 2026-12-30
 
 ### Added
 
