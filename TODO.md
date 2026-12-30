@@ -10,6 +10,8 @@ The design is in LocalizePad's [plans/three-layers.md](https://github.com/elixir
 
 ## Done
 
+* [x] **Leave out towns whose population is wrong** — Palermo in Colombia came before the one in Italy. Parachinar and Niani are out too. 2026-12-30.
+
 * [x] **Short calendar names in Italian** — `ebraico` as well as `calendario ebraico`. 2026-12-29.
 
 * [x] **Know countries by their short names** — `Almanac.Places` reads `UK`, `USA` and CLDR's other names. 2026-12-28.

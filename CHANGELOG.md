@@ -10,6 +10,10 @@ All notable changes to this project will be documented in this file. This projec
 
 * `Almanac.Calendars` reads Italian names without the word for calendar, such as `ebraico`, and those CLDR lacks, such as `giuliano`.
 
+### Fixed
+
+* `Almanac.Places` leaves out three towns whose population is far too high in Wikidata, so `Palermo` is the city in Italy and no longer the town in Colombia.
+
 ## [v0.2.1] — 2026-12-28
 
 ### Added

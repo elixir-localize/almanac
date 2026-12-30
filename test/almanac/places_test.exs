@@ -109,6 +109,14 @@ defmodule Almanac.PlacesTest do
     assert veracruz.population < 1_000_000
   end
 
+  test "a town with a population that is far too high is left out" do
+    {:ok, places} = Places.resolve("Palermo", :it)
+    assert [%{id: "Q2656", territories: [:IT]}] = Enum.filter(places, &(&1.kind == :city))
+
+    assert Places.resolve("Parachinar") == {:ok, []}
+    assert Places.resolve("Niani") == {:ok, []}
+  end
+
   test "anything that is not a place is answered and never raises" do
     for name <- [
           "",
